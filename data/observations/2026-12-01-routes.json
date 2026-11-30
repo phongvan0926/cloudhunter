@@ -1,0 +1,6976 @@
+{
+ "date": "2026-12-01",
+ "rulesVersion": "route-1.2",
+ "snapshotAt": "2026-11-30T21:39:10.545Z",
+ "note": "Phán quyết độ khó cung đường của app TRƯỚC chuyến đi. Không phải sự thật; chấm theo docs/cung-duong-kiem-chung.md.",
+ "routes": [
+  {
+   "id": "HN-TA_XUA-moto",
+   "from": "Hà Nội (Hồ Gươm)",
+   "to": "TA_XUA_SON_LA",
+   "toName": "Tà Xùa (Sống lưng Khủng Long)",
+   "sunrise": "06:29",
+   "vehicle": "motorbike",
+   "speedKmh": 40,
+   "router": "valhalla-motorcycle",
+   "fallbackNote": null,
+   "departVN": "2026-12-01T00:54",
+   "distanceKm": 202.8,
+   "durationH": 5.07,
+   "maxElev": 1753,
+   "cautionNote": null,
+   "endGapKm": 0.02,
+   "endNote": null,
+   "destElev": 1753,
+   "level": 1,
+   "levelLabel": "Cần chú ý",
+   "noDataCount": 0,
+   "worst": [
+    {
+     "kind": "dark",
+     "level": 1,
+     "km": 189,
+     "text": "Qua đoạn núi lúc trời tối"
+    }
+   ],
+   "samples": [
+    {
+     "km": 0,
+     "elev": 11,
+     "hour": "2026-12-01T01:00",
+     "level": 0,
+     "wx": {
+      "t": 21.2,
+      "rh": 89,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 10460,
+      "gust": 4.7,
+      "r24": 0.5,
+      "r72": 0.5,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 14,
+     "elev": 11,
+     "hour": "2026-12-01T01:00",
+     "level": 0,
+     "wx": {
+      "t": 21.2,
+      "rh": 88,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 8800,
+      "gust": 9,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 27,
+     "elev": 13,
+     "hour": "2026-12-01T02:00",
+     "level": 0,
+     "wx": {
+      "t": 21.2,
+      "rh": 85,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 2,
+      "vis": 11960,
+      "gust": 7.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 41,
+     "elev": 17,
+     "hour": "2026-12-01T02:00",
+     "level": 0,
+     "wx": {
+      "t": 21,
+      "rh": 85,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 11960,
+      "gust": 7.9,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 54,
+     "elev": 11,
+     "hour": "2026-12-01T02:00",
+     "level": 0,
+     "wx": {
+      "t": 20.7,
+      "rh": 85,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 11900,
+      "gust": 8.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 68,
+     "elev": 25,
+     "hour": "2026-12-01T03:00",
+     "level": 0,
+     "wx": {
+      "t": 19.5,
+      "rh": 93,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 8300,
+      "gust": 3.2,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 81,
+     "elev": 42,
+     "hour": "2026-12-01T03:00",
+     "level": 0,
+     "wx": {
+      "t": 18.5,
+      "rh": 94,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 8260,
+      "gust": 3.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 95,
+     "elev": 46,
+     "hour": "2026-12-01T03:00",
+     "level": 0,
+     "wx": {
+      "t": 18.3,
+      "rh": 91,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 10040,
+      "gust": 4.7,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 108,
+     "elev": 112,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 18.2,
+      "rh": 91,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 0,
+      "vis": 10060,
+      "gust": 8.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 122,
+     "elev": 129,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 18.4,
+      "rh": 92,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 0,
+      "vis": 10140,
+      "gust": 8.3,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 135,
+     "elev": 302,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 16.4,
+      "rh": 92,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 10060,
+      "gust": 7.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 149,
+     "elev": 423,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 16,
+      "rh": 92,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 0,
+      "vis": 10300,
+      "gust": 4.7,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 162,
+     "elev": 144,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 17.7,
+      "rh": 91,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 0,
+      "vis": 10440,
+      "gust": 6.5,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 176,
+     "elev": 374,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 17.1,
+      "rh": 81,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 0,
+      "vis": 14080,
+      "gust": 7.2,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 189,
+     "elev": 646,
+     "hour": "2026-12-01T06:00",
+     "level": 1,
+     "wx": {
+      "t": 16,
+      "rh": 79,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 0,
+      "vis": 14380,
+      "gust": 8.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "dark1"
+     ]
+    },
+    {
+     "km": 203,
+     "elev": 1753,
+     "hour": "2026-12-01T06:00",
+     "level": 1,
+     "wx": {
+      "t": 11.1,
+      "rh": 87,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 22080,
+      "gust": 18.7,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "dark1"
+     ]
+    }
+   ],
+   "stability": {
+    "arrivalDate": "2026-12-01",
+    "fetchedAt": "2026-11-30T21:37:35.532Z",
+    "models": [
+     "ecmwf_ifs025",
+     "gfs_seamless",
+     "icon_seamless",
+     "ukmo_seamless"
+    ],
+    "missingModels": [],
+    "days": [
+     {
+      "date": "2026-12-01",
+      "leadDays": 1,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.9,
+         1.1,
+         0.5
+        ],
+        [
+         0.1,
+         0,
+         0.1
+        ],
+        [
+         0.2,
+         0.3,
+         0.1
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 3,
+       "values": [
+        [
+         46,
+         66,
+         78
+        ],
+        [
+         100,
+         100,
+         9
+        ],
+        [
+         100,
+         84,
+         81
+        ],
+        [
+         67,
+         59,
+         14
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-02",
+      "leadDays": 2,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         0,
+         0.3,
+         0
+        ],
+        [
+         0.2,
+         0.2,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         0,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 4,
+       "values": [
+        [
+         88,
+         83,
+         22
+        ],
+        [
+         25,
+         39,
+         12
+        ],
+        [
+         100,
+         85,
+         59
+        ],
+        [
+         100,
+         24,
+         67
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-03",
+      "leadDays": 3,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         0.3,
+         0.9,
+         1.8
+        ],
+        [
+         1.5,
+         3,
+         1.6
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.6,
+         0.9,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         95,
+         82,
+         93
+        ],
+        [
+         100,
+         100,
+         92
+        ],
+        [
+         72,
+         64,
+         68
+        ],
+        [
+         100,
+         69,
+         98
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-04",
+      "leadDays": 4,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0.3,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         79,
+         99,
+         98
+        ],
+        [
+         100,
+         100,
+         97
+        ],
+        [
+         39,
+         75,
+         63
+        ],
+        [
+         1,
+         0,
+         47
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-05",
+      "leadDays": 5,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         0,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         79,
+         64,
+         10
+        ],
+        [
+         100,
+         100,
+         86
+        ],
+        [
+         63,
+         30,
+         null
+        ],
+        [
+         0,
+         0,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-06",
+      "leadDays": 6,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 2,
+       "changed": 0,
+       "values": [
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 2,
+       "changed": 1,
+       "values": [
+        [
+         96,
+         34,
+         null
+        ],
+        [
+         100,
+         100,
+         null
+        ],
+        [
+         90,
+         null,
+         null
+        ],
+        [
+         98,
+         null,
+         null
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "storm": {
+    "rulesVersion": "storm-1.0",
+    "fetchedAt": "2026-11-30T21:37:35.767Z",
+    "missingModels": [],
+    "worst": "NONE",
+    "segments": [
+     {
+      "fromKm": 0,
+      "toKm": 203,
+      "fromHour": "2026-12-01T01:00",
+      "toHour": "2026-12-01T06:00",
+      "level": "NONE",
+      "maxThunder": 0,
+      "capeMax": 40
+     }
+    ],
+    "points": [
+     {
+      "km": 0,
+      "hour": "2026-12-01T01:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       40,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 14,
+      "hour": "2026-12-01T01:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       40,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 27,
+      "hour": "2026-12-01T02:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 41,
+      "hour": "2026-12-01T02:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 54,
+      "hour": "2026-12-01T02:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 68,
+      "hour": "2026-12-01T03:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 81,
+      "hour": "2026-12-01T03:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 95,
+      "hour": "2026-12-01T03:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 108,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 122,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 135,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 149,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 162,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 176,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 189,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 203,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       10,
+       0
+      ],
+      "rain": [
+       0,
+       0.1,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "slide": {
+    "source": "QĐ 18/2021/QĐ-TTg, Điều 46 + Bảng 6 Phụ lục XII",
+    "points": [],
+    "noDataCount": 0
+   }
+  },
+  {
+   "id": "HN-PU_LUONG-moto",
+   "from": "Hà Nội (Hồ Gươm)",
+   "to": "PU_LUONG",
+   "toName": "Pù Luông",
+   "sunrise": "06:25",
+   "vehicle": "motorbike",
+   "speedKmh": 40,
+   "router": "valhalla-motorcycle",
+   "fallbackNote": null,
+   "departVN": "2026-12-01T01:24",
+   "distanceKm": 180.4,
+   "durationH": 4.51,
+   "maxElev": 554,
+   "cautionNote": null,
+   "endGapKm": 2.32,
+   "endNote": "Tuyến CHƯA TỚI ĐÍCH: đường xe trên bản đồ dừng cách điểm đến 2,3 km chim bay (đoạn cuối là đường mòn, đường nội bộ hoặc bản đồ chưa có). Độ khó dọc đường chỉ tính tới điểm cuối của tuyến, đoạn còn lại tự tìm hiểu; Tóm tắt ngày tại đích lấy dự báo tại chính điểm đến.",
+   "destElev": 1468,
+   "level": 2,
+   "levelLabel": "Khó đi",
+   "noDataCount": 0,
+   "worst": [
+    {
+     "kind": "fog",
+     "level": 2,
+     "km": 144,
+     "text": "Sương mù, tầm nhìn ~780 m"
+    }
+   ],
+   "samples": [
+    {
+     "km": 0,
+     "elev": 11,
+     "hour": "2026-12-01T01:00",
+     "level": 0,
+     "wx": {
+      "t": 21.2,
+      "rh": 89,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 10460,
+      "gust": 4.7,
+      "r24": 0.5,
+      "r72": 0.5,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 12,
+     "elev": 16,
+     "hour": "2026-12-01T02:00",
+     "level": 0,
+     "wx": {
+      "t": 21.1,
+      "rh": 91,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 8500,
+      "gust": 6.8,
+      "r24": 0.5,
+      "r72": 0.5,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 24,
+     "elev": 11,
+     "hour": "2026-12-01T02:00",
+     "level": 0,
+     "wx": {
+      "t": 21.3,
+      "rh": 87,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 12200,
+      "gust": 4.7,
+      "r24": 1.8,
+      "r72": 1.8,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 36,
+     "elev": 8,
+     "hour": "2026-12-01T02:00",
+     "level": 0,
+     "wx": {
+      "t": 21.2,
+      "rh": 88,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 12280,
+      "gust": 4.7,
+      "r24": 2.3,
+      "r72": 2.3,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 48,
+     "elev": 5,
+     "hour": "2026-12-01T03:00",
+     "level": 0,
+     "wx": {
+      "t": 21,
+      "rh": 90,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 2,
+      "vis": 10620,
+      "gust": 3.2,
+      "r24": 2.2,
+      "r72": 2.2,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 60,
+     "elev": 14,
+     "hour": "2026-12-01T03:00",
+     "level": 0,
+     "wx": {
+      "t": 20.4,
+      "rh": 91,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 10680,
+      "gust": 4.3,
+      "r24": 1.4,
+      "r72": 1.4,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 72,
+     "elev": 24,
+     "hour": "2026-12-01T03:00",
+     "level": 0,
+     "wx": {
+      "t": 19.6,
+      "rh": 93,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 8880,
+      "gust": 9,
+      "r24": 0.3,
+      "r72": 0.3,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 84,
+     "elev": 51,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 18.8,
+      "rh": 95,
+      "mm": 0,
+      "pop": 2,
+      "wmo": 3,
+      "vis": 8920,
+      "gust": 8.3,
+      "r24": 0.3,
+      "r72": 0.3,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 96,
+     "elev": 31,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 19.1,
+      "rh": 97,
+      "mm": 0,
+      "pop": 2,
+      "wmo": 3,
+      "vis": 6040,
+      "gust": 6.5,
+      "r24": 0.9,
+      "r72": 0.9,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 108,
+     "elev": 37,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 18.8,
+      "rh": 98,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 6020,
+      "gust": 6.5,
+      "r24": 0.3,
+      "r72": 0.3,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 120,
+     "elev": 30,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 18.7,
+      "rh": 95,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 8900,
+      "gust": 9.7,
+      "r24": 0.8,
+      "r72": 0.8,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 132,
+     "elev": 27,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 19,
+      "rh": 98,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 1560,
+      "gust": 10.1,
+      "r24": 0.8,
+      "r72": 0.8,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 144,
+     "elev": 63,
+     "hour": "2026-12-01T05:00",
+     "level": 2,
+     "wx": {
+      "t": 18.2,
+      "rh": 100,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 45,
+      "vis": 780,
+      "gust": 6.8,
+      "r24": 1,
+      "r72": 1,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "fog2"
+     ]
+    },
+    {
+     "km": 156,
+     "elev": 61,
+     "hour": "2026-12-01T05:00",
+     "level": 2,
+     "wx": {
+      "t": 18.6,
+      "rh": 99,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 45,
+      "vis": 1000,
+      "gust": 9,
+      "r24": 2.1,
+      "r72": 2.1,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "fog2"
+     ]
+    },
+    {
+     "km": 168,
+     "elev": 92,
+     "hour": "2026-12-01T06:00",
+     "level": 2,
+     "wx": {
+      "t": 18.5,
+      "rh": 100,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 45,
+      "vis": 200,
+      "gust": 11.2,
+      "r24": 1.3,
+      "r72": 1.3,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "fog2"
+     ]
+    },
+    {
+     "km": 180,
+     "elev": 554,
+     "hour": "2026-12-01T06:00",
+     "level": 2,
+     "wx": {
+      "t": 16.5,
+      "rh": 99,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 45,
+      "vis": 500,
+      "gust": 10.8,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "fog2"
+     ]
+    }
+   ],
+   "stability": {
+    "arrivalDate": "2026-12-01",
+    "fetchedAt": "2026-11-30T21:37:38.176Z",
+    "models": [
+     "ecmwf_ifs025",
+     "gfs_seamless",
+     "icon_seamless",
+     "ukmo_seamless"
+    ],
+    "missingModels": [],
+    "days": [
+     {
+      "date": "2026-12-01",
+      "leadDays": 1,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         1.2,
+         2.4,
+         0
+        ],
+        [
+         0.6,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0.7,
+         1.6
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         79,
+         100,
+         100
+        ],
+        [
+         71,
+         99,
+         81
+        ],
+        [
+         100,
+         95,
+         93
+        ],
+        [
+         38,
+         97,
+         100
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-02",
+      "leadDays": 2,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         0.3,
+         0.3,
+         0.9
+        ],
+        [
+         4.4,
+         5.1,
+         1.9
+        ],
+        [
+         0,
+         0.4,
+         0
+        ],
+        [
+         0.3,
+         1,
+         1.2
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         100,
+         100,
+         100
+        ],
+        [
+         93,
+         88,
+         100
+        ],
+        [
+         100,
+         96,
+         100
+        ],
+        [
+         100,
+         98,
+         100
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-03",
+      "leadDays": 3,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         1.2,
+         3,
+         3.5
+        ],
+        [
+         4.3,
+         7,
+         4.5
+        ],
+        [
+         0.1,
+         0,
+         0.6
+        ],
+        [
+         2,
+         2.2,
+         0.4
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         99,
+         91,
+         94
+        ],
+        [
+         100,
+         98,
+         100
+        ],
+        [
+         96,
+         92,
+         93
+        ],
+        [
+         100,
+         95,
+         99
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-04",
+      "leadDays": 4,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         0.1,
+         0.9,
+         0.4
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         1.1,
+         0.2
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         96,
+         100,
+         100
+        ],
+        [
+         95,
+         90,
+         81
+        ],
+        [
+         82,
+         99,
+         100
+        ],
+        [
+         83,
+         65,
+         98
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-05",
+      "leadDays": 5,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         0,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         100,
+         100,
+         95
+        ],
+        [
+         84,
+         93,
+         98
+        ],
+        [
+         82,
+         80,
+         null
+        ],
+        [
+         100,
+         100,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-06",
+      "leadDays": 6,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 2,
+       "changed": 0,
+       "values": [
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 2,
+       "changed": 1,
+       "values": [
+        [
+         99,
+         97,
+         null
+        ],
+        [
+         66,
+         100,
+         null
+        ],
+        [
+         87,
+         null,
+         null
+        ],
+        [
+         100,
+         null,
+         null
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "storm": {
+    "rulesVersion": "storm-1.0",
+    "fetchedAt": "2026-11-30T21:37:38.852Z",
+    "missingModels": [],
+    "worst": "NONE",
+    "segments": [
+     {
+      "fromKm": 0,
+      "toKm": 180,
+      "fromHour": "2026-12-01T01:00",
+      "toHour": "2026-12-01T06:00",
+      "level": "NONE",
+      "maxThunder": 0,
+      "capeMax": 40
+     }
+    ],
+    "points": [
+     {
+      "km": 0,
+      "hour": "2026-12-01T01:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       40,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 12,
+      "hour": "2026-12-01T02:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       30,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 24,
+      "hour": "2026-12-01T02:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       30,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0.1,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 36,
+      "hour": "2026-12-01T02:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       30,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0.3,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 48,
+      "hour": "2026-12-01T03:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0.3,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 60,
+      "hour": "2026-12-01T03:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0.2,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 72,
+      "hour": "2026-12-01T03:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0.2,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 84,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       10,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 96,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       10,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 108,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       10,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0.1
+      ]
+     },
+     {
+      "km": 120,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       10,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0.1
+      ]
+     },
+     {
+      "km": 132,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       10,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 144,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 156,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 168,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 180,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "slide": {
+    "source": "QĐ 18/2021/QĐ-TTg, Điều 46 + Bảng 6 Phụ lục XII",
+    "points": [],
+    "noDataCount": 0
+   }
+  },
+  {
+   "id": "HN-HANG_KIA-moto",
+   "from": "Hà Nội (Hồ Gươm)",
+   "to": "HANG_KIA_PA_CO",
+   "toName": "Hang Kia - Pà Cò (Thung Mài)",
+   "sunrise": "06:26",
+   "vehicle": "motorbike",
+   "speedKmh": 40,
+   "router": "valhalla-motorcycle",
+   "fallbackNote": null,
+   "departVN": "2026-12-01T01:44",
+   "distanceKm": 167.5,
+   "durationH": 4.19,
+   "maxElev": 1325,
+   "cautionNote": null,
+   "endGapKm": 0.26,
+   "endNote": null,
+   "destElev": 1325,
+   "level": 2,
+   "levelLabel": "Khó đi",
+   "noDataCount": 0,
+   "worst": [
+    {
+     "kind": "fog",
+     "level": 2,
+     "km": 120,
+     "text": "Sương mù, tầm nhìn ~200 m"
+    },
+    {
+     "kind": "dark",
+     "level": 1,
+     "km": 120,
+     "text": "Qua đoạn núi lúc trời tối"
+    }
+   ],
+   "samples": [
+    {
+     "km": 0,
+     "elev": 11,
+     "hour": "2026-12-01T02:00",
+     "level": 0,
+     "wx": {
+      "t": 21.1,
+      "rh": 90,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 10480,
+      "gust": 3.6,
+      "r24": 0.5,
+      "r72": 0.5,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 12,
+     "elev": 15,
+     "hour": "2026-12-01T02:00",
+     "level": 0,
+     "wx": {
+      "t": 21.1,
+      "rh": 91,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 8500,
+      "gust": 6.8,
+      "r24": 0.5,
+      "r72": 0.5,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 24,
+     "elev": 7,
+     "hour": "2026-12-01T02:00",
+     "level": 0,
+     "wx": {
+      "t": 21.5,
+      "rh": 83,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 12060,
+      "gust": 4.3,
+      "r24": 0.4,
+      "r72": 0.4,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 36,
+     "elev": 15,
+     "hour": "2026-12-01T03:00",
+     "level": 0,
+     "wx": {
+      "t": 21.3,
+      "rh": 87,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 2,
+      "vis": 12120,
+      "gust": 3.2,
+      "r24": 0.8,
+      "r72": 0.8,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 48,
+     "elev": 87,
+     "hour": "2026-12-01T03:00",
+     "level": 0,
+     "wx": {
+      "t": 20.3,
+      "rh": 90,
+      "mm": 0,
+      "pop": 2,
+      "wmo": 3,
+      "vis": 10560,
+      "gust": 5.4,
+      "r24": 1.9,
+      "r72": 1.9,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 60,
+     "elev": 96,
+     "hour": "2026-12-01T03:00",
+     "level": 0,
+     "wx": {
+      "t": 20.5,
+      "rh": 90,
+      "mm": 0,
+      "pop": 2,
+      "wmo": 2,
+      "vis": 10420,
+      "gust": 9.7,
+      "r24": 0.5,
+      "r72": 0.5,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 72,
+     "elev": 165,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 18.5,
+      "rh": 95,
+      "mm": 0,
+      "pop": 2,
+      "wmo": 1,
+      "vis": 8400,
+      "gust": 7.9,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 84,
+     "elev": 214,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 17.7,
+      "rh": 98,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 5660,
+      "gust": 4.7,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 96,
+     "elev": 304,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 16.7,
+      "rh": 98,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 0,
+      "vis": 5740,
+      "gust": 8.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 108,
+     "elev": 158,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 18.2,
+      "rh": 98,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 0,
+      "vis": 5740,
+      "gust": 8.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 120,
+     "elev": 700,
+     "hour": "2026-12-01T05:00",
+     "level": 2,
+     "wx": {
+      "t": 15.6,
+      "rh": 99,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 45,
+      "vis": 200,
+      "gust": 13.7,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "fog2",
+      "dark1"
+     ]
+    },
+    {
+     "km": 132,
+     "elev": 285,
+     "hour": "2026-12-01T05:00",
+     "level": 2,
+     "wx": {
+      "t": 17.6,
+      "rh": 98,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 45,
+      "vis": 220,
+      "gust": 11.9,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "fog2"
+     ]
+    },
+    {
+     "km": 144,
+     "elev": 734,
+     "hour": "2026-12-01T05:00",
+     "level": 2,
+     "wx": {
+      "t": 15,
+      "rh": 100,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 45,
+      "vis": 220,
+      "gust": 12.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "fog2",
+      "dark1"
+     ]
+    },
+    {
+     "km": 156,
+     "elev": 1227,
+     "hour": "2026-12-01T06:00",
+     "level": 1,
+     "wx": {
+      "t": 12.9,
+      "rh": 96,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 0,
+      "vis": 10280,
+      "gust": 9,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "dark1"
+     ]
+    },
+    {
+     "km": 167,
+     "elev": 1325,
+     "hour": "2026-12-01T06:00",
+     "level": 1,
+     "wx": {
+      "t": 12.3,
+      "rh": 96,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 0,
+      "vis": 10280,
+      "gust": 9,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "dark1"
+     ]
+    }
+   ],
+   "stability": {
+    "arrivalDate": "2026-12-01",
+    "fetchedAt": "2026-11-30T21:37:41.113Z",
+    "models": [
+     "ecmwf_ifs025",
+     "gfs_seamless",
+     "icon_seamless",
+     "ukmo_seamless"
+    ],
+    "missingModels": [],
+    "days": [
+     {
+      "date": "2026-12-01",
+      "leadDays": 1,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         0.9,
+         3.6,
+         2.1
+        ],
+        [
+         1.9,
+         0.1,
+         0.2
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0.4,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         99,
+         100,
+         100
+        ],
+        [
+         82,
+         99,
+         100
+        ],
+        [
+         100,
+         93,
+         91
+        ],
+        [
+         67,
+         95,
+         98
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-02",
+      "leadDays": 2,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         0.4,
+         0,
+         1.1
+        ],
+        [
+         0.3,
+         0.7,
+         2.8
+        ],
+        [
+         0.3,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0.6,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         100,
+         100,
+         100
+        ],
+        [
+         100,
+         100,
+         100
+        ],
+        [
+         100,
+         97,
+         100
+        ],
+        [
+         100,
+         70,
+         100
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-03",
+      "leadDays": 3,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         2.3,
+         2.4,
+         4.3
+        ],
+        [
+         6.4,
+         7.2,
+         3.2
+        ],
+        [
+         0.9,
+         0.2,
+         0
+        ],
+        [
+         2.4,
+         1,
+         0.3
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         100,
+         100,
+         100
+        ],
+        [
+         100,
+         100,
+         100
+        ],
+        [
+         100,
+         98,
+         100
+        ],
+        [
+         99,
+         100,
+         100
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-04",
+      "leadDays": 4,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         0.9,
+         1.5,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0.5,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         100,
+         100,
+         100
+        ],
+        [
+         100,
+         99,
+         99
+        ],
+        [
+         62,
+         88,
+         73
+        ],
+        [
+         100,
+         100,
+         98
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-05",
+      "leadDays": 5,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         0,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         100,
+         100,
+         100
+        ],
+        [
+         56,
+         71,
+         68
+        ],
+        [
+         69,
+         57,
+         null
+        ],
+        [
+         89,
+         95,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-06",
+      "leadDays": 6,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 2,
+       "changed": 0,
+       "values": [
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 2,
+       "changed": 1,
+       "values": [
+        [
+         94,
+         91,
+         null
+        ],
+        [
+         15,
+         97,
+         null
+        ],
+        [
+         99,
+         null,
+         null
+        ],
+        [
+         80,
+         null,
+         null
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "storm": {
+    "rulesVersion": "storm-1.0",
+    "fetchedAt": "2026-11-30T21:37:41.193Z",
+    "missingModels": [],
+    "worst": "NONE",
+    "segments": [
+     {
+      "fromKm": 0,
+      "toKm": 167,
+      "fromHour": "2026-12-01T02:00",
+      "toHour": "2026-12-01T06:00",
+      "level": "NONE",
+      "maxThunder": 0,
+      "capeMax": 30
+     }
+    ],
+    "points": [
+     {
+      "km": 0,
+      "hour": "2026-12-01T02:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       30,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 12,
+      "hour": "2026-12-01T02:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       30,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 24,
+      "hour": "2026-12-01T02:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       30,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0.03,
+       0.1,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 36,
+      "hour": "2026-12-01T03:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 48,
+      "hour": "2026-12-01T03:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 60,
+      "hour": "2026-12-01T03:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0.1
+      ]
+     },
+     {
+      "km": 72,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       10,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 84,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 96,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0.1
+      ]
+     },
+     {
+      "km": 108,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 120,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 132,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 144,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 156,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 167,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "slide": {
+    "source": "QĐ 18/2021/QĐ-TTg, Điều 46 + Bảng 6 Phụ lục XII",
+    "points": [],
+    "noDataCount": 0
+   }
+  },
+  {
+   "id": "YB-PHINH_HO-moto",
+   "from": "Yên Bái (TP)",
+   "to": "PHINH_HO",
+   "toName": "Phình Hồ (Trạm Tấu)",
+   "sunrise": "06:29",
+   "vehicle": "motorbike",
+   "speedKmh": 40,
+   "router": "valhalla-motorcycle",
+   "fallbackNote": null,
+   "departVN": "2026-12-01T03:53",
+   "distanceKm": 83.8,
+   "durationH": 2.1,
+   "maxElev": 1083,
+   "cautionNote": null,
+   "endGapKm": 0.01,
+   "endNote": null,
+   "destElev": 1083,
+   "level": 1,
+   "levelLabel": "Cần chú ý",
+   "noDataCount": 0,
+   "worst": [
+    {
+     "kind": "dark",
+     "level": 1,
+     "km": 84,
+     "text": "Qua đoạn núi lúc trời tối"
+    }
+   ],
+   "samples": [
+    {
+     "km": 0,
+     "elev": 52,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 17.9,
+      "rh": 94,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 8500,
+      "gust": 6.5,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 12,
+     "elev": 42,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 16.6,
+      "rh": 95,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 2,
+      "vis": 8620,
+      "gust": 9.4,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 24,
+     "elev": 170,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 16.1,
+      "rh": 95,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 8540,
+      "gust": 8.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 36,
+     "elev": 327,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 16,
+      "rh": 91,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 10400,
+      "gust": 5.8,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 48,
+     "elev": 253,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 17.7,
+      "rh": 88,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 12020,
+      "gust": 5,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 60,
+     "elev": 374,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 16,
+      "rh": 93,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 10620,
+      "gust": 7.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 72,
+     "elev": 402,
+     "hour": "2026-12-01T06:00",
+     "level": 0,
+     "wx": {
+      "t": 14.9,
+      "rh": 96,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 2,
+      "vis": 9000,
+      "gust": 5,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 84,
+     "elev": 1083,
+     "hour": "2026-12-01T06:00",
+     "level": 1,
+     "wx": {
+      "t": 13.1,
+      "rh": 84,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 17220,
+      "gust": 10.1,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "dark1"
+     ]
+    }
+   ],
+   "stability": {
+    "arrivalDate": "2026-12-01",
+    "fetchedAt": "2026-11-30T21:37:43.476Z",
+    "models": [
+     "ecmwf_ifs025",
+     "gfs_seamless",
+     "icon_seamless",
+     "ukmo_seamless"
+    ],
+    "missingModels": [],
+    "days": [
+     {
+      "date": "2026-12-01",
+      "leadDays": 1,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         1.5,
+         3.3,
+         0.6
+        ],
+        [
+         0.8,
+         0.7,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         3,
+         0.6
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 3,
+       "values": [
+        [
+         51,
+         74,
+         50
+        ],
+        [
+         100,
+         100,
+         12
+        ],
+        [
+         100,
+         76,
+         74
+        ],
+        [
+         99,
+         62,
+         9
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-02",
+      "leadDays": 2,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         1.4,
+         3.1,
+         1.8
+        ],
+        [
+         1.1,
+         0.9,
+         0.5
+        ],
+        [
+         0.1,
+         0.4,
+         0
+        ],
+        [
+         0,
+         0.3,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 4,
+       "values": [
+        [
+         93,
+         84,
+         17
+        ],
+        [
+         87,
+         87,
+         34
+        ],
+        [
+         100,
+         77,
+         60
+        ],
+        [
+         97,
+         5,
+         100
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-03",
+      "leadDays": 3,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         2.8,
+         3.8,
+         5.1
+        ],
+        [
+         1.4,
+         2.9,
+         1.7
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         2.2,
+         1.2
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         69,
+         99,
+         85
+        ],
+        [
+         100,
+         100,
+         98
+        ],
+        [
+         100,
+         75,
+         78
+        ],
+        [
+         32,
+         66,
+         70
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-04",
+      "leadDays": 4,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         2.1,
+         1.8,
+         2.1
+        ],
+        [
+         1.4,
+         1.4,
+         1.6
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0.1
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         90,
+         96,
+         85
+        ],
+        [
+         100,
+         96,
+         64
+        ],
+        [
+         39,
+         67,
+         55
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-05",
+      "leadDays": 5,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         0.3,
+         0,
+         0.6
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         0,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         73,
+         64,
+         26
+        ],
+        [
+         100,
+         79,
+         78
+        ],
+        [
+         54,
+         16,
+         null
+        ],
+        [
+         2,
+         0,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-06",
+      "leadDays": 6,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 2,
+       "changed": 0,
+       "values": [
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 2,
+       "changed": 1,
+       "values": [
+        [
+         96,
+         48,
+         null
+        ],
+        [
+         100,
+         100,
+         null
+        ],
+        [
+         100,
+         null,
+         null
+        ],
+        [
+         95,
+         null,
+         null
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "storm": {
+    "rulesVersion": "storm-1.0",
+    "fetchedAt": "2026-11-30T21:37:43.528Z",
+    "missingModels": [],
+    "worst": "NONE",
+    "segments": [
+     {
+      "fromKm": 0,
+      "toKm": 84,
+      "fromHour": "2026-12-01T04:00",
+      "toHour": "2026-12-01T06:00",
+      "level": "NONE",
+      "maxThunder": 0,
+      "capeMax": 0
+     }
+    ],
+    "points": [
+     {
+      "km": 0,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 12,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 24,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 36,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 48,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 60,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 72,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 84,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "slide": {
+    "source": "QĐ 18/2021/QĐ-TTg, Điều 46 + Bảng 6 Phụ lục XII",
+    "points": [],
+    "noDataCount": 0
+   }
+  },
+  {
+   "id": "HN-BA_VI-moto",
+   "from": "Hà Nội (Hồ Gươm)",
+   "to": "BA_VI",
+   "toName": "Đỉnh Ba Vì (Đỉnh Vua)",
+   "sunrise": "06:25",
+   "vehicle": "motorbike",
+   "speedKmh": 40,
+   "router": "valhalla-motorcycle",
+   "fallbackNote": null,
+   "departVN": "2026-12-01T04:18",
+   "distanceKm": 64.7,
+   "durationH": 1.62,
+   "maxElev": 1094,
+   "cautionNote": null,
+   "endGapKm": 0.48,
+   "endNote": null,
+   "destElev": 1094,
+   "level": 1,
+   "levelLabel": "Cần chú ý",
+   "noDataCount": 0,
+   "worst": [
+    {
+     "kind": "dark",
+     "level": 1,
+     "km": 65,
+     "text": "Qua đoạn núi lúc trời tối"
+    }
+   ],
+   "samples": [
+    {
+     "km": 0,
+     "elev": 11,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 20.5,
+      "rh": 94,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 8460,
+      "gust": 2.9,
+      "r24": 0.5,
+      "r72": 0.5,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 12,
+     "elev": 10,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 20.5,
+      "rh": 94,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 7920,
+      "gust": 1.1,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 24,
+     "elev": 15,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 20.6,
+      "rh": 93,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 2,
+      "vis": 8700,
+      "gust": 1.4,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 36,
+     "elev": 14,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 20.3,
+      "rh": 90,
+      "mm": 0,
+      "pop": 1,
+      "wmo": 3,
+      "vis": 10280,
+      "gust": 0.7,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 48,
+     "elev": 27,
+     "hour": "2026-12-01T06:00",
+     "level": 0,
+     "wx": {
+      "t": 19.7,
+      "rh": 93,
+      "mm": 0,
+      "pop": 2,
+      "wmo": 3,
+      "vis": 8340,
+      "gust": 6.1,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 65,
+     "elev": 1094,
+     "hour": "2026-12-01T06:00",
+     "level": 1,
+     "wx": {
+      "t": 12,
+      "rh": 95,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 8220,
+      "gust": 8.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "dark1"
+     ]
+    }
+   ],
+   "stability": {
+    "arrivalDate": "2026-12-01",
+    "fetchedAt": "2026-11-30T21:37:45.603Z",
+    "models": [
+     "ecmwf_ifs025",
+     "gfs_seamless",
+     "icon_seamless",
+     "ukmo_seamless"
+    ],
+    "missingModels": [],
+    "days": [
+     {
+      "date": "2026-12-01",
+      "leadDays": 1,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         0,
+         3.3,
+         0.3
+        ],
+        [
+         0.2,
+         0.3,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0.9
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         30,
+         99,
+         81
+        ],
+        [
+         98,
+         100,
+         100
+        ],
+        [
+         100,
+         94,
+         94
+        ],
+        [
+         75,
+         76,
+         100
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-02",
+      "leadDays": 2,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         0.3,
+         0.6,
+         1.2
+        ],
+        [
+         1.3,
+         0.3,
+         0.5
+        ],
+        [
+         0,
+         0.3,
+         0
+        ],
+        [
+         0.8,
+         0.6,
+         0.6
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         100,
+         100,
+         88
+        ],
+        [
+         100,
+         100,
+         97
+        ],
+        [
+         100,
+         95,
+         100
+        ],
+        [
+         100,
+         74,
+         100
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-03",
+      "leadDays": 3,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         0.9,
+         2.4,
+         2.7
+        ],
+        [
+         7.9,
+         10.3,
+         7.6
+        ],
+        [
+         0.2,
+         0.2,
+         0
+        ],
+        [
+         1.8,
+         0.9,
+         0.6
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         100,
+         96,
+         99
+        ],
+        [
+         100,
+         99,
+         100
+        ],
+        [
+         98,
+         95,
+         99
+        ],
+        [
+         100,
+         100,
+         100
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-04",
+      "leadDays": 4,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         0,
+         1.8,
+         0
+        ],
+        [
+         0,
+         0.3,
+         0.3
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.9,
+         1.2,
+         0.7
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 3,
+       "values": [
+        [
+         83,
+         100,
+         92
+        ],
+        [
+         100,
+         75,
+         65
+        ],
+        [
+         65,
+         86,
+         77
+        ],
+        [
+         73,
+         82,
+         89
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-05",
+      "leadDays": 5,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         0,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         96,
+         76,
+         41
+        ],
+        [
+         58,
+         100,
+         87
+        ],
+        [
+         82,
+         76,
+         null
+        ],
+        [
+         82,
+         95,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-06",
+      "leadDays": 6,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 2,
+       "changed": 0,
+       "values": [
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         0.5,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 2,
+       "changed": 2,
+       "values": [
+        [
+         80,
+         36,
+         null
+        ],
+        [
+         17,
+         98,
+         null
+        ],
+        [
+         78,
+         null,
+         null
+        ],
+        [
+         66,
+         null,
+         null
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "storm": {
+    "rulesVersion": "storm-1.0",
+    "fetchedAt": "2026-11-30T21:37:45.644Z",
+    "missingModels": [],
+    "worst": "NONE",
+    "segments": [
+     {
+      "fromKm": 0,
+      "toKm": 65,
+      "fromHour": "2026-12-01T04:00",
+      "toHour": "2026-12-01T06:00",
+      "level": "NONE",
+      "maxThunder": 0,
+      "capeMax": 20
+     }
+    ],
+    "points": [
+     {
+      "km": 0,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0.1,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 12,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 24,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       10,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 36,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       10,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 48,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       10,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 65,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "slide": {
+    "source": "QĐ 18/2021/QĐ-TTg, Điều 46 + Bảng 6 Phụ lục XII",
+    "points": [],
+    "noDataCount": 0
+   }
+  },
+  {
+   "id": "HN-SAPA-car",
+   "from": "Hà Nội (Hồ Gươm)",
+   "to": "SAPA_HAM_RONG",
+   "toName": "Thị trấn Sapa (Hàm Rồng)",
+   "sunrise": "06:33",
+   "vehicle": "car",
+   "speedKmh": 50,
+   "router": "osrm-car",
+   "fallbackNote": null,
+   "departVN": "2026-11-30T23:46",
+   "distanceKm": 313.9,
+   "durationH": 6.28,
+   "maxElev": 1514,
+   "cautionNote": null,
+   "endGapKm": 0,
+   "endNote": null,
+   "destElev": 1514,
+   "level": 1,
+   "levelLabel": "Cần chú ý",
+   "noDataCount": 0,
+   "worst": [
+    {
+     "kind": "dark",
+     "level": 1,
+     "km": 314,
+     "text": "Qua đoạn núi lúc trời tối"
+    }
+   ],
+   "samples": [
+    {
+     "km": 0,
+     "elev": 11,
+     "hour": "2026-12-01T00:00",
+     "level": 0,
+     "wx": {
+      "t": 21.2,
+      "rh": 89,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 9480,
+      "gust": 5.8,
+      "r24": 0.5,
+      "r72": 0.5,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 21,
+     "elev": 11,
+     "hour": "2026-12-01T00:00",
+     "level": 0,
+     "wx": {
+      "t": 21.4,
+      "rh": 89,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 7260,
+      "gust": 7.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 42,
+     "elev": 7,
+     "hour": "2026-12-01T01:00",
+     "level": 0,
+     "wx": {
+      "t": 21.5,
+      "rh": 87,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 7960,
+      "gust": 7.2,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 63,
+     "elev": 18,
+     "hour": "2026-12-01T01:00",
+     "level": 0,
+     "wx": {
+      "t": 21.8,
+      "rh": 85,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 10440,
+      "gust": 9,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 84,
+     "elev": 15,
+     "hour": "2026-12-01T01:00",
+     "level": 0,
+     "wx": {
+      "t": 21.3,
+      "rh": 85,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 12100,
+      "gust": 11.2,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 105,
+     "elev": 27,
+     "hour": "2026-12-01T02:00",
+     "level": 0,
+     "wx": {
+      "t": 19.2,
+      "rh": 92,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 10320,
+      "gust": 3.2,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 126,
+     "elev": 71,
+     "hour": "2026-12-01T02:00",
+     "level": 0,
+     "wx": {
+      "t": 17.8,
+      "rh": 94,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 2,
+      "vis": 8380,
+      "gust": 2.2,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 147,
+     "elev": 50,
+     "hour": "2026-12-01T03:00",
+     "level": 0,
+     "wx": {
+      "t": 17.2,
+      "rh": 93,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 2,
+      "vis": 8580,
+      "gust": 7.6,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 168,
+     "elev": 64,
+     "hour": "2026-12-01T03:00",
+     "level": 0,
+     "wx": {
+      "t": 18.2,
+      "rh": 86,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 12480,
+      "gust": 6.1,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 189,
+     "elev": 49,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 17.5,
+      "rh": 90,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 11300,
+      "gust": 5.8,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 209,
+     "elev": 97,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 17.4,
+      "rh": 88,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 13180,
+      "gust": 6.1,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 230,
+     "elev": 67,
+     "hour": "2026-12-01T04:00",
+     "level": 0,
+     "wx": {
+      "t": 16.1,
+      "rh": 95,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 9200,
+      "gust": 5.4,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 251,
+     "elev": 74,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 15.9,
+      "rh": 95,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 9640,
+      "gust": 5,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 272,
+     "elev": 152,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 16.5,
+      "rh": 86,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 17280,
+      "gust": 9,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 293,
+     "elev": 275,
+     "hour": "2026-12-01T06:00",
+     "level": 0,
+     "wx": {
+      "t": 15.8,
+      "rh": 85,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 3,
+      "vis": 17600,
+      "gust": 7.9,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 314,
+     "elev": 1514,
+     "hour": "2026-12-01T06:00",
+     "level": 1,
+     "wx": {
+      "t": 12.1,
+      "rh": 92,
+      "mm": 0,
+      "pop": 1,
+      "wmo": 3,
+      "vis": 12340,
+      "gust": 20.9,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "dark1"
+     ]
+    }
+   ],
+   "stability": {
+    "arrivalDate": "2026-12-01",
+    "fetchedAt": "2026-11-30T21:39:04.541Z",
+    "models": [
+     "ecmwf_ifs025",
+     "gfs_seamless",
+     "icon_seamless",
+     "ukmo_seamless"
+    ],
+    "missingModels": [],
+    "days": [
+     {
+      "date": "2026-12-01",
+      "leadDays": 1,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         0.6,
+         2.4,
+         2.1
+        ],
+        [
+         0.5,
+         0.4,
+         0.1
+        ],
+        [
+         0.1,
+         0.2,
+         0
+        ],
+        [
+         0.2,
+         2.5,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 4,
+       "values": [
+        [
+         100,
+         80,
+         65
+        ],
+        [
+         100,
+         87,
+         67
+        ],
+        [
+         96,
+         79,
+         70
+        ],
+        [
+         95,
+         18,
+         59
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-02",
+      "leadDays": 2,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0.2,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 3,
+       "values": [
+        [
+         100,
+         100,
+         79
+        ],
+        [
+         68,
+         76,
+         85
+        ],
+        [
+         97,
+         67,
+         29
+        ],
+        [
+         89,
+         100,
+         62
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-03",
+      "leadDays": 3,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         0.2,
+         0.4,
+         1.8
+        ],
+        [
+         0.4,
+         0.2,
+         0.4
+        ],
+        [
+         0.1,
+         0.5,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 3,
+       "values": [
+        [
+         11,
+         11,
+         65
+        ],
+        [
+         83,
+         100,
+         100
+        ],
+        [
+         86,
+         54,
+         39
+        ],
+        [
+         28,
+         0,
+         22
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-04",
+      "leadDays": 4,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         1.3,
+         2.6,
+         2.8
+        ],
+        [
+         0.2,
+         0,
+         1.5
+        ],
+        [
+         0,
+         0.3,
+         0
+        ],
+        [
+         0.3,
+         1.7,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         99,
+         99,
+         100
+        ],
+        [
+         100,
+         100,
+         100
+        ],
+        [
+         91,
+         86,
+         47
+        ],
+        [
+         40,
+         26,
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-05",
+      "leadDays": 5,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         0.9,
+         0.6,
+         0.2
+        ],
+        [
+         0.2,
+         0,
+         0.1
+        ],
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         0.3,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 3,
+       "values": [
+        [
+         99,
+         100,
+         86
+        ],
+        [
+         72,
+         95,
+         100
+        ],
+        [
+         77,
+         64,
+         null
+        ],
+        [
+         39,
+         91,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-06",
+      "leadDays": 6,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 2,
+       "changed": 0,
+       "values": [
+        [
+         1.5,
+         1.2,
+         null
+        ],
+        [
+         0,
+         0.9,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "STABLE",
+       "usable": 2,
+       "changed": 0,
+       "values": [
+        [
+         97,
+         100,
+         null
+        ],
+        [
+         100,
+         100,
+         null
+        ],
+        [
+         98,
+         null,
+         null
+        ],
+        [
+         46,
+         null,
+         null
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "storm": {
+    "rulesVersion": "storm-1.0",
+    "fetchedAt": "2026-11-30T21:39:04.992Z",
+    "missingModels": [],
+    "worst": "NONE",
+    "segments": [
+     {
+      "fromKm": 0,
+      "toKm": 314,
+      "fromHour": "2026-12-01T00:00",
+      "toHour": "2026-12-01T06:00",
+      "level": "NONE",
+      "maxThunder": 0,
+      "capeMax": 40
+     }
+    ],
+    "points": [
+     {
+      "km": 0,
+      "hour": "2026-12-01T00:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       40,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 21,
+      "hour": "2026-12-01T00:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       30,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 42,
+      "hour": "2026-12-01T01:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       30,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 63,
+      "hour": "2026-12-01T01:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 84,
+      "hour": "2026-12-01T01:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 105,
+      "hour": "2026-12-01T02:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 126,
+      "hour": "2026-12-01T02:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 147,
+      "hour": "2026-12-01T03:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 168,
+      "hour": "2026-12-01T03:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 189,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 209,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 230,
+      "hour": "2026-12-01T04:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 251,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 272,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       10,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 293,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       10,
+       0,
+       0,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0.1,
+       0
+      ]
+     },
+     {
+      "km": 314,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       10,
+       10,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "slide": {
+    "source": "QĐ 18/2021/QĐ-TTg, Điều 46 + Bảng 6 Phụ lục XII",
+    "points": [],
+    "noDataCount": 0
+   }
+  },
+  {
+   "id": "HUE-BACH_MA-car",
+   "from": "Huế (TP)",
+   "to": "BACH_MA",
+   "toName": "Bạch Mã (Vọng Hải Đài)",
+   "sunrise": "06:06",
+   "vehicle": "car",
+   "speedKmh": 50,
+   "router": "osrm-car",
+   "fallbackNote": null,
+   "departVN": "2026-12-01T04:31",
+   "distanceKm": 53.9,
+   "durationH": 1.08,
+   "maxElev": 1047,
+   "cautionNote": null,
+   "endGapKm": 2.26,
+   "endNote": "Tuyến CHƯA TỚI ĐÍCH: đường xe trên bản đồ dừng cách điểm đến 2,3 km chim bay (đoạn cuối là đường mòn, đường nội bộ hoặc bản đồ chưa có). Độ khó dọc đường chỉ tính tới điểm cuối của tuyến, đoạn còn lại tự tìm hiểu; Tóm tắt ngày tại đích lấy dự báo tại chính điểm đến.",
+   "destElev": 1278,
+   "level": 2,
+   "levelLabel": "Khó đi",
+   "noDataCount": 0,
+   "worst": [
+    {
+     "kind": "fog",
+     "level": 2,
+     "km": 0,
+     "text": "Sương mù, tầm nhìn ~380 m"
+    },
+    {
+     "kind": "dark",
+     "level": 1,
+     "km": 48,
+     "text": "Qua đoạn núi lúc trời tối"
+    }
+   ],
+   "samples": [
+    {
+     "km": 0,
+     "elev": 7,
+     "hour": "2026-12-01T05:00",
+     "level": 2,
+     "wx": {
+      "t": 22,
+      "rh": 99,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 45,
+      "vis": 380,
+      "gust": 6.1,
+      "r24": 9.8,
+      "r72": 67.6,
+      "rp": [
+       25.9,
+       31.9,
+       null
+      ]
+     },
+     "hz": [
+      "fog2"
+     ]
+    },
+    {
+     "km": 12,
+     "elev": 13,
+     "hour": "2026-12-01T05:00",
+     "level": 2,
+     "wx": {
+      "t": 21.5,
+      "rh": 100,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 45,
+      "vis": 280,
+      "gust": 9.7,
+      "r24": 6.8,
+      "r72": 65.6,
+      "rp": [
+       29.6,
+       29.2,
+       null
+      ]
+     },
+     "hz": [
+      "fog2"
+     ]
+    },
+    {
+     "km": 24,
+     "elev": 3,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 21.7,
+      "rh": 99,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 2,
+      "vis": 10280,
+      "gust": 7.9,
+      "r24": 5.8,
+      "r72": 72.8,
+      "rp": [
+       35.8,
+       31.2,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 36,
+     "elev": 12,
+     "hour": "2026-12-01T05:00",
+     "level": 0,
+     "wx": {
+      "t": 22.4,
+      "rh": 98,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 1,
+      "vis": 12440,
+      "gust": 6.1,
+      "r24": 5.3,
+      "r72": 100.4,
+      "rp": [
+       46.7,
+       48.4,
+       null
+      ]
+     },
+     "hz": []
+    },
+    {
+     "km": 48,
+     "elev": 603,
+     "hour": "2026-12-01T05:00",
+     "level": 2,
+     "wx": {
+      "t": 18.9,
+      "rh": 100,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 45,
+      "vis": 680,
+      "gust": 14,
+      "r24": 6.2,
+      "r72": 84.1,
+      "rp": [
+       38.8,
+       39.1,
+       null
+      ]
+     },
+     "hz": [
+      "fog2",
+      "dark1"
+     ]
+    },
+    {
+     "km": 54,
+     "elev": 1047,
+     "hour": "2026-12-01T06:00",
+     "level": 2,
+     "wx": {
+      "t": 16.1,
+      "rh": 100,
+      "mm": 0,
+      "pop": 0,
+      "wmo": 45,
+      "vis": 640,
+      "gust": 14,
+      "r24": 5.7,
+      "r72": 82.2,
+      "rp": [
+       37.4,
+       39.1,
+       null
+      ]
+     },
+     "hz": [
+      "fog2"
+     ]
+    }
+   ],
+   "stability": {
+    "arrivalDate": "2026-12-01",
+    "fetchedAt": "2026-11-30T21:39:08.071Z",
+    "models": [
+     "ecmwf_ifs025",
+     "gfs_seamless",
+     "icon_seamless",
+     "ukmo_seamless"
+    ],
+    "missingModels": [],
+    "days": [
+     {
+      "date": "2026-12-01",
+      "leadDays": 1,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         3,
+         2.5,
+         2.6
+        ],
+        [
+         1.8,
+         3.6,
+         1.5
+        ],
+        [
+         0,
+         1.6,
+         1.1
+        ],
+        [
+         6.6,
+         8.6,
+         7.9
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 3,
+       "values": [
+        [
+         41,
+         77,
+         95
+        ],
+        [
+         22,
+         70,
+         74
+        ],
+        [
+         82,
+         96,
+         95
+        ],
+        [
+         91,
+         95,
+         74
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-02",
+      "leadDays": 2,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         1.5,
+         1.5,
+         3.4
+        ],
+        [
+         2,
+         0.8,
+         4.1
+        ],
+        [
+         0,
+         0.1,
+         0
+        ],
+        [
+         1.2,
+         1.4,
+         0.7
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 3,
+       "values": [
+        [
+         48,
+         36,
+         75
+        ],
+        [
+         79,
+         100,
+         45
+        ],
+        [
+         82,
+         82,
+         78
+        ],
+        [
+         77,
+         50,
+         53
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-03",
+      "leadDays": 3,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         15.1,
+         12.9,
+         16.6
+        ],
+        [
+         7.3,
+         4.1,
+         6.8
+        ],
+        [
+         10.9,
+         7.6,
+         7.6
+        ],
+        [
+         5.6,
+         22.6,
+         25.6
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         100,
+         100,
+         100
+        ],
+        [
+         40,
+         100,
+         61
+        ],
+        [
+         98,
+         92,
+         100
+        ],
+        [
+         92,
+         61,
+         100
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-04",
+      "leadDays": 4,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         3.8,
+         2.3,
+         3.4
+        ],
+        [
+         2.1,
+         3.5,
+         1.4
+        ],
+        [
+         2.7,
+         4.3,
+         5.7
+        ],
+        [
+         0.6,
+         1.2,
+         2.8
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         88,
+         96,
+         99
+        ],
+        [
+         94,
+         73,
+         59
+        ],
+        [
+         95,
+         98,
+         98
+        ],
+        [
+         46,
+         36,
+         69
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-05",
+      "leadDays": 5,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         0,
+         0,
+         2.1
+        ],
+        [
+         0,
+         1.5,
+         0
+        ],
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0.3,
+         0,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 3,
+       "values": [
+        [
+         100,
+         78,
+         67
+        ],
+        [
+         34,
+         79,
+         62
+        ],
+        [
+         89,
+         77,
+         null
+        ],
+        [
+         49,
+         23,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-06",
+      "leadDays": 6,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 2,
+       "changed": 1,
+       "values": [
+        [
+         0.3,
+         0.6,
+         null
+        ],
+        [
+         2.1,
+         0.8,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ],
+        [
+         0.6,
+         null,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "STABLE",
+       "usable": 2,
+       "changed": 0,
+       "values": [
+        [
+         93,
+         89,
+         null
+        ],
+        [
+         83,
+         79,
+         null
+        ],
+        [
+         41,
+         null,
+         null
+        ],
+        [
+         30,
+         null,
+         null
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "storm": {
+    "rulesVersion": "storm-1.0",
+    "fetchedAt": "2026-11-30T21:39:08.343Z",
+    "missingModels": [],
+    "worst": "NONE",
+    "segments": [
+     {
+      "fromKm": 0,
+      "toKm": 54,
+      "fromHour": "2026-12-01T05:00",
+      "toHour": "2026-12-01T06:00",
+      "level": "NONE",
+      "maxThunder": 0,
+      "capeMax": 400
+     }
+    ],
+    "points": [
+     {
+      "km": 0,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       40,
+       0,
+       30,
+       60
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0.6
+      ]
+     },
+     {
+      "km": 12,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       40,
+       0,
+       40,
+       400
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0.2
+      ]
+     },
+     {
+      "km": 24,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       50,
+       0,
+       40,
+       400
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0.2
+      ]
+     },
+     {
+      "km": 36,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       50,
+       0,
+       50,
+       300
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0.3
+      ]
+     },
+     {
+      "km": 48,
+      "hour": "2026-12-01T05:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       50,
+       0,
+       40,
+       270
+      ],
+      "rain": [
+       0.03,
+       0,
+       0,
+       0.5
+      ]
+     },
+     {
+      "km": 54,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       60,
+       0,
+       30,
+       180
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0.1
+      ]
+     }
+    ]
+   },
+   "slide": {
+    "source": "QĐ 18/2021/QĐ-TTg, Điều 46 + Bảng 6 Phụ lục XII",
+    "points": [],
+    "noDataCount": 0
+   }
+  },
+  {
+   "id": "SAPA-O_QUY_HO-moto",
+   "from": "Sa Pa (TT)",
+   "to": "DEO_O_QUY_HO",
+   "toName": "Đèo Ô Quy Hồ",
+   "sunrise": "06:34",
+   "vehicle": "motorbike",
+   "speedKmh": 40,
+   "router": "valhalla-motorcycle",
+   "fallbackNote": null,
+   "departVN": "2026-12-01T05:44",
+   "distanceKm": 13.1,
+   "durationH": 0.33,
+   "maxElev": 1922,
+   "cautionNote": null,
+   "endGapKm": 0.03,
+   "endNote": null,
+   "destElev": 1922,
+   "level": 1,
+   "levelLabel": "Cần chú ý",
+   "noDataCount": 0,
+   "worst": [
+    {
+     "kind": "dark",
+     "level": 1,
+     "km": 0,
+     "text": "Qua đoạn núi lúc trời tối"
+    },
+    {
+     "kind": "cold",
+     "level": 1,
+     "km": 13,
+     "text": "Lạnh 9.3°C, cần áo ấm, găng tay"
+    }
+   ],
+   "samples": [
+    {
+     "km": 0,
+     "elev": 1480,
+     "hour": "2026-12-01T06:00",
+     "level": 1,
+     "wx": {
+      "t": 12.4,
+      "rh": 92,
+      "mm": 0,
+      "pop": 1,
+      "wmo": 3,
+      "vis": 12340,
+      "gust": 20.9,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "dark1"
+     ]
+    },
+    {
+     "km": 13,
+     "elev": 1922,
+     "hour": "2026-12-01T06:00",
+     "level": 1,
+     "wx": {
+      "t": 9.3,
+      "rh": 91,
+      "mm": 0,
+      "pop": 1,
+      "wmo": 3,
+      "vis": 12700,
+      "gust": 26.3,
+      "r24": 0,
+      "r72": 0,
+      "rp": [
+       0,
+       0,
+       null
+      ]
+     },
+     "hz": [
+      "cold1",
+      "dark1"
+     ]
+    }
+   ],
+   "stability": {
+    "arrivalDate": "2026-12-01",
+    "fetchedAt": "2026-11-30T21:39:10.516Z",
+    "models": [
+     "ecmwf_ifs025",
+     "gfs_seamless",
+     "icon_seamless",
+     "ukmo_seamless"
+    ],
+    "missingModels": [],
+    "days": [
+     {
+      "date": "2026-12-01",
+      "leadDays": 1,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         0.6,
+         2.4,
+         2.1
+        ],
+        [
+         0.5,
+         0.4,
+         0.1
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.2,
+         2.5,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 4,
+       "values": [
+        [
+         100,
+         80,
+         65
+        ],
+        [
+         100,
+         87,
+         67
+        ],
+        [
+         96,
+         77,
+         66
+        ],
+        [
+         95,
+         18,
+         59
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-02",
+      "leadDays": 2,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0.2,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 3,
+       "values": [
+        [
+         100,
+         100,
+         79
+        ],
+        [
+         68,
+         76,
+         85
+        ],
+        [
+         93,
+         75,
+         34
+        ],
+        [
+         89,
+         100,
+         62
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-03",
+      "leadDays": 3,
+      "rain": {
+       "verdict": "SLIGHT",
+       "usable": 4,
+       "changed": 1,
+       "values": [
+        [
+         0.2,
+         0.4,
+         1.8
+        ],
+        [
+         0.4,
+         0.2,
+         0.4
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 3,
+       "values": [
+        [
+         11,
+         11,
+         65
+        ],
+        [
+         83,
+         100,
+         100
+        ],
+        [
+         57,
+         10,
+         38
+        ],
+        [
+         28,
+         0,
+         22
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-04",
+      "leadDays": 4,
+      "rain": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         1.3,
+         2.6,
+         2.8
+        ],
+        [
+         0.2,
+         0,
+         1.5
+        ],
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         1.7,
+         0
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 2,
+       "values": [
+        [
+         99,
+         99,
+         100
+        ],
+        [
+         100,
+         100,
+         100
+        ],
+        [
+         67,
+         87,
+         51
+        ],
+        [
+         40,
+         26,
+         1
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-05",
+      "leadDays": 5,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 4,
+       "changed": 0,
+       "values": [
+        [
+         0.9,
+         0.6,
+         0.2
+        ],
+        [
+         0.2,
+         0,
+         0.1
+        ],
+        [
+         0,
+         0,
+         null
+        ],
+        [
+         0,
+         0.3,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "SHIFTING",
+       "usable": 4,
+       "changed": 3,
+       "values": [
+        [
+         99,
+         100,
+         86
+        ],
+        [
+         72,
+         95,
+         100
+        ],
+        [
+         83,
+         74,
+         null
+        ],
+        [
+         39,
+         91,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "date": "2026-12-06",
+      "leadDays": 6,
+      "rain": {
+       "verdict": "STABLE",
+       "usable": 2,
+       "changed": 0,
+       "values": [
+        [
+         1.5,
+         1.2,
+         null
+        ],
+        [
+         0,
+         0.9,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ],
+        [
+         0,
+         null,
+         null
+        ]
+       ]
+      },
+      "dawnCloud": {
+       "verdict": "STABLE",
+       "usable": 2,
+       "changed": 0,
+       "values": [
+        [
+         97,
+         100,
+         null
+        ],
+        [
+         100,
+         100,
+         null
+        ],
+        [
+         97,
+         null,
+         null
+        ],
+        [
+         46,
+         null,
+         null
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "storm": {
+    "rulesVersion": "storm-1.0",
+    "fetchedAt": "2026-11-30T21:39:10.545Z",
+    "missingModels": [],
+    "worst": "NONE",
+    "segments": [
+     {
+      "fromKm": 0,
+      "toKm": 13,
+      "fromHour": "2026-12-01T06:00",
+      "toHour": "2026-12-01T06:00",
+      "level": "NONE",
+      "maxThunder": 0,
+      "capeMax": 30
+     }
+    ],
+    "points": [
+     {
+      "km": 0,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       10,
+       10,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "km": 13,
+      "hour": "2026-12-01T06:00",
+      "level": "NONE",
+      "usable": 4,
+      "thunder": 0,
+      "cape": [
+       20,
+       10,
+       30,
+       0
+      ],
+      "rain": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "slide": {
+    "source": "QĐ 18/2021/QĐ-TTg, Điều 46 + Bảng 6 Phụ lục XII",
+    "points": [],
+    "noDataCount": 0
+   }
+  }
+ ]
+}
