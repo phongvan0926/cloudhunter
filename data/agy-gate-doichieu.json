@@ -1,34 +1,51 @@
 {
  "moiNhat": {
-  "ngay": "2026-11-29",
+  "ngay": "2026-11-30",
   "engine": "engine-2.8.3",
-  "hanhDong": "chua_du_mau",
-  "duDieuKienCham": false,
+  "hanhDong": "luot",
+  "duDieuKienCham": true,
   "vt": {
-   "n": 205,
-   "ngay": 7,
+   "n": 242,
+   "ngay": 8,
    "baoDung": 2,
-   "botSot": 25,
-   "baoNham": 22,
-   "dungKhong": 156
+   "botSot": 26,
+   "baoNham": 26,
+   "dungKhong": 188
   },
   "field": {
-   "n": 28,
-   "ngay": 8,
+   "n": 30,
+   "ngay": 9,
    "baoDung": 4,
-   "botSot": 18,
+   "botSot": 19,
    "baoNham": 0,
-   "dungKhong": 6
+   "dungKhong": 7
   },
   "nguoiDi": {
-   "n": 22,
+   "n": 23,
    "ngay": 5,
    "baoDung": 4,
-   "botSot": 16,
+   "botSot": 17,
    "baoNham": 0,
    "dungKhong": 2
   },
-  "ghiChu": "chưa đủ mẫu: FIELD 28/30 điểm-ngày và 22/10 ca CÓ (hoặc từ 2026-12-20); không in số phụ thuộc cổng, không kết luận"
+  "congG": {
+   "lossFA_vt": 26.9,
+   "lossTP_vt": 50,
+   "lossFA_field": null,
+   "lossTP_field": 0,
+   "thieuDuLieuCong_vt": 0,
+   "p5LossFA": 0,
+   "p5Hieu": -100,
+   "K": {
+    "K1": "CHUA_DU",
+    "K2": "TRUOT",
+    "K3": "CHUA_DU",
+    "K4": "DAT",
+    "K5": "DAT",
+    "K6": "CHUA_DU"
+   },
+   "ketLuan": "KHONG_GIU"
+  }
  },
  "lichSu": [
   {
@@ -371,6 +388,54 @@
     "dungKhong": 2
    },
    "ghiChu": "chưa đủ mẫu: FIELD 28/30 điểm-ngày và 22/10 ca CÓ (hoặc từ 2026-12-20); không in số phụ thuộc cổng, không kết luận"
+  },
+  {
+   "ngay": "2026-11-30",
+   "engine": "engine-2.8.3",
+   "hanhDong": "luot",
+   "duDieuKienCham": true,
+   "vt": {
+    "n": 242,
+    "ngay": 8,
+    "baoDung": 2,
+    "botSot": 26,
+    "baoNham": 26,
+    "dungKhong": 188
+   },
+   "field": {
+    "n": 30,
+    "ngay": 9,
+    "baoDung": 4,
+    "botSot": 19,
+    "baoNham": 0,
+    "dungKhong": 7
+   },
+   "nguoiDi": {
+    "n": 23,
+    "ngay": 5,
+    "baoDung": 4,
+    "botSot": 17,
+    "baoNham": 0,
+    "dungKhong": 2
+   },
+   "congG": {
+    "lossFA_vt": 26.9,
+    "lossTP_vt": 50,
+    "lossFA_field": null,
+    "lossTP_field": 0,
+    "thieuDuLieuCong_vt": 0,
+    "p5LossFA": 0,
+    "p5Hieu": -100,
+    "K": {
+     "K1": "CHUA_DU",
+     "K2": "TRUOT",
+     "K3": "CHUA_DU",
+     "K4": "DAT",
+     "K5": "DAT",
+     "K6": "CHUA_DU"
+    },
+    "ketLuan": "KHONG_GIU"
+   }
   }
  ]
 }

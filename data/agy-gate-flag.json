@@ -1,10 +1,15 @@
 {
   "enabled": false,
-  "locked": false,
+  "locked": true,
   "auto": true,
-  "engine": null,
-  "state": "bong",
+  "engine": "engine-2.8.3",
+  "state": "khong_giu",
   "since": null,
-  "looks": [],
-  "note": "Cờ cổng bóng agy (gd355/g2448). Chỉ scripts/agy-gate-loop.ts hoặc người sửa. enabled=true: worthGoing hiển thị = worthGoingBase && agyGate != khong. Xem NHAT-KY-HIEU-CHINH.md."
+  "looks": [
+    {
+      "date": "2026-11-30",
+      "result": "CHUA_DU"
+    }
+  ],
+  "note": "engine engine-2.8.3: đặt lại bộ đếm lượt (2026-11-30)"
 }
