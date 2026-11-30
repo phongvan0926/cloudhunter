@@ -32,7 +32,9 @@ jobs:
       - name: Còn vị trí chưa lấy không?
         id: need
         run: |
-          n=$(node -e "const f=require('./public/climate/monthly-v1.json');console.log(f.missing.filter(m=>!String(m.reason).startsWith('thiếu số mưa')).length)")
+          # Đếm cả điểm thư viện MỚI chưa có trong tệp (30/11/2026: bản cũ chỉ đếm `missing` nên thêm 6 điểm mà
+          # workflow báo "thiếu 0" rồi tự tắt, không lấy gì).
+          n=$(node -e "const f=require('./public/climate/monthly-v1.json');const s=require('./data/spots.json');const moi=s.filter(x=>!f.locations['sp:'+x.key]).map(x=>x.key);if(moi.length)console.error('điểm thư viện chưa có khí hậu: '+moi.join(', '));console.log(f.missing.filter(m=>!String(m.reason).startsWith('thiếu số mưa')).length+moi.length)")
           echo "còn thiếu $n mục"
           echo "n=$n" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
