@@ -302,3 +302,8 @@ Anh Phong chốt (câu q5f70): điểm máy không chắc thì gắn `needsRevie
   Google Maps headless (Playwright) cho toạ độ/plus code từ trang địa điểm (`button[data-item-id="address"]`, hoặc `!3d..!4d..`
   trong link ServiceLogin `continue=`).
 - Chi phí: xếp hạng nay 63 điểm (+3, ~+5% lượt Open-Meteo); 5 điểm `needsReview` không vào xếp hạng nên không tốn thêm.
+- **Kết quả anh xác minh (30/11/2026, phiếu g942d, qua 6 thẻ tích trên Trạm):** Mí Pó, Vọng Lạc, Lau Camping ĐÚNG ->
+  gỡ `needsReview`, lên xếp hạng. Lau Camping: plus code anh gửi (H5P4+JMW) trùng đúng ghim máy đặt; máy nghi chỉ vì ghim cách
+  điểm `PHINH_HO` (Trạm Tấu) ~40km, toạ độ vốn đúng. Bài học: địa chỉ Google ghi tên xã mà cách điểm cùng tên trong thư viện xa
+  thì đó là HAI chỗ khác nhau, không phải ghim sai. Đồng Phai, Hồng An anh chọn BỎ -> đã xoá. Thư viện 66 điểm, 0 `needsReview`,
+  xếp hạng 66 điểm (~+10% lượt Open-Meteo so với 60 trước 30/11).

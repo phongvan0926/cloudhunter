@@ -602,3 +602,4 @@ tách người đi+FB và vệ tinh, CI bootstrap theo ngày. Chỉ dùng ngày 
 Không đổi ngưỡng/luật/`ENGINE_VERSION`. Thêm chắc 3 điểm (YEN_TU, SUOI_GIANG, Y_TY: OSM + Google + DEM), thêm 5 điểm `needsReview`
 (MI_PO, VONG_LAC, LAU_PHINH_HO, DONG_PHAI, HONG_AN) đứng ngoài xếp hạng tới khi anh xác minh qua trang ngoài repo. Không gắn lại
 nhãn bài FB cũ vào điểm mới (điểm mới chưa có bản chụp nên không có cặp chấm). Chi tiết: `docs/engine-2-8-x-va-diem-needsreview.md`.
+- 30/11/2026 (phiếu g942d): anh xác minh xong. Gỡ `needsReview` MI_PO, VONG_LAC, LAU_PHINH_HO; xoá DONG_PHAI, HONG_AN. Thư viện 66 điểm, không đổi engine.

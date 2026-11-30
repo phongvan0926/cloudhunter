@@ -459,6 +459,8 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
   // của Photon/OSM thực ra là Hang Dơi -> KHÔNG thêm Mộc Sương; Na Ngoi bài chỉ ghi "miền tây Nghệ An" -> không thêm;
   // "đỉnh SAMU" = SA_MU_U_BO sẵn có (Google 9C3J+V3 cách 360m, DEM 2730m); Y Tý giữ alias cũ ở NGAI_THAU_THUONG để không
   // đổi cách calibrate ánh xạ báo cáo cũ.
+  // Kết quả anh xác minh 30/11/2026 (#g942d): Mí Pó, Vọng Lạc, Lau Camping ĐÚNG -> gỡ needsReview; Đồng Phai và
+  // Hồng An anh chọn BỎ (không biết chỗ đứng) -> đã xoá khỏi thư viện; 3 điểm chắc giữ nguyên.
   YEN_TU: {
     name: "Đỉnh Yên Tử (chùa Đồng, Quảng Ninh)",
     lat: 21.16078, lon: 106.71493, elevation: 1068,   // nguồn: OSM node 4886986961 "Núi Yên Tử" natural=peak; Google "Chùa Đồng Yên Tử" 5P67+9X8 lệch 15m; DEM 1011m; 1068m = số công bố
@@ -479,37 +481,20 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
   },
   MI_PO: {
     name: "Coffee Mí Pó (thôn Há Súng, Mèo Vạc)",
-    lat: 23.22525, lon: 105.41564, elevation: 1122,   // nguồn: Google Maps "Coffe Mí Pó, Điểm Ngắm cảnh thôn Há Súng" (máy tìm theo tên), DEM 1122m
+    lat: 23.22525, lon: 105.41564, elevation: 1122,   // nguồn: Google Maps "Coffe Mí Pó, Điểm Ngắm cảnh thôn Há Súng" (máy tìm theo tên), DEM 1122m; anh Phong xác nhận đúng chỗ 30/11/2026 (#q1428)
     zone: "A_CLOUD_TRAP",
-    aliases: ['mí pó', 'mi po', 'coffee mí pó', 'cafe mí pó', 'há súng', 'ha sung'],
-    needsReview: 'Toạ độ lấy từ Google Maps theo tên quán (không có trong OSM), chưa ai xác nhận đúng chỗ đứng chụp.'
+    aliases: ['mí pó', 'mi po', 'coffee mí pó', 'cafe mí pó', 'há súng', 'ha sung']
   },
   VONG_LAC: {
     name: "Đỉnh Vọng Lạc (Cao Phong)",
-    lat: 20.68601, lon: 105.40120, elevation: 980,   // nguồn: Google Maps "Đỉnh Vọng Lạc" (điểm người dùng tạo) MCP2+CF4, DEM 980m
+    lat: 20.68601, lon: 105.40120, elevation: 980,   // nguồn: Google Maps "Đỉnh Vọng Lạc" (điểm người dùng tạo) MCP2+CF4, DEM 980m (chưa có độ cao công bố); anh Phong xác nhận đúng chỗ 30/11/2026 (#q62d8)
     zone: "A_CLOUD_TRAP",
-    aliases: ['vọng lạc', 'vong lac', 'đỉnh vọng lạc', 'hợp phong', 'xóm mừng'],
-    needsReview: 'Toạ độ từ điểm do người dùng Google Maps tự tạo, không có trong OSM; độ cao chưa có số công bố (đang lấy DEM).'
+    aliases: ['vọng lạc', 'vong lac', 'đỉnh vọng lạc', 'hợp phong', 'xóm mừng']
   },
   LAU_PHINH_HO: {
     name: "Lau Camping (Phình Hồ)",
-    lat: 21.58661, lon: 104.15670, elevation: 1477,   // nguồn: Google Maps "Lau Ecolodge Phình Hồ" H5P4+JMW, DEM 1477m
+    lat: 21.58661, lon: 104.15670, elevation: 1477,   // nguồn: Google Maps "Lau Ecolodge Phình Hồ" H5P4+JMW (anh Phong gửi đúng mã này 30/11/2026, #qe6f2), DEM 1477m; KHÁC điểm PHINH_HO (Trạm Tấu) cách ~40km
     zone: "A_CLOUD_TRAP",
-    aliases: ['lau camping', 'lau ecolodge', 'lau phình hồ', 'pá lau'],
-    needsReview: 'Google ghi địa chỉ Phình Hồ nhưng toạ độ cách xã Phình Hồ (PHINH_HO) ~40km về phía tây; ứng viên khác: bản Pá Lau (OSM) 21.5603, 104.4655, DEM 672m.'
-  },
-  DONG_PHAI: {
-    name: "Đồng Phai (Hộ Đáp, Lục Ngạn)",
-    lat: 21.54939, lon: 106.59634, elevation: 103,   // nguồn: Google Maps thôn "Đồng Phai, Sơn Hải", DEM 103m; đồi quanh 3km DEM <= 201m
-    zone: "A_CLOUD_TRAP",
-    aliases: ['đồng phai', 'dong phai', 'hộ đáp', 'ho dap', 'lục ngạn', 'luc ngan', 'sơn hải'],
-    needsReview: 'Toạ độ = trung tâm thôn (Google), không phải chỗ đứng ngắm; đồi quanh đó chỉ cao <= 201m (DEM), chưa biết đồi nào.'
-  },
-  HONG_AN: {
-    name: "Hồng An (Bảo Lạc)",
-    lat: 22.86045, lon: 105.82960, elevation: 1322,   // nguồn: Google Maps "UBND Xã Hồng An", DEM 1322m
-    zone: "A_CLOUD_TRAP",
-    aliases: ['hồng an', 'hong an', 'hồng an bảo lạc', 'lũng nà', 'lung na'],
-    needsReview: 'Toạ độ = UBND xã Hồng An; bình luận bài gốc nhắc "Lũng Nà" (thôn ở Cô Ba, 23.0271, 105.7248, DEM 1475m, cách ~20km). Chưa biết chỗ đứng.'
+    aliases: ['lau camping', 'lau ecolodge', 'lau phình hồ']
   }
 };
