@@ -65,7 +65,8 @@ phải nhớ:
 
 #### Thứ bậc nguồn và cách chấm
 
-Khi cùng điểm và ngày: **người đi / ảnh có giờ > FB_AUTO > vệ tinh.** Facebook đứng trên vệ tinh
+Khi cùng điểm và ngày: **người đi / ảnh có giờ > FB_AUTO > vệ tinh.** FB_DISCOVER (bài tìm qua Google ở mọi nơi, từ 30/11/2026)
+là nguồn BÓNG, chấm riêng, chưa vào thứ bậc này (xem `docs/thu-thap-bang-chung-hang-ngay.md` mục 30/11). Facebook đứng trên vệ tinh
 vì ở Tà Xùa vệ tinh mù với sương thung lũng (đã thấy từ 02/09). Lượt đầu đo được: ba ngày Facebook
 nói có biển mây dày mà vệ tinh không bị che (27/09, 02/10, 03/10), vệ tinh ghi CLEAR cả ba. Ngày
 03/10 người dùng cũng báo có biển mây.

@@ -44,3 +44,19 @@ Làm đủ bước khám phá; nếu Facebook đòi đăng nhập thì dùng h�
 Đã dựng `kham_pha.py` trong bộ thu (ngoài repo) ở CHẾ ĐỘ BÓNG, gắn vào lượt 20:30. Lượt thử 23/11 13:30:
 8 truy vấn trong hồ sơ Cloak không CAPTCHA, ra 14/23/19/21/23/15/6/23 bài FB; mở 4 bài đều lấy được giờ đăng thật
 (06:33-09:56 ngày 23/11) và ảnh chụp màn hình bài. Chưa gắn nhãn, chưa nhập calibrate: xét sau 1 tuần bóng.
+
+
+## Nâng cấp 30/11/2026 (phiếu g148e): mở nhiều hơn, gắn nhãn, lọc bài bán hàng
+
+Đo trước khi nâng: 29/11 có 80 ứng viên Google, các nơi anh Phong thấy có biển mây sáng 29/11 (Mẫu Sơn, SAMU, đồi Mộc Sương,
+Lau Camping Phình Hồ, Mí Pó là reel) đã nằm trong danh sách nhưng không được mở (trần 15 bài, bỏ reel). Nhãn tay 45 bài đã mở
+23/28/29-11 (agent độc lập): 13 tại chỗ trong ngày, 9 bán hàng, 16 tổng hợp tin, 3 không liên quan, 4 không đọc được.
+- Bộ thu: 16 truy vấn cố định (thêm 8 chuỗi vùng OR), <= 36 bài/ngày, mở cả reel/video, không mở lại bài đã mở trong 7 ngày.
+- Gắn nhãn `gan_nhan_kham_pha.py`: LLM chỉ mô tả, CỔNG BẰNG CODE quyết (chi tiết README bộ thu, bước 1c). Dấu hiệu bán hàng/ảnh cũ
+  đo trên mẫu: số điện thoại/Zalo, "inbox/ib/lh", giá ("1.790k"), "combo", "lịch trình 2N2Đ", tên trang Tour/Travel/Homestay,
+  tít câu view ("đang viral", "tiên cảnh"), ảnh ghi nguồn người khác ("Cre:"), ảnh AI, thời gian mơ hồ ("mùa săn mây", "cuối tháng").
+  Dấu hiệu tốt: ngày/giờ cụ thể trong chữ hoặc in trên ảnh, check-in "tại ...", "sáng nay" khớp giờ đăng buổi sáng.
+- Nhập: `scripts/import-fb-discover.ts <nhan-kham-pha.json>` -> `data/observations/fb-discover-reports.json`. NGUỒN BÓNG:
+  calibrate in riêng (đáng đi trên riêng nguồn này + độ khớp với người đi/FB_AUTO và với vệ tinh), không trộn vào số chính.
+  Luật thăng hạng chốt trước (`scripts/fb-discover.ts` DISCOVER_PROMOTE, NHAT-KY 30/11): >= 15 cặp trùng, khớp >= 85%, >= 5 ngày.
+- Địa danh có biển mây ngoài thư viện gom ở `dia-danh-moi.json` của bộ thu (gợi ý thêm điểm, phải xác minh theo luật 8).

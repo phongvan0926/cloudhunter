@@ -81,6 +81,7 @@ Mục lục: đọc đúng tệp khi làm việc tương ứng. Không viết `@
 - `docs/luong-du-lieu-file-chinh-backlog.md` - đọc khi cần bảng file chính, luồng dữ liệu v5, hoặc backlog.
 - `docs/cung-duong-kiem-chung.md` - đọc khi đụng ngưỡng độ khó cung đường, bản chụp tuyến, hay có báo cáo chuyến đi thật.
 - `docs/tong-hop-ca-va-hoc-tu-du-lieu.md` - đọc khi gom ca lẻ thành đợt sửa engine, khi nghĩ tới machine learning, hoặc mở đợt FOG (lịch chốt trước: >= 15 ca FOG-bỏ sót hoặc 15/12/2026).
+- `docs/ban-tuan-theo-lead.md` - đọc khi ai đó nói "dự báo 7 ngày đúng hơn" hay muốn dùng bản tuần để đổi đáng đi (đo 30/11: lead xa không có kỹ năng, chỉ báo ✓ nhiều hơn; hướng A đăng ký trước trong NHAT-KY).
 - `docs/skyradar-doi-chung.md` - đọc khi so với đối thủ skyradar.vn, hoặc chạy `tools/skyradar-shadow.py` (chụp phán quyết biển mây của họ để đối chứng; KHÔNG dùng làm nhãn sự thật).
 
 `services/routeService.ts` + `components/RouteWeather.tsx` (19/11/2026, phiếu gcc29, định hướng số 1): thời tiết + độ khó CUNG ĐƯỜNG.
@@ -126,6 +127,7 @@ rạng sáng, độ ổn định dùng `destElev`). Đổi `search_radius`/costi
 (3) `scripts/count-calls.ts`: `countCallsAs('<script>')` ở đầu snapshot-forecast/-week/-routes, climate-monthly, regional-days, check-route-ends bọc
 `globalThis.fetch`, in khi thoát `[đếm gọi mạng] nguồn=<script>: <máy chủ> n lần (k hỏng) (~w lượt quy đổi)`; `w` là ước theo công thức Open-Meteo.
 Test: `tests/count-calls.test.ts`, `tests/route.test.ts` (mục vòng 7). Cách chấm: `docs/cung-duong-kiem-chung.md` mục 8-9.
+Nguồn BÓNG FB_DISCOVER (30/11/2026, phiếu g148e): bộ thu khám phá (Google -> bài FB mọi nơi, 16 truy vấn, <= 36 bài, có reel) + bộ gắn nhãn LLM-mô-tả/cổng-code lọc bài bán hàng/ảnh không ngày; nhập bằng `scripts/import-fb-discover.ts` vào `data/observations/fb-discover-reports.json`; calibrate in riêng, KHÔNG trộn vào số chính tới khi đạt luật thăng hạng chốt trước (`scripts/fb-discover.ts`, NHAT-KY 30/11) và anh duyệt. Test `tests/fb-discover.test.ts`. Chi tiết `docs/thu-thap-bang-chung-hang-ngay.md`.
 Nhãn Facebook cho cung đường do bộ thu FB (ngoài repo) gắn bằng luật chữ, không LLM; tóm tắt số ở `docs/cung-duong-kiem-chung.md` mục 2.
 Shadow skyradar: job `skyradar` (cùng cron snapshot) chạy `tools/skyradar-shadow.py` -> `data/skyradar-shadow/<YYYY-MM-DDTHHMM>.json`
 (mã thoát 0/3/1, thiếu thì job ĐỎ); `scripts/shadow-contrast.ts` in bảng đối chứng trong calibrate, luật chọn bản chụp chốt trước, không chỉnh.
@@ -232,7 +234,7 @@ Lịch sử: `historyService` 10 lần phân tích; `rankingService.archiveRanki
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 295 test (cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 301 test (nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 

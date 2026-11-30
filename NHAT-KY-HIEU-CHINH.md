@@ -552,3 +552,48 @@ Chi tiết hoá cách tính (28/11 12:30, phiếu gb6fe, viết TRƯỚC khi ch�
 - **Phản biện độc lập (agent khí tượng vùng núi, 13 ý; xử lý từng ý):** (1 CHẶN) Ri khối lớp dày 300-700 m với ngưỡng 0,25 quá dễ dãi: đứt gió + bước nhảy θ dồn ở nắp mỏng 50-150 m nên Ri cục bộ chỉ 1/3-1/10 Ri khối; ngưỡng cho lớp thô cỡ 0,5-1 -> nhận, là lý do chính không bật. (2) Nội suy gió tuyến tính về mặt mây vừa thổi phồng gió trong lớp vừa ép nhỏ ΔU (thổi phồng Ri); nên ΔU = w850 - w925 -> nhận cho đợt sau. (3) Gió max 04-09h ghép với T lúc 06h là sai cặp (gió max hay rơi 8-9h khi nắp đã vỡ) -> nhận cho đợt sau (cần gió cùng giờ, phải sửa `aggregateDayModel`). (4) Cột 1D bỏ qua sóng núi/rotor; θ khô không phải θv/θe -> ghi chú. (5 CHẶN) Thay cả nhánh gió tại chỗ đứng cho đỉnh >= 2.200 m là thay đổi thứ hai bị gộp: Chiêu Lầu Thi được cứu nhờ bỏ nhánh đỉnh cao, không nhờ tách tầng; nhóm đỉnh cao/Zone B chiếm 10/25 ca nhầm thêm -> nhận: lợi chính danh trên người đi chỉ còn 1 ca (Tà Xùa 27/11), cả hai ca cùng một ngày. Đây là lỗi chi tiết hoá của chính em lúc 12:30. (6 CHẶN) Zone B: gió kênh hoá tầng thấp bị mô hình lưới thô làm mịn nên "gió trong lớp" ở Zone B thấp có hệ thống -> nhận. (7) Bạch Mã là mây tầng tích ven biển do gió mùa đông bắc, không phải sương bức xạ bị nhốt (6 ca nhầm, 0 bắt) -> nhận. (8) `isWorthGoing` không xét điểm, DISSIPATING đang làm cổng lọc ngầm (ca thành đáng đi với điểm 5-16) -> ghi vào việc tồn đọng, đổi thì phải đăng ký riêng. (9) FSI/chỉ số kỹ thuật vẫn đọc gió 850 -> chỉ áp nếu bật. (10 CHẶN) Đổi 25 lời khuyên sai thêm lấy 1 ca người đi chính danh là không đáng -> nhận. (11) Bật riêng dòng cảnh báo "gió 850 trên nắp, có thể tan sớm, lên trước 8h", không đổi điểm/trạng thái/đáng đi -> ĐÃ LÀM (tinh chỉnh nhỏ: chỉ là chữ). (12) Đề xuất biến thể H' hẹp hơn -> ghi dưới. (13) Nếu bật thì chỉ cho cổng trạng thái, giữ phạt điểm phần nào -> ghi chú.
 - **Đã làm:** `decoupledCloudWind` (export) + cờ thử nghiệm `windDecouple` (mặc định TẮT) giữ làm công cụ đo; dòng cảnh báo tan sớm luôn hiện trong lời giải thích khi gió 850 >= "High" và lớp mặt mây->850 có Ri khối >= 0,25 (không đổi số nào: chấm lại V0 sau khi sửa vẫn y 37/3/431). Test `tests/engine.test.ts` mục "cổng gió tách tầng" dùng ca thật UKMO Tà Xùa 27/11 (`tests/fixtures/winddecouple-taxua-20261127.json`); đột biến bật H mặc định -> test đỏ (đã thử).
 - **Đợt sau (H', chưa đăng ký chính thức):** giữ nguyên nhánh gió đỉnh cao; loại Zone B và điểm ngoài Tây Bắc/Việt Bắc; ΔU = w850 - w925 cùng giờ 06h (cần sửa `aggregateDayModel`); ngưỡng Ri khối cho lớp thô chọn theo tài liệu (vd 1,0), không dò; thêm điều kiện ΔH >= biên đáng đi. VÌ H' được nghĩ ra SAU khi xem danh sách ca của mẻ này, nó KHÔNG được chấm trên mẻ này làm bằng chứng: chỉ chấm trên nhãn mới (>= 20 ca người đi+FB mới sau 28/11, hoặc gộp vào đợt FOG 15/12), và phép chấm phải tách lợi theo cơ chế. Muốn có gió nhiều mực hơn trong lớp mây thì phải xin thêm biến (tốn hạn mức): chưa làm.
+
+### 30/11/2026 - ĐĂNG KÝ TRƯỚC nguồn bóng FB_DISCOVER (phiếu g148e). Viết TRƯỚC khi nhìn kết quả gắn nhãn 105 bài khám phá 23-29/11.
+Bối cảnh: anh Phong thấy trên Google/FB sáng 29/11 nhiều nơi có biển mây (Lau Camping Phình Hồ, Mẫu Sơn, Suối Giàng, đồi Mộc Sương, SAMU,
+Mí Pó...). Bộ khám phá (cloudhunter-mxh `kham_pha.py`, chế độ bóng từ 23/11) đã có các bài đó trong danh sách ứng viên Google 29/11 (80
+ứng viên) nhưng chỉ mở 15 bài/ngày và bỏ reel. Nhãn tay 45 bài 23/28/29-11 (agent độc lập, chỉ đọc chữ + ảnh chụp màn hình): 13 tại chỗ
+trong ngày, 9 bán hàng, 16 tổng hợp tin, 3 không liên quan, 4 không đọc được; tức ~70% bài Google trả về không dùng làm nhãn được.
+Thay đổi bộ thu (không phải engine): 16 truy vấn cố định (thêm 8 chuỗi vùng), <= 36 bài/ngày, mở cả reel/video, không mở lại bài đã mở
+7 ngày trước. Bộ gắn nhãn mới `gan_nhan_kham_pha.py`: LLM chỉ MÔ TẢ (loại bài, địa danh -> spotKey + mức khớp, bằng chứng ngày, ngày chụp
+ước, buổi, seaLevel, độ dày, dấu hiệu bán hàng, độ tin); CỔNG BẰNG CODE quyết: loại bài khác TAI_CHO_TRONG_NGAY, không giờ đăng thật,
+không thuộc thư viện, ngày chụp ước khác ngày đăng (trừ ảnh in ngày hôm trước khi đăng sau nửa đêm) -> loại; không bằng chứng ngày -> trần
+0,4; ngày chỉ theo chữ -> trần 0,75; dấu hiệu bán hàng (regex chữ hoặc LLM thấy) mà không có dấu giờ trên ảnh/live -> trần 0,5; khớp GAN
+(cùng khu, chỗ đứng khác) -> cần người xem. Dùng lại `fbUsable` (độ tin >= 0,6, không cần người xem) - không đặt ngưỡng mới.
+Đã biết trước khi chấm (ghi để không giả vờ): regex bán hàng có "check in", "tour", "homestay" nên bắt cả bài khách check-in tại chỗ; bài
+mẫu Tà Xùa 29/11 7:12 (người bán đăng đúng ngày, có số điện thoại) bị kẹp 0,5. Giữ nguyên bản 1 (PHIEN_BAN 1); muốn nới thì làm bản 2
+và chấm trên bài MỚI (sau 30/11), không chấm trên 105 bài này.
+Luật dùng (chốt trước):
+1. FB_DISCOVER là NGUỒN BÓNG: `scripts/calibrate.ts` in riêng (a) luật đáng đi trên chỉ các cặp FB_DISCOVER, (b) độ khớp có/không với
+   người đi + FB_AUTO cùng điểm-ngày, (c) độ khớp với vệ tinh (chỉ tham khảo: vệ tinh mù sương thung lũng). KHÔNG đè, không trộn vào số chính.
+2. Được ĐỀ XUẤT trộn vào số chính (thứ bậc sau FB_AUTO, trước vệ tinh) khi đủ CẢ: >= 15 cặp trùng với người đi/FB_AUTO đủ tin, khớp
+   có/không >= 85% trên các cặp đó, các cặp trùng đến từ >= 5 ngày độc lập. Đếm từ dữ liệu có từ 30/11 trở đi cộng dồn với kho cũ, không
+   bỏ ca nào. Đạt cũng chỉ là đề xuất: anh duyệt mới trộn, và không đổi ngưỡng/engine theo nhãn này nếu chưa qua Luật cổng.
+3. Không chỉnh cổng/trần/regex của bản 1 theo kết quả (b) hay (c). Bản 2 nếu có phải đăng ký ở đây trước.
+
+### 30/11/2026 - Bản tuần theo lead (phiếu g148e, đo + ĐĂNG KÝ TRƯỚC hướng A). Không sửa engine.
+Câu hỏi của anh: "2 ngày cuối tuần ở Hang Kia có biển mây, app báo sai mà dự báo 7 ngày lại đúng". Đo (agent độc lập, `scripts/week-lead-skill.py`,
+`docs/ban-tuan-theo-lead.md`): luật đáng đi hai bảng giống hệt (`isWorthGoing`, điểm không vào luật). Trên cùng cặp người đi+FB, độ nhạy bản
+tuần L1 32%, L2-L5 20-22%, L6 19%, L7 16%, bản hằng ngày 21-30%; Peirce L1 +0,26 giảm về ~0 ở L6-7 (L6 -0,04 [-0,25..+0,17]). Vệ tinh: ~0 mọi lead.
+Lead xa báo đáng đi nhiều hơn (11-12% ô so với 9%); đọc "có lần chụp nào báo ✓" = độ nhạy 55% nhưng báo nhầm 40% (người đi+FB) / 44% (vệ tinh).
+Hang Kia 28-29/11 trúng ở L6-7 là may: cùng mẻ, L6-7 cho 28/11 báo ✓ ở 4 điểm, trúng 2 nhầm 2; ΔH Hang Kia nhảy -2112..+452 m giữa các lead.
+Lỗi chính là 19 ca có mà MỌI lead và bản hằng ngày cùng sót (DISSIPATING/FOG/RAIN) - thuộc đợt FOG-bỏ sót đã hẹn (>= 15 ca hoặc 15/12/2026).
+Đã làm: chỉ thêm số đo vào chú thích ô viền đứt của bảng tuần (chữ hiển thị). KHÔNG gộp lead theo kiểu HOẶC (sửa lớn, lợi ích nằm trong chính ca 28-29/11).
+ĐĂNG KÝ TRƯỚC hướng A (chưa làm UI): "ô tuần mà nhiều lần chụp trước đã báo ✓ thì nhiều khả năng có biển mây hơn". Nhóm k = số lần chụp TRƯỚC
+(lead 2..7) báo ✓ cho cùng (điểm, ngày): 0, 1, >= 2. Giả thuyết: tỉ lệ có biển mây tăng đơn điệu theo k. Đo bằng tỉ lệ có theo nhóm + Peirce,
+tách người đi+FB và vệ tinh, CI bootstrap theo ngày. Chỉ dùng ngày đích TỪ 01/12/2026; chấm MỘT lần khi >= 30 cặp người đi+FB mới. Đạt thì chỉ
+đề xuất hiện "k/n lần chụp" trên ô tuần (UI, không đổi đáng đi). Không đổi nhóm k theo kết quả.
+
+### 30/11/2026 - KẾT QUẢ lượt gắn nhãn đầu FB_DISCOVER v1 (phiếu g148e, đo SAU đăng ký trước ở trên, v1 không sửa theo kết quả)
+- 105/105 bài khám phá 23-29/11 đã gắn nhãn, 0 lỗi. Gộp ra 21 nhãn điểm-ngày, 18 cần người xem; 1 nhãn đủ tin (>= 0,6, không cần xem) có bản chụp:
+  Fansipan 27/11 BELOW 0,8, khớp FB_AUTO (1/1, 1 ngày) -> còn rất xa luật thăng hạng (15 cặp, 85%, 5 ngày).
+- So với bộ vàng 45 bài do Claude đọc tay (23, 28, 29/11): nhận đúng bài "tại chỗ trong ngày" 13/13, nhầm thêm 1 (bài tổng hợp Đồng Phai), 31 bài loại khớp.
+  Trong 13 bài thật: 9 bài ở NGOÀI thư viện (Đồng Phai Lục Ngạn, Y Tý, Sa Pa đài ngắm, Vọng Lạc Cao Phong, Yên Tử, Núi Cấm) nên không thành nhãn;
+  Bestview Sa Pa 23/11 (2 bài) và Tà Xùa Đỉnh Gió 29/11 bị trần 0,5 vì ngày chỉ theo chữ + có chữ bán hàng (yếu điểm đã nêu ở đăng ký trước).
+- Đọc: cổng chặt đúng ý (bài bán hàng/ảnh cũ không lọt), cái giá là hầu như chưa có nhãn dùng được. Nút cổ chai là THƯ VIỆN ĐIỂM, không phải bộ lọc.
+  Không nới cổng v1. Muốn nới (vd regex bán hàng bỏ "check in/tour/homestay" đứng một mình) thì đăng ký v2 trước, chấm trên bài sau 30/11.
+- Ứng viên điểm mới (cần plus code/OSM theo quy tắc 8, chưa thêm): Đồng Phai (Hộ Đáp, Lục Ngạn), đỉnh Vọng Lạc (Cao Phong), Y Tý (homestay đồi), Yên Tử, Hồng An (Bảo Lạc), Na Ngoi (Nghệ An).

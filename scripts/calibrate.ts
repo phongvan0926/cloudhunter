@@ -21,6 +21,7 @@ import { readdirSync, readFileSync, existsSync, writeFileSync } from 'fs';
 import { MOUNTAIN_DB } from '../constants/mountains';
 import { WORTH_GOING_SCORE, isWorthGoing } from '../services/cloudScoreEngine';
 import { fbUsable, FB_MIN_CONFIDENCE } from './fb-auto';
+import { discoverAgreement, DISCOVER_PROMOTE } from './fb-discover';
 import { loadShadowCaptures, contrastLines } from './shadow-contrast';
 
 const DIR = 'data/observations';
@@ -208,6 +209,34 @@ function main() {
     const sub = rows.filter(r => r.truthSrc === src);
     if (sub.length) evalOne(`   └ luật đáng đi, riêng nguồn ${src} (${sub.length} cặp)`,
       r => isWorthGoing({ status: r.status as any, agreement: r.agreement, deltaH: r.deltaH ?? null }), sub);
+  }
+  // NGUỒN BÓNG FB_DISCOVER (g148e, 30/11/2026, luật chốt trước trong NHAT-KY-HIEU-CHINH.md): bài FB tìm qua Google ở
+  // mọi nơi, đã qua cổng lọc bán hàng/ảnh không ngày ở bộ thu. In RIÊNG, không đè, không trộn vào số chính.
+  const discFile = `${DIR}/fb-discover-reports.json`;
+  if (existsSync(discFile)) {
+    const disc = JSON.parse(readFileSync(discFile, 'utf-8'));
+    const discRows: Row[] = [];
+    for (const r of disc) {
+      if (!fbUsable(r) || (r.timeOfDay && r.timeOfDay !== 'DAWN')) continue;
+      const p = fc[r.date]?.[r.spotKey];
+      if (!p) continue;
+      discRows.push({ date: r.date, key: r.spotKey, name: MOUNTAIN_DB[r.spotKey]?.name || r.locationName,
+        observerAlt: (p as any).observerAlt ?? MOUNTAIN_DB[r.spotKey]?.elevation,
+        truth: (r.seaLevel === 'BELOW' || r.seaLevel === 'AT_EYE') ? 'SEA' : 'NO_SEA', truthSrc: 'fb khám phá',
+        truthDetail: `${r.seaLevel} tin ${r.confidence}`, score: p.score, status: p.status, agreement: p.agreement,
+        perModel: (p as any).perModel, deltaH: (p as any).deltaH, worthGoing: (p as any).worthGoing,
+        engineVersion: (p as any).engineVersion });
+    }
+    console.log(`\n  🔍 NGUỒN BÓNG FB_DISCOVER: ${disc.length} nhãn, ${discRows.length} đủ tin + có bản chụp (không trộn vào số trên)`);
+    if (discRows.length) evalOne(`   └ luật đáng đi, riêng nguồn bóng FB_DISCOVER (${discRows.length} cặp)`,
+      r => isWorthGoing({ status: r.status as any, agreement: r.agreement, deltaH: r.deltaH ?? null }), discRows);
+    const pct = (x: number) => Number.isNaN(x) ? '—' : `${(x * 100).toFixed(0)}%`;
+    const a = discoverAgreement(disc, rows.filter(r => r.truthSrc === 'người đi' || r.truthSrc === 'facebook'));
+    console.log(`    khớp có/không với người đi + FB_AUTO: ${a.agree}/${a.pairs.length} (${pct(a.rate)}), ${a.days} ngày độc lập`
+      + `  ⇒ ${a.ready ? 'ĐỦ điều kiện ĐỀ XUẤT trộn (anh duyệt)' : `chưa đủ (cần ≥ ${DISCOVER_PROMOTE.MIN_PAIRS} cặp, ≥ ${DISCOVER_PROMOTE.MIN_AGREE * 100}%, ≥ ${DISCOVER_PROMOTE.MIN_DAYS} ngày)`}`);
+    for (const x of a.pairs.filter(x => !x.agree)) console.log(`      ✗ ${x.date} ${x.key}: khám phá ${x.discover}, tin cậy ${x.truth}`);
+    const s = discoverAgreement(disc, rows.filter(r => r.truthSrc === 'vệ tinh'));
+    console.log(`    khớp với vệ tinh (chỉ tham khảo, vệ tinh mù sương thung lũng): ${s.agree}/${s.pairs.length} (${pct(s.rate)})`);
   }
   const strongDays = new Set(rows.filter(r => strongPred(r) && r.truth === 'SEA').map(r => r.date));
   console.log(`    ca trúng đến từ ${strongDays.size} NGÀY độc lập: ${[...strongDays].sort().join(', ') || '—'}`
