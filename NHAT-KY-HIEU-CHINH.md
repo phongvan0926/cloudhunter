@@ -597,3 +597,8 @@ tách người đi+FB và vệ tinh, CI bootstrap theo ngày. Chỉ dùng ngày 
 - Đọc: cổng chặt đúng ý (bài bán hàng/ảnh cũ không lọt), cái giá là hầu như chưa có nhãn dùng được. Nút cổ chai là THƯ VIỆN ĐIỂM, không phải bộ lọc.
   Không nới cổng v1. Muốn nới (vd regex bán hàng bỏ "check in/tour/homestay" đứng một mình) thì đăng ký v2 trước, chấm trên bài sau 30/11.
 - Ứng viên điểm mới (cần plus code/OSM theo quy tắc 8, chưa thêm): Đồng Phai (Hộ Đáp, Lục Ngạn), đỉnh Vọng Lạc (Cao Phong), Y Tý (homestay đồi), Yên Tử, Hồng An (Bảo Lạc), Na Ngoi (Nghệ An).
+
+### 30/11/2026 - Thêm 8 điểm thư viện từ bài FB khám phá (phiếu gc0c6, tinh chỉnh nhỏ, không đổi engine)
+Không đổi ngưỡng/luật/`ENGINE_VERSION`. Thêm chắc 3 điểm (YEN_TU, SUOI_GIANG, Y_TY: OSM + Google + DEM), thêm 5 điểm `needsReview`
+(MI_PO, VONG_LAC, LAU_PHINH_HO, DONG_PHAI, HONG_AN) đứng ngoài xếp hạng tới khi anh xác minh qua trang ngoài repo. Không gắn lại
+nhãn bài FB cũ vào điểm mới (điểm mới chưa có bản chụp nên không có cặp chấm). Chi tiết: `docs/engine-2-8-x-va-diem-needsreview.md`.

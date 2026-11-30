@@ -451,5 +451,65 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     lat: 22.68069, lon: 104.43956, elevation: 1200, // plus code 7PJ6MCJQ+7R user cung cấp, DEM 1199m; đáy thung lũng sông Chảy dưới 274m
     zone: "A_CLOUD_TRAP",
     aliases: ['suôi thầu', 'suoi thau', 'suối thầu', 'thảo nguyên suôi thầu', 'xín mần', 'xin man', 'pà vầy sủ', 'pa vay su', 'hà giang', 'tuyên quang']
+  },
+
+  // --- BỔ SUNG 30/11/2026 (phiếu gc0c6, từ bài FB khám phá 23-29/11 + điểm anh Phong nêu) ---
+  // Anh chốt: điểm máy không chắc thì gắn needsReview (bị loại khỏi xếp hạng), anh tự xem trang xác minh
+  // (/srv/data/cloudhunter-mxh/xac-minh-diem-moi.md, ngoài repo vì có link bài FB). Đã đối chiếu: "Đồi Mộc Sương"
+  // của Photon/OSM thực ra là Hang Dơi -> KHÔNG thêm Mộc Sương; Na Ngoi bài chỉ ghi "miền tây Nghệ An" -> không thêm;
+  // "đỉnh SAMU" = SA_MU_U_BO sẵn có (Google 9C3J+V3 cách 360m, DEM 2730m); Y Tý giữ alias cũ ở NGAI_THAU_THUONG để không
+  // đổi cách calibrate ánh xạ báo cáo cũ.
+  YEN_TU: {
+    name: "Đỉnh Yên Tử (chùa Đồng, Quảng Ninh)",
+    lat: 21.16078, lon: 106.71493, elevation: 1068,   // nguồn: OSM node 4886986961 "Núi Yên Tử" natural=peak; Google "Chùa Đồng Yên Tử" 5P67+9X8 lệch 15m; DEM 1011m; 1068m = số công bố
+    zone: "A_CLOUD_TRAP",
+    aliases: ['yên tử', 'yen tu', 'đỉnh yên tử', 'chùa đồng', 'chua dong', 'chùa đồng yên tử', 'núi yên tử']
+  },
+  SUOI_GIANG: {
+    name: "Suối Giàng (Văn Chấn)",
+    lat: 21.61615, lon: 104.59305, elevation: 952,   // nguồn: OSM node 5713397539 bản "Suối Giàng"; Google "Suối Giàng Viewpoint" cách 125m (DEM 990m); DEM 952m tại điểm
+    zone: "A_CLOUD_TRAP",
+    aliases: ['suối giàng', 'suoi giang', 'chè shan tuyết suối giàng', 'săn mây suối giàng', 'văn chấn', 'van chan']
+  },
+  Y_TY: {
+    name: "Bản Y Tý (Bát Xát)",
+    lat: 22.658, lon: 103.6128, elevation: 1523,   // nguồn: OSM node 6959680396 bản "Y Tý"; DEM 1523m (thấp hơn NGAI_THAU_THUONG 667m, cách 1,8km)
+    zone: "A_CLOUD_TRAP",
+    aliases: ['bản y tý', 'ban y ty', 'trung tâm y tý', 'homestay y tý', 'trúc mây y tý']
+  },
+  MI_PO: {
+    name: "Coffee Mí Pó (thôn Há Súng, Mèo Vạc)",
+    lat: 23.22525, lon: 105.41564, elevation: 1122,   // nguồn: Google Maps "Coffe Mí Pó, Điểm Ngắm cảnh thôn Há Súng" (máy tìm theo tên), DEM 1122m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['mí pó', 'mi po', 'coffee mí pó', 'cafe mí pó', 'há súng', 'ha sung'],
+    needsReview: 'Toạ độ lấy từ Google Maps theo tên quán (không có trong OSM), chưa ai xác nhận đúng chỗ đứng chụp.'
+  },
+  VONG_LAC: {
+    name: "Đỉnh Vọng Lạc (Cao Phong)",
+    lat: 20.68601, lon: 105.40120, elevation: 980,   // nguồn: Google Maps "Đỉnh Vọng Lạc" (điểm người dùng tạo) MCP2+CF4, DEM 980m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['vọng lạc', 'vong lac', 'đỉnh vọng lạc', 'hợp phong', 'xóm mừng'],
+    needsReview: 'Toạ độ từ điểm do người dùng Google Maps tự tạo, không có trong OSM; độ cao chưa có số công bố (đang lấy DEM).'
+  },
+  LAU_PHINH_HO: {
+    name: "Lau Camping (Phình Hồ)",
+    lat: 21.58661, lon: 104.15670, elevation: 1477,   // nguồn: Google Maps "Lau Ecolodge Phình Hồ" H5P4+JMW, DEM 1477m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['lau camping', 'lau ecolodge', 'lau phình hồ', 'pá lau'],
+    needsReview: 'Google ghi địa chỉ Phình Hồ nhưng toạ độ cách xã Phình Hồ (PHINH_HO) ~40km về phía tây; ứng viên khác: bản Pá Lau (OSM) 21.5603, 104.4655, DEM 672m.'
+  },
+  DONG_PHAI: {
+    name: "Đồng Phai (Hộ Đáp, Lục Ngạn)",
+    lat: 21.54939, lon: 106.59634, elevation: 103,   // nguồn: Google Maps thôn "Đồng Phai, Sơn Hải", DEM 103m; đồi quanh 3km DEM <= 201m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['đồng phai', 'dong phai', 'hộ đáp', 'ho dap', 'lục ngạn', 'luc ngan', 'sơn hải'],
+    needsReview: 'Toạ độ = trung tâm thôn (Google), không phải chỗ đứng ngắm; đồi quanh đó chỉ cao <= 201m (DEM), chưa biết đồi nào.'
+  },
+  HONG_AN: {
+    name: "Hồng An (Bảo Lạc)",
+    lat: 22.86045, lon: 105.82960, elevation: 1322,   // nguồn: Google Maps "UBND Xã Hồng An", DEM 1322m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['hồng an', 'hong an', 'hồng an bảo lạc', 'lũng nà', 'lung na'],
+    needsReview: 'Toạ độ = UBND xã Hồng An; bình luận bài gốc nhắc "Lũng Nà" (thôn ở Cô Ba, 23.0271, 105.7248, DEM 1475m, cách ~20km). Chưa biết chỗ đứng.'
   }
 };

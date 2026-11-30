@@ -285,3 +285,20 @@ chiếu hơn nửa ô** — bước này giải tay hay quên và lệch nguyên
 kiểm chứng bằng mã Suôi Thầu đã biết: `7PJ6MCJQ+7R` → 22.680687, 104.439562, DEM 1199m, khớp
 đúng số đã ghi trong thư viện từ 25/8.
 
+
+### 📍 30/11/2026 (phiếu gc0c6): 8 điểm mới từ bài FB khám phá, 5 điểm `needsReview` chờ anh xem trang
+
+Anh Phong chốt (câu q5f70): điểm máy không chắc thì gắn `needsReview`, anh tự mở trang xem link rồi xác nhận;
+điểm anh cũng không chắc thì bỏ. Trang ở `/srv/data/cloudhunter-mxh/xac-minh-diem-moi.md` (ngoài repo vì có link bài FB).
+
+- Thêm chắc (2 nguồn OSM + Google khớp, DEM): `YEN_TU` (OSM peak, 1068m công bố, DEM 1011m), `SUOI_GIANG` (OSM bản, DEM 952m),
+  `Y_TY` (OSM bản, DEM 1523m; KHÔNG chuyển alias 'y tý' khỏi `NGAI_THAU_THUONG` để calibrate ánh xạ báo cáo cũ y như trước).
+- Thêm `needsReview` (toạ độ chỉ từ Google Maps tìm theo tên, chưa ai xác nhận chỗ đứng): `MI_PO`, `VONG_LAC` (điểm người dùng
+  Google tự tạo), `LAU_PHINH_HO` (ghim Google cách xã Phình Hồ ~40km, ứng viên khác bản Pá Lau), `DONG_PHAI` (trung tâm thôn
+  103m, đồi quanh <= 201m), `HONG_AN` (UBND xã; bài nhắc Lũng Nà cách 20km).
+- Không thêm: Đồi Mộc Sương (điểm OSM Photon trả về thực ra là Hang Dơi: tìm mờ theo tên dễ trả nhầm, luôn đọc tag `name`
+  của node trước khi tin), Na Ngoi (bài chỉ ghi "miền tây Nghệ An"). "Đỉnh SAMU" = `SA_MU_U_BO` sẵn có.
+- Bài học công cụ: Overpass chính hay 502 (quá tải) -> dùng mirror `maps.mail.ru/osm/tools/overpass`, Photon (komoot) cho tìm tên;
+  Google Maps headless (Playwright) cho toạ độ/plus code từ trang địa điểm (`button[data-item-id="address"]`, hoặc `!3d..!4d..`
+  trong link ServiceLogin `continue=`).
+- Chi phí: xếp hạng nay 63 điểm (+3, ~+5% lượt Open-Meteo); 5 điểm `needsReview` không vào xếp hạng nên không tốn thêm.
