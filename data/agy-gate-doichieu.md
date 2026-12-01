@@ -1,6 +1,6 @@
-# Đối chiếu cổng bóng agy (tự sinh 2026-11-30)
+# Đối chiếu cổng bóng agy (tự sinh 2026-12-01)
 
-- Hành động đêm nay: **luot**; điều kiện chấm: ĐỦ
+- Hành động đêm nay: **khoa**; điều kiện chấm: ĐỦ
 - Vệ tinh: {"n":242,"ngay":8,"baoDung":2,"botSot":26,"baoNham":26,"dungKhong":188}
 - FIELD: {"n":30,"ngay":9,"baoDung":4,"botSot":19,"baoNham":0,"dungKhong":7}
 - Người đi: {"n":23,"ngay":5,"baoDung":4,"botSot":17,"baoNham":0,"dungKhong":2}
