@@ -605,3 +605,15 @@ nhãn bài FB cũ vào điểm mới (điểm mới chưa có bản chụp nên 
 - 30/11/2026 (phiếu g942d): anh xác minh xong. Gỡ `needsReview` MI_PO, VONG_LAC, LAU_PHINH_HO; xoá DONG_PHAI, HONG_AN. Thư viện 66 điểm, không đổi engine.
 
 - [vòng tự động g2448] KHÔNG GIỮ 2026-11-30: có tiêu chí TRƯỢT, cờ giữ tắt và khoá.
+
+## 02/12/2026 - Phiếu gdc20: Tà Xùa 02/12 biển mây đẹp mà bản chụp FOG 60 không đáng đi (ĐĂNG KÝ TRƯỚC khi đo)
+
+**Ca (đã biết trước khi viết đăng ký, KHÔNG tính là lợi ích của bản sửa):** anh báo + video FB sáng 02/12: biển mây dày dưới chân Tà Xùa. Bản chụp 02/12: FOG 60, đồng thuận 67%, mặt mây 1.069m, chỗ đứng 1.800m (ΔH +731), không đáng đi.
+
+**Cơ chế đã đo (tải lại dữ liệu 02/12, cả 3 mô hình):** nhãn FOG đến từ nhánh `observerInCloud`, KHÔNG từ mặt mây. `levelAtObserver(m, ctx, 250)` chọn mực gần chỗ đứng nhất trong ±250m, đối xứng trên/dưới. Mực 850hPa ở ~1.555m (thấp hơn chỗ đứng ~245m) có RH 91-94% (GFS/ICON/UKMO) và bị đọc là "chỗ bạn đứng ở trong mây" (RH >= 90). Nhưng mực đó nằm DƯỚI chân người đứng gần 250m, tức nằm trong chính biển mây (mặt mây GFS 1.066m, ICON 2.074m, UKMO 3.587m). Mây dày tới 1.555m làm RH cao ở đó là dấu hiệu CÓ biển mây, vậy mà cổng đọc nó thành "bạn chìm trong mây". Dấu hiệu RH/mây ở mực cách chân > 100m về phía DƯỚI không nói gì về chỗ đứng.
+
+**Giả thuyết H2 (chốt trước):** cổng `observerInCloud` chỉ nên dùng mực áp suất nằm trong khoảng [chỗ đứng - 100m, chỗ đứng + 250m]. Mực thấp hơn chỗ đứng quá 100m (100m = `WORTH_GOING_DELTA_H`, hằng số đã có, không dò) bị bỏ khỏi phép đọc; nếu không còn mực nào thì không kết luận "trong mây" (nội suy như cũ trên tập đã lọc). Chỉ một luật, một số 100, không thử số khác. Khác luật trần ΔH (bị bác 05/10, `estimateCloudTop` dựng mặt mây giả) và luật R (bác 20/11, dựa mây tầng thấp): H2 sửa phép ĐỌC mực, không chạm mặt mây.
+
+**Phép đo (chốt trước):** dùng đúng bộ `scripts/study-observer-lowcloud.ts` (tập = mọi dòng có nhãn người đi / FB >= 0,6 / vệ tinh mà bản chụp là FOG, ΔH > 100m, đồng thuận >= 50%; tải lại dữ liệu mô hình MỘT mẻ, chấm luật cũ và H2 trên cùng mẻ), đổi opts thành `observerBelowMax: 100`. Loại khỏi số đếm: Tà Xùa 19/11 và Tà Xùa 02/12 (ca nghĩ ra). In MỌI dòng đổi lời khuyên, cả hai chiều. **Tiêu chí nhận H2 (đủ cả ba, như R):** (a) dòng đổi sang "khuyên đi" có độ chính xác >= 50% và >= 3 NGÀY khác nhau đúng; (b) >= 2 ca đúng do người đi/Facebook; (c) không mất ca khuyên-đi-đúng, báo nhầm tăng thì nêu số. Không đạt thì không đổi engine. Nếu đạt: sửa lớn, cần agent khí tượng phản biện độc lập, `ENGINE_VERSION` mới, AGENTS/README, anh review.
+
+**Trạng thái:** chưa đo.
