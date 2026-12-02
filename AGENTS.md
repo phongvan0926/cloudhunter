@@ -83,6 +83,7 @@ Mục lục: đọc đúng tệp khi làm việc tương ứng. Không viết `@
 - `docs/tong-hop-ca-va-hoc-tu-du-lieu.md` - đọc khi gom ca lẻ thành đợt sửa engine, khi nghĩ tới machine learning, hoặc mở đợt FOG (lịch chốt trước: >= 15 ca FOG-bỏ sót hoặc 15/12/2026).
 - `docs/ban-tuan-theo-lead.md` - đọc khi ai đó nói "dự báo 7 ngày đúng hơn" hay muốn dùng bản tuần để đổi đáng đi (đo 30/11: lead xa không có kỹ năng, chỉ báo ✓ nhiều hơn; hướng A đăng ký trước trong NHAT-KY).
 - `docs/skyradar-doi-chung.md` - đọc khi so với đối thủ skyradar.vn, hoặc chạy `tools/skyradar-shadow.py` (chụp phán quyết biển mây của họ để đối chứng; KHÔNG dùng làm nhãn sự thật).
+- `docs/kiem-toan-doc-lap.md` - đọc khi định chạy một agent độc lập soát toàn app so với mục tiêu (lời khuyên + bản nháp prompt chỉ-đọc, 02/12/2026, chờ anh duyệt).
 
 `services/routeService.ts` + `components/RouteWeather.tsx` (19/11/2026, phiếu gcc29, định hướng số 1): thời tiết + độ khó CUNG ĐƯỜNG.
 OSRM công khai (tuyến) -> Elevation API (<= 100 điểm, 1 call) -> Open-Meteo đa toạ độ có `elevation=` (1 call, ~16 điểm x 8 biến,
