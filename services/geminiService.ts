@@ -160,20 +160,25 @@ async function geocodeLocation(locationName: string): Promise<{
 }
 
 export const analyzeLocation = async (locationName: string, model?: string): Promise<LocationAnalysis> => {
-  const knownPeak = findBestMatchingPeak(locationName);
   const matchedMountainEntry = findBestMatchingMountain(locationName);
   const matchedMt = matchedMountainEntry ? matchedMountainEntry.info : null;
+  // Điểm thư viện chỉ nhận preset TRÙNG TÊN (`presetForSpot`). Khớp mờ từng đổi Đồi Bò Sa Pa thành Hàm Rồng,
+  // rồi App kẹp độ cao đứng xuống thấp hơn bảng xếp hạng 101-713 m ở 8 điểm (kiểm toán 02/12/2026, g2108).
+  const knownPeak = presetForSpot(locationName, matchedMountainEntry?.key ?? null);
 
   // 1) Thư viện đã xác thực — nguồn tin cậy nhất
   if (knownPeak && matchedMt) {
+    // Đỉnh không bao giờ thấp hơn chỗ đứng đã xác thực trong thư viện (preset cũ có điểm ghi thấp hơn).
+    const peakAlt = Math.max(knownPeak.altitude, matchedMt.elevation);
+    const suggestedAlt = knownPeak.altitude >= matchedMt.elevation ? peakAlt - 100 : matchedMt.elevation;
     return {
       name: knownPeak.name,
       province: knownPeak.province,
-      estimated_elevation: knownPeak.altitude,
-      description: `Địa điểm có trong thư viện núi đã xác thực. Nhóm địa hình: ${matchedMt.zone === "A_CLOUD_TRAP" ? "Bồn giữ ẩm (kín gió, tụ mây mạnh)" : "Ống gió sườn núi (gió mạnh, chỉ đẹp khi lặng gió)"}. Vị trí săn mây gợi ý ~${knownPeak.altitude - 100}m.`,
+      estimated_elevation: peakAlt,
+      description: `Địa điểm có trong thư viện núi đã xác thực. Nhóm địa hình: ${matchedMt.zone === "A_CLOUD_TRAP" ? "Bồn giữ ẩm (kín gió, tụ mây mạnh)" : "Ống gió sườn núi (gió mạnh, chỉ đẹp khi lặng gió)"}. Vị trí săn mây gợi ý ~${suggestedAlt}m.`,
       is_known_peak: true,
       confidence: "HIGH",
-      suggested_observer_alt: knownPeak.altitude - 100,
+      suggested_observer_alt: suggestedAlt,
       lat: matchedMt.lat,
       lon: matchedMt.lon,
       source: 'DB',

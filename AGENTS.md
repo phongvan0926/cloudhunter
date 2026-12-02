@@ -83,7 +83,8 @@ Mục lục: đọc đúng tệp khi làm việc tương ứng. Không viết `@
 - `docs/tong-hop-ca-va-hoc-tu-du-lieu.md` - đọc khi gom ca lẻ thành đợt sửa engine, khi nghĩ tới machine learning, hoặc mở đợt FOG (lịch chốt trước: >= 15 ca FOG-bỏ sót hoặc 15/12/2026).
 - `docs/ban-tuan-theo-lead.md` - đọc khi ai đó nói "dự báo 7 ngày đúng hơn" hay muốn dùng bản tuần để đổi đáng đi (đo 30/11: lead xa không có kỹ năng, chỉ báo ✓ nhiều hơn; hướng A đăng ký trước trong NHAT-KY).
 - `docs/skyradar-doi-chung.md` - đọc khi so với đối thủ skyradar.vn, hoặc chạy `tools/skyradar-shadow.py` (chụp phán quyết biển mây của họ để đối chứng; KHÔNG dùng làm nhãn sự thật).
-- `docs/kiem-toan-doc-lap.md` - đọc khi định chạy một agent độc lập soát toàn app so với mục tiêu (lời khuyên + bản nháp prompt chỉ-đọc, 02/12/2026, chờ anh duyệt).
+- `docs/kiem-toan-doc-lap.md` - đọc khi định chạy lại một agent độc lập soát toàn app (cách chạy + prompt; đã chạy 02/12/2026 bằng Gemini 4 Neon).
+- `docs/kiem-toan-ket-qua.md` - đọc khi sửa lỗi từ đợt kiểm toán 02/12 (phát hiện đã tự đo lại, loại, thứ tự; báo cáo nguyên văn ở `docs/kiem-toan-2026-12-02-bao-cao.md`).
 
 `services/routeService.ts` + `components/RouteWeather.tsx` (19/11/2026, phiếu gcc29, định hướng số 1): thời tiết + độ khó CUNG ĐƯỜNG.
 OSRM công khai (tuyến) -> Elevation API (<= 100 điểm, 1 call) -> Open-Meteo đa toạ độ có `elevation=` (1 call, ~16 điểm x 8 biến,
@@ -188,6 +189,7 @@ Lịch sử: `historyService` 10 lần phân tích; `rankingService.archiveRanki
    Điểm chọn từ thư viện xác thực (source='DB') bỏ qua màn "Xác nhận địa điểm".
    Mặt cắt preset cho điểm thư viện lấy qua `presetForSpot` (geminiService) = cùng luật `sameSpotName` của xếp hạng;
    khớp mờ theo bí danh từng gán Pa Phách vào mặt cắt Pha Luông (đáy 1400m > chỗ đứng 1180m, 27/11/2026). Test so hai đường cho mọi điểm.
+   `analyzeLocation` cũng phải qua `presetForSpot`, đỉnh trả về không thấp hơn `MOUNTAIN_DB.elevation` (02/12/2026: 8 điểm bị kẹp hạ chỗ đứng 101-713 m).
    **A11y bắt buộc:** phần tử bấm được là `<button>` thật với aria-label, tap target
    ≥44px (min-h-11), không dùng chữ <10px, modal phải có role=dialog + Esc + khóa scroll.
    Nhãn chữ TRONG SVG viewBox bị co theo màn hình → ẩn ở mobile (`hidden md:block`),
@@ -239,7 +241,7 @@ Lịch sử: `historyService` 10 lần phân tích; `rankingService.archiveRanki
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 301 test (nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 302 test (phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 

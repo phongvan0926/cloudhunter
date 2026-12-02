@@ -1136,6 +1136,23 @@ describe('MOUNTAIN_DB × mặt cắt địa hình — chỗ đứng phải CAO H
     expect(presetForSpot('Đỉnh Pa Phách (Mộc Châu, Sơn La)', 'PA_PHACH')).toBeNull();
     expect(presetForSpot('Đỉnh Pha Luông', 'PHA_LUONG')?.name).toBe('Đỉnh Pha Luông');
   });
+
+  // 02/12/2026 (g2108, kiểm toán độc lập): analyzeLocation còn khớp preset mờ nên 8 điểm bấm từ bảng xếp hạng
+  // bị App kẹp độ cao đứng xuống 101-713 m (Đồi Bò Sa Pa -> preset Hàm Rồng).
+  it('phân giải điểm thư viện: đúng toạ độ, không đổi sang điểm khác, đỉnh không thấp hơn chỗ đứng', async () => {
+    const { MOUNTAIN_DB } = await import('../constants/mountains');
+    const { sameSpotName } = await import('../services/rankingService');
+    const { analyzeLocation } = await import('../services/geminiService');
+    const bad: string[] = [];
+    for (const [key, m] of Object.entries(MOUNTAIN_DB)) {
+      const a = await analyzeLocation(m.name);
+      if (a.lat !== m.lat || a.lon !== m.lon) bad.push(`${key}: toạ độ ${a.lat},${a.lon}`);
+      if (!sameSpotName(a.name, m.name)) bad.push(`${key}: tên ${a.name}`);
+      if (!(a.estimated_elevation! >= m.elevation)) bad.push(`${key}: đỉnh ${a.estimated_elevation} < đứng ${m.elevation}`);
+      if (!(a.suggested_observer_alt! <= a.estimated_elevation!)) bad.push(`${key}: gợi ý ${a.suggested_observer_alt}`);
+    }
+    expect(bad).toEqual([]);
+  });
 });
 
 /**

@@ -1,7 +1,7 @@
 # Kiểm toán độc lập toàn app: lời khuyên và bản nháp prompt (02/12/2026, phiếu g6ad9)
 
 Anh Phong hỏi có nên đưa một AI agent chạy độc lập soát lại toàn bộ dữ liệu và thuật toán xem app đã đúng mục tiêu chưa.
-Phần 1 là lời khuyên. Phần 2 là bản nháp prompt, CHƯA chạy, chờ anh duyệt.
+Phần 1 là lời khuyên. Phần 2 là prompt. ĐÃ CHẠY 02/12 khuya (phiếu g2108, anh chọn A); kết quả: `docs/kiem-toan-ket-qua.md`.
 
 ## 1. Lời khuyên
 
@@ -90,5 +90,5 @@ LUẬT BẮT BUỘC:
 - Danh sách những gì bạn CHƯA kiểm (kèm tên tệp/phần), để người sau biết độ phủ.
 ```
 
-Cách chạy dự kiến (khi anh duyệt): `git clone` repo ra thư mục tạm riêng, chạy agent đã chọn trong đó với prompt trên,
+Cách đã chạy (thêm: bỏ remote của clone; `bwrap --dev-bind / / --ro-bind <hosts> /etc/hosts` chặn Open-Meteo; agy `--settings` request-review nên lệnh nằm trong sandbox không mạng; unit user `systemd-run`): `git clone` repo ra thư mục tạm riêng, chạy agent đã chọn trong đó với prompt trên,
 báo cáo ghi ra `~/Desktop/BDS/CloudHunter/tep-gui/kiem-toan-<ngày>.md` để phiên CloudHunter soát.
