@@ -28,9 +28,16 @@ Rủi ro và cách chặn:
 5. **Tốn token** -> giới hạn phạm vi: engine + luật đáng đi + nguồn nhãn + cung đường + kiểm thử. Không soát UI/a11y,
    không soát AI viết lời bình.
 
-Chọn agent: ưu tiên **Codex (khác họ mô hình, không đọc được hội thoại Claude)** chạy trên một clone sạch. Nếu muốn chắc
-hơn thì chạy thêm một phiên Claude mới không có bộ nhớ dự án, rồi so hai báo cáo: chỗ hai bên cùng thấy là đáng tin nhất.
-Không giao agy làm việc này (agy đã viết một phần code: khung 8 mực, routeDifficulty, nên không còn độc lập với phần đó).
+Chọn agent (sửa 02/12 khuya, phiếu g8514, sau khi anh Phong hỏi "không mua Codex thì làm thế nào"):
+- **Khuyên dùng: Gemini 4 Neon (xhigh) qua agy, hộp `pro2`.** Khác họ mô hình với Claude, không tốn thêm tiền (gói AI Pro
+  đang có). Đo 02/12 `hop.sh usage pro2`: nhóm Gemini còn 89% tuần, 86% cửa sổ 5 giờ; nhóm Claude/GPT trong hộp còn 0%.
+  Bản trước ghi "không giao agy" là chặt quá: agy có tham gia viết một phần (đợt engine-2.8.3 tháng 9 nhận lại việc agy
+  làm dở, cổng bóng `agyCloudSea.ts`), nên chỗ đó báo cáo phải đọc dè hơn; phần lớn commit gần đây là Claude.
+  Chạy phiên mới trên clone sạch, không nối hội thoại cũ.
+- **Codex gói Free:** trang https://chatgpt.com/codex/pricing/ (đọc 02/12) ghi Codex có trong gói Free nhưng không ghi số
+  hạn mức và không nói rõ có dùng được CLI không; nguồn bên thứ ba nói trái nhau. Trên máy `codex exec --profile paid`
+  ngày 02/12 trả 401 "access token could not be refreshed": anh phải đăng nhập lại mới thử được. Chưa đo gói Free.
+- Phiên Claude mới: cùng họ với người viết code, chỉ nên làm ý kiến thứ hai.
 
 Sau khi có báo cáo: phiên CloudHunter đọc, tự kiểm lại từng phát hiện bằng lệnh (không tin nguyên văn), xếp thành ba
 loại: (a) lỗi dữ liệu/lỗi đo -> sửa ngay như tinh chỉnh nhỏ; (b) đề xuất đổi engine -> đăng ký trước + Luật cổng;
@@ -83,5 +90,5 @@ LUẬT BẮT BUỘC:
 - Danh sách những gì bạn CHƯA kiểm (kèm tên tệp/phần), để người sau biết độ phủ.
 ```
 
-Cách chạy dự kiến (khi anh duyệt): `git clone` repo ra thư mục tạm riêng, chạy Codex `exec` trong đó với prompt trên,
+Cách chạy dự kiến (khi anh duyệt): `git clone` repo ra thư mục tạm riêng, chạy agent đã chọn trong đó với prompt trên,
 báo cáo ghi ra `~/Desktop/BDS/CloudHunter/tep-gui/kiem-toan-<ngày>.md` để phiên CloudHunter soát.
