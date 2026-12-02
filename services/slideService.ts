@@ -69,6 +69,8 @@ export interface SlideRisk {
   r24: number | null; wetDays: number; wetExact: boolean;
   /** Khoảng cấp [thấp nhất, cao nhất] trên mọi vùng nguy cơ có xếp cấp; null nếu nhóm đó không có ô nào xếp cấp. */
   kv12: [number, number] | null; kv34: [number, number] | null;
+  /** true = QĐ 18 không có ô cho đúng tổ hợp này, app lấy theo ô mưa 100-200 mm (QUY ƯỚC đơn điệu, 02/12/2026). */
+  appRule?: boolean;
 }
 
 function range(kvs: number[], rc: number): [number, number] | null {
@@ -85,12 +87,14 @@ export function slideRiskQD18(wx: Pick<PointWx, 'rain24h' | 'rainPrior'> | null,
   const wd = wetDaysBefore(wx.rainPrior);
   const out = { ...base, wetDays: wd.n, wetExact: wd.exact };
   if (rc === null) return { ...out, status: 'BELOW' };
-  // Điều kiện mưa trước: lớp 0 cần 1-2 ngày, lớp 1-2 cần trên 2 ngày. Thiếu số thì xét cả khả năng số thật lớn hơn.
+  // Điều kiện mưa trước theo văn bản: lớp 0 cần 1-2 ngày, lớp 1-2 cần trên 2 ngày. Thiếu số thì xét cả khả năng số thật lớn hơn.
   const canShort = wd.n <= 2 && (wd.n >= 1 || !wd.exact);
   const canLong = wd.n > 2 || !wd.exact;
-  const ok = rc === 0 ? canShort : canLong;
-  if (!ok) return { ...out, status: 'NO_PRIOR' };
-  return { ...out, status: 'LEVEL', kv12: range([0, 1], rc), kv34: range([2, 3], rc) };
+  if (rc === 0 ? canShort : canLong) return { ...out, status: 'LEVEL', kv12: range([0, 1], rc), kv34: range([2, 3], rc) };
+  // QUY ƯỚC APP (anh Phong chọn 02/12/2026): mưa nhiều hơn hoặc mưa lâu hơn không được cho mức thấp hơn. Đã có ít nhất
+  // 1 ngày mưa trước và >= 100 mm thì ít nhất bằng ô 100-200 mm. Chưa có ngày mưa trước nào thì vẫn NO_PRIOR.
+  if (wd.n >= 1) return { ...out, status: 'LEVEL', kv12: range([0, 1], 0), kv34: range([2, 3], 0), appRule: true };
+  return { ...out, status: 'NO_PRIOR' };
 }
 
 export const fmtRange = (r: [number, number] | null) => (r === null ? 'không xếp cấp' : r[0] === r[1] ? `cấp ${r[0]}` : `cấp ${r[0]}-${r[1]}`);

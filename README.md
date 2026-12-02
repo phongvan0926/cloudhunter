@@ -3,7 +3,7 @@
 [![Vite](https://img.shields.io/badge/Vite-6.2-646CFF?logo=vite)](https://vitejs.dev/)
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript)](https://www.typescriptlang.org/)
-[![Tests](https://img.shields.io/badge/Vitest-302_tests-6E9F18?logo=vitest)](https://vitest.dev/)
+[![Tests](https://img.shields.io/badge/Vitest-317_tests-6E9F18?logo=vitest)](https://vitest.dev/)
 [![Open-Meteo](https://img.shields.io/badge/Open--Meteo-6_models-00B4D8)](https://open-meteo.com/)
 
 **CloudHunter AI** dự báo biển mây cho dân săn mây, trekking và nhiếp ảnh tại núi cao Việt
@@ -92,6 +92,10 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 - 🕵️ **Chụp shadow skyradar.vn hằng ngày** (job `skyradar` trong `verify-loop.yml`, 19/11/2026): 18 điểm, chỉ đọc, giãn 6 s, giữ 03-09h, vào `data/skyradar-shadow/`. Chỉ để ĐỐI CHỨNG, không phải nhãn: calibrate in bảng "ĐỐI CHỨNG skyradar" (họ vs mình vs nhãn vệ tinh/Facebook/người đi), cần >= 20 ngày mới đọc. Lỗi chụp làm đỏ job, không ghi tệp rỗng.
 - 📸 **"Bản chụp dự báo hằng ngày"** (17/11/2026): xem lại 14 ngày qua app đã dự báo gì cho từng rạng sáng (đọc `data/observations/<ngày>-forecast.json` từ kho GitHub công khai, không tính lại; vòng kiểm chứng chụp khoảng 22-24h mỗi tối). Component `SnapshotHistory.tsx`.
 - 🔁 **Hai kênh chụp dự báo** (17/11/2026): GitHub Actions (cron hay trễ 3-10h, có hôm không nổ) + máy nhà (`tools/snapshot-local.sh`, systemd user timer `cloudhunter-snapshot` 19:30 và 22:30 giờ VN, bản clone riêng `~/.local/share/cloudhunter-snapshot`). Ai chụp trước thì giữ, bên sau thấy file có rồi thì bỏ qua. Máy nhà gặp Open-Meteo 429 "hết hạn mức NGÀY" thì tự kích Actions `verify-loop` job=snapshot chụp hộ (IP khác) và chờ tệp lên main, chỉ báo lỗi khi cả Actions cũng hỏng (28/11/2026).
+- 🧭 **Sửa sau kiểm toán độc lập (02/12/2026):** phán quyết đầu trang chỉ chọn buổi sáng còn đi được (sáng hôm nay hết sau 9h); tra lúc 00-04h thì
+  "rạng sáng tới" là sáng hôm nay; ngày mưa/gió/mù không còn câu "đứng đâu cũng đẹp"; mô hình thiếu hẳn mây/mưa/gió bị loại khỏi ngày đó thay vì
+  coi là 0; cung đường lấy mẫu ở mọi đèo lớn; sạt lở không tụt mức khi mưa nhiều hay lâu hơn (quy ước riêng của app, ghi rõ trên màn hình,
+  `route-1.3`); trang kết quả có nút "Kiểm tra cung đường tới ..." ngay dưới phán quyết.
 - 🛰️ **"Mây LÚC NÀY"**: vòng lặp ảnh vệ tinh Himawari-9 hồng ngoại (JMA, 10 phút/ảnh,
   nhìn được mây cả ban đêm) — kiểm tra biển mây đang thật sự hình thành trước khi xuất
   phát lúc 3-4h sáng.
@@ -148,7 +152,7 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 npm install
 npm run dev      # http://localhost:3000
 npm run lint     # type-check
-npm test         # 302 test: bóng 6 mô hình bản chụp tuần + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
+npm test         # 317 test: mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
 npm run build
 
 # công cụ kiểm chứng (gọi API thật, không phải unit test)

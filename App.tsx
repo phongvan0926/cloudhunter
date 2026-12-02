@@ -12,6 +12,7 @@ import { UpdateBanner } from './components/UpdateBanner';
 import { CloudAnalysis, WeatherInput, LocationAnalysis } from './types';
 import { listRuns, loadRun, saveRun } from './services/historyService';
 import { vnTodayStr, addDaysStr } from './services/weatherService';
+import { nextDawnDate } from './services/dawn';
 
 // Code-split: màn kết quả (nặng nhất) + SDK Gemini chỉ tải khi cần → trang đầu nhẹ hơn hẳn
 const AnalysisResult = React.lazy(() =>
@@ -224,12 +225,12 @@ const App: React.FC = () => {
                     }`}
                   >
                     <span>🌄</span>
-                    <span>{showTonight ? 'Ẩn bảng xếp hạng' : 'Đêm nay đi đâu săn mây? — xếp hạng toàn bộ điểm cho sáng mai'}</span>
+                    <span>{showTonight ? 'Ẩn bảng xếp hạng' : 'Đêm nay đi đâu săn mây? — xếp hạng toàn bộ điểm cho rạng sáng tới'}</span>
                   </button>
                 </div>
                 {showTonight && (
                   <TonightRanking
-                    targetDate={addDaysStr(vnTodayStr(), 1)}
+                    targetDate={nextDawnDate()}
                     onPickSpot={(name, elevation) => {
                       setShowTonight(false);
                       handleInputSubmit({

@@ -1589,7 +1589,7 @@ describe('engine-2.8.3 — trung thực số liệu', () => {
     };
     const observer = {
       time: ['2026-11-05T06:00'],
-      get: (v: string) => v.includes('temperature') ? [10.0] : null, // KHÔNG có dew_point
+      get: (v: string) => v.includes('temperature') ? [10.0] : v.includes('dew_point') ? null : [0], // KHÔNG có dew_point
     };
     const agg = aggregateDayModel(valley as any, observer as any, 'gfs_seamless', '2026-11-05', '2026-11-04');
     expect(agg).not.toBeNull();

@@ -14,7 +14,7 @@ const TOTAL_SPOTS = Object.keys(MOUNTAIN_DB).length;
  * sáng ngày mai (1 call batch GFS+ICON+UKMO). Bấm một điểm → chạy phân tích đầy đủ 6 mô hình.
  */
 interface Props {
-  targetDate: string;               // YYYY-MM-DD (ngày mai theo giờ VN)
+  targetDate: string;               // YYYY-MM-DD của rạng sáng tới (nextDawnDate)
   onPickSpot: (name: string, elevation: number) => void;
 }
 

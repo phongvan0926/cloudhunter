@@ -10,10 +10,13 @@ import { fetchStability, assessStability, STAB_LABEL, STH, RUN_LABEL, STABILITY_
 import { fetchRouteStorm, stormSegments, worstStorm, capeClass, STORM_LABEL, STORM_MODEL_LABEL, STH_STORM, type PointStorm, type StormLevel } from '../services/stormService';
 import { slideRiskQD18, fmtRange, SLIDE_SOURCE, SLIDE_SOURCE_URL, SLIDE_RAIN_EDGES, SLIDE_WET_DAY_MM } from '../services/slideService';
 import { loadClimate, routeClimate, spotClimate, monthSentence, seaSentence, CTH, type ClimateFile, type RouteClimateRow } from '../services/climateService';
+import { nextDawnDate } from '../services/dawn';
 
 interface Props {
-  /** Mở phân tích biển mây đầy đủ cho điểm đích (điểm thư viện). */
-  onPickSpot: (name: string, elevation: number) => void;
+  /** Mở phân tích biển mây đầy đủ cho điểm đích (điểm thư viện). Nhúng trong trang kết quả thì không cần. */
+  onPickSpot?: (name: string, elevation: number) => void;
+  /** Đích cố định khi nhúng trong trang kết quả; key 'CUSTOM' = điểm ngoài thư viện. */
+  dest?: { key: string; name: string; lat: number; lon: number; elevation: number; needsReview?: string };
 }
 
 interface Place { name: string; lat: number; lon: number }
@@ -42,18 +45,26 @@ const SPOTS = Object.entries(MOUNTAIN_DB)
   .map(([key, m]) => ({ key, ...m }))
   .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
 
-/** Giờ VN hiện tại (0-23), để biết "sáng mai" là hôm nay hay ngày mai khi tra lúc nửa đêm. */
 /** Dự báo dọc tuyến chỉ có 7 ngày (hôm nay + 6); ngày xa hơn thì app hiện khí hậu tháng thay vì dự báo. */
 const FORECAST_DAYS = 6;
 const CLIMATE_MAX_DAYS = 366;
 const vnDateOf = (ms: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(ms));
-const vnHourNow = () => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
 
-export const RouteWeather: React.FC<Props> = ({ onPickSpot }) => {
+/** Nơi xuất phát gần nhất, chỉ lưu trong máy. */
+const FROM_KEY = 'ch-route-from-v1';
+const loadFrom = (): Place | null => {
+  try {
+    const p = JSON.parse(localStorage.getItem(FROM_KEY) || 'null');
+    return p && typeof p.name === 'string' && Number.isFinite(p.lat) && Number.isFinite(p.lon) ? p : null;
+  } catch { return null; }
+};
+
+export const RouteWeather: React.FC<Props> = ({ onPickSpot, dest: fixedDest }) => {
   const [fromQuery, setFromQuery] = useState('');
   const [fromHits, setFromHits] = useState<GeoHit[] | null>(null);
-  const [from, setFrom] = useState<Place | null>(null);
-  const [destKey, setDestKey] = useState('TA_XUA_SON_LA');
+  const [from, setFrom] = useState<Place | null>(loadFrom);
+  useEffect(() => { if (from) try { localStorage.setItem(FROM_KEY, JSON.stringify(from)); } catch { /* bỏ qua */ } }, [from]);
+  const [destKey, setDestKey] = useState(fixedDest?.key ?? 'TA_XUA_SON_LA');
   const [vehicle, setVehicle] = useState<Vehicle>('motorbike');
   const [speed, setSpeed] = useState(DEFAULT_SPEED_KMH.motorbike);
   const [mode, setMode] = useState<'dawn' | 'now' | 'custom'>('dawn');
@@ -80,7 +91,7 @@ export const RouteWeather: React.FC<Props> = ({ onPickSpot }) => {
     setSavedCount(0);
   };
 
-  const dest = MOUNTAIN_DB[destKey];
+  const dest = fixedDest ?? MOUNTAIN_DB[destKey];
 
   const searchFrom = async () => {
     if (!fromQuery.trim()) return;
@@ -122,7 +133,7 @@ export const RouteWeather: React.FC<Props> = ({ onPickSpot }) => {
         if (!Number.isFinite(t)) throw new Error('Giờ xuất phát không hợp lệ');
         depart = t;
       } else {
-        const day = vnHourNow() < 4 ? vnTodayStr() : addDaysStr(vnTodayStr(), 1);
+        const day = nextDawnDate();
         const sr = computeSunTimes(dest.lat, dest.lon, day).sunrise;
         const arrive = Date.parse(`${day}T${sr}:00+07:00`) - 30 * 60_000;
         depart = (h: number) => {
@@ -193,14 +204,18 @@ export const RouteWeather: React.FC<Props> = ({ onPickSpot }) => {
           )}
         </div>
 
-        <div>
-          <label htmlFor="rw-dest" className="block text-[11px] font-bold text-slate-300 mb-1">Điểm đến (thư viện điểm săn mây)</label>
-          <select id="rw-dest" value={destKey} onChange={e => { setDestKey(e.target.value); setPlan(null); }}
-            className="w-full min-h-11 bg-slate-900/60 border border-slate-700 rounded-xl px-3 text-sm text-slate-100 focus:outline-none focus:border-orange-400">
-            {SPOTS.map(sp => <option key={sp.key} value={sp.key}>{sp.name} - {sp.elevation}m{sp.needsReview ? ' (toạ độ chưa chắc)' : ''}</option>)}
-          </select>
-          {dest?.needsReview && <p className="mt-1 text-[11px] text-amber-300">⚠️ Toạ độ điểm này chưa xác minh: {dest.needsReview}</p>}
-        </div>
+        {fixedDest ? (
+          <p className="text-[11px] text-slate-300">Điểm đến: <b>{fixedDest.name}</b> - {fixedDest.elevation}m{fixedDest.needsReview ? ' (toạ độ chưa chắc)' : ''}</p>
+        ) : (
+          <div>
+            <label htmlFor="rw-dest" className="block text-[11px] font-bold text-slate-300 mb-1">Điểm đến (thư viện điểm săn mây)</label>
+            <select id="rw-dest" value={destKey} onChange={e => { setDestKey(e.target.value); setPlan(null); }}
+              className="w-full min-h-11 bg-slate-900/60 border border-slate-700 rounded-xl px-3 text-sm text-slate-100 focus:outline-none focus:border-orange-400">
+              {SPOTS.map(sp => <option key={sp.key} value={sp.key}>{sp.name} - {sp.elevation}m{sp.needsReview ? ' (toạ độ chưa chắc)' : ''}</option>)}
+            </select>
+            {dest?.needsReview && <p className="mt-1 text-[11px] text-amber-300">⚠️ Toạ độ điểm này chưa xác minh: {dest.needsReview}</p>}
+          </div>
+        )}
 
         <fieldset>
           <legend className="block text-[11px] font-bold text-slate-300 mb-1">Phương tiện và tốc độ trung bình</legend>
@@ -223,7 +238,7 @@ export const RouteWeather: React.FC<Props> = ({ onPickSpot }) => {
         <fieldset>
           <legend className="block text-[11px] font-bold text-slate-300 mb-1">Giờ xuất phát</legend>
           <div className="flex flex-wrap gap-2">
-            {([['dawn', '🌄 Tới trước bình minh sáng mai'], ['now', 'Đi ngay'], ['custom', 'Tự chọn giờ']] as const).map(([m, label]) => (
+            {([['dawn', '🌄 Tới trước bình minh sắp tới'], ['now', 'Đi ngay'], ['custom', 'Tự chọn giờ']] as const).map(([m, label]) => (
               <button key={m} onClick={() => { setMode(m); setPlan(null); }} aria-pressed={mode === m}
                 className={`min-h-11 px-3 rounded-xl border text-xs font-bold ${mode === m ? 'bg-orange-500/20 border-orange-400 text-orange-200' : 'bg-slate-800 border-slate-700 text-slate-300'}`}>
                 {label}
@@ -312,10 +327,12 @@ export const RouteWeather: React.FC<Props> = ({ onPickSpot }) => {
           {!far && <RouteClimateBlock plan={plan} clim={clim} month={tripMonth} far={false} />}
 
           <div className="flex flex-col gap-2">
-            <button onClick={() => onPickSpot(dest.name, dest.elevation)}
-              className="min-h-11 rounded-xl bg-cyan-700/80 hover:bg-cyan-600 text-white text-sm font-bold border border-cyan-400/50">
-              ☁️ Xem biển mây tại {dest.name}
-            </button>
+            {onPickSpot && (
+              <button onClick={() => onPickSpot(dest.name, dest.elevation)}
+                className="min-h-11 rounded-xl bg-cyan-700/80 hover:bg-cyan-600 text-white text-sm font-bold border border-cyan-400/50">
+                ☁️ Xem biển mây tại {dest.name}
+              </button>
+            )}
             <a href={`https://www.google.com/maps/dir/?api=1&origin=${plan.from.lat},${plan.from.lon}&destination=${plan.to.lat},${plan.to.lon}&travelmode=driving`}
               target="_blank" rel="noopener noreferrer"
               className="min-h-11 flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">
@@ -561,14 +578,14 @@ const StormSlide: React.FC<{ plan: RoutePlan }> = ({ plan }) => {
           {hit.length > 0 ? (
             <ul className="mt-1 space-y-1">
               {hit.map(({ s, r }, i) => (
-                <li key={i} className="text-rose-200">km {Math.round(s.km)} ({s.elev ?? '?'} m, qua lúc {hm(s.hourKey)}): mưa {String(r.r24).replace('.', ',')} mm/24h, trước đó mưa {r.wetDays}{r.wetExact ? '' : '+'} ngày. Theo {SLIDE_SOURCE}: tỉnh khu vực 1-2 {fmtRange(r.kv12)}, khu vực 3-4 {fmtRange(r.kv34)} (tuỳ vùng nguy cơ của từng sườn).</li>
+                <li key={i} className="text-rose-200">km {Math.round(s.km)} ({s.elev ?? '?'} m, qua lúc {hm(s.hourKey)}): mưa {String(r.r24).replace('.', ',')} mm/24h, trước đó mưa {r.wetDays}{r.wetExact ? '' : '+'} ngày. Theo {SLIDE_SOURCE}: tỉnh khu vực 1-2 {fmtRange(r.kv12)}, khu vực 3-4 {fmtRange(r.kv34)} (tuỳ vùng nguy cơ của từng sườn).{r.appRule ? ' Văn bản không có ô riêng cho tổ hợp này, đây là quy ước của app: lấy ít nhất bằng cấp của ô 100-200 mm.' : ''}</li>
               ))}
             </ul>
           ) : checked === 0
             ? <p className="mt-1">Không có điểm mẫu nào từ 300 m trở lên có số mưa để xét (tuyến thấp, hoặc thiếu dự báo).</p>
             : <p className="mt-1">Trong {checked} điểm từ 300 m trở lên có số mưa, không điểm nào tới mức được xếp cấp rủi ro (từ {SLIDE_RAIN_EDGES[0]} mm/24h kèm mưa những ngày trước).</p>}
           {nearly.length > 0 && <p className="text-amber-200 mt-1">⚠️ {nearly.length} điểm mưa từ {SLIDE_RAIN_EDGES[0]} mm/24h nhưng chưa đủ điều kiện mưa trước đó, nên văn bản chưa xếp cấp; mưa lớn như vậy vẫn nguy hiểm trên đường đèo.</p>}
-          <p className="text-slate-500 mt-1">Cách tính: áp Điều 46 và Bảng 6 của <a className="underline" href={SLIDE_SOURCE_URL} target="_blank" rel="noreferrer">Quyết định 18/2021/QĐ-TTg</a>. Mưa 24 giờ tính tới giờ đi qua (có cả giờ đã qua, là số phân tích của mô hình chứ không phải đo trạm); 100-200 mm cần mưa 1-2 ngày trước, trên 200 mm cần mưa trên 2 ngày. App không có bản đồ vùng nguy cơ nên chỉ báo khoảng cấp. Quy ước của app: một ngày có mưa là từ {SLIDE_WET_DAY_MM} mm/24h (WMO), chỉ xét điểm từ 300 m trở lên. Khu vực 1: Lai Châu, Sơn La, Điện Biên, Hoà Bình, Lào Cai, Yên Bái, Hà Giang; khu vực 2: Tuyên Quang, Bắc Kạn, Lạng Sơn, Cao Bằng, Thanh Hoá, Nghệ An, Quảng Ngãi (tên tỉnh trước sáp nhập 2025). Đây không phải cảnh báo chính thức; theo dõi tin của cơ quan khí tượng thuỷ văn.</p>
+          <p className="text-slate-500 mt-1">Cách tính: áp Điều 46 và Bảng 6 của <a className="underline" href={SLIDE_SOURCE_URL} target="_blank" rel="noreferrer">Quyết định 18/2021/QĐ-TTg</a>. Mưa 24 giờ tính tới giờ đi qua (có cả giờ đã qua, là số phân tích của mô hình chứ không phải đo trạm); 100-200 mm cần mưa 1-2 ngày trước, trên 200 mm cần mưa trên 2 ngày. Mưa nhiều hơn hoặc lâu hơn mà văn bản không có ô tương ứng thì app (quy ước riêng) không hạ mức, lấy ít nhất bằng ô 100-200 mm. App không có bản đồ vùng nguy cơ nên chỉ báo khoảng cấp. Quy ước của app: một ngày có mưa là từ {SLIDE_WET_DAY_MM} mm/24h (WMO), chỉ xét điểm từ 300 m trở lên. Khu vực 1: Lai Châu, Sơn La, Điện Biên, Hoà Bình, Lào Cai, Yên Bái, Hà Giang; khu vực 2: Tuyên Quang, Bắc Kạn, Lạng Sơn, Cao Bằng, Thanh Hoá, Nghệ An, Quảng Ngãi (tên tỉnh trước sáp nhập 2025). Đây không phải cảnh báo chính thức; theo dõi tin của cơ quan khí tượng thuỷ văn.</p>
         </section>
       </div>
     </details>

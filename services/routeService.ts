@@ -209,10 +209,11 @@ export interface Hazard { kind: HazardKind; level: Level; text: string }
 /**
  * Phiên bản bộ luật độ khó cung đường. Đổi ngưỡng/luật thì tăng số, để bản chụp tuyến (scripts/snapshot-routes.ts)
  * biết phán quyết nào do luật nào sinh ra. route-1.1 (19/11/2026): thêm mã thời tiết 45/48 = sương mù.
+ * route-1.3 (02/12/2026, g65c8): sạt lở đơn điệu (quy ước app khi QĐ 18 không có ô); mẫu thời tiết gồm MỌI đỉnh đèo.
  * route-1.2 (19/11/2026, gcc29 vòng 7): cờ sạt lở theo QĐ 18/2021 (một nguồn với slideService), bỏ mốc 72h >= 150 mm
  * (không nguồn) và mốc 20 mm (không nguồn); mưa to 50-100 mm/24h thành cờ 'rain' mức 1 (định nghĩa QĐ 18 Điều 3 khoản 17).
  */
-export const ROUTE_RULES_VERSION = 'route-1.2';
+export const ROUTE_RULES_VERSION = 'route-1.3';
 
 export const TH = {
   // Mưa theo giờ: nhẹ < 2,5 mm/h, vừa 2,5-7,6, to > 7,6 (thang AMS/WMO hay dùng). Lấy 0,5 / 3 / 10 mm/h.
@@ -234,6 +235,12 @@ export const TH = {
   // Đi đèo lúc tối: điểm >= 600 m.
   DARK_MIN_ELEV: 600,
 };
+
+/** Chèn điểm cao nhất + mọi đỉnh đèo vào mốc lấy thời tiết (bỏ mốc đã cách một mẫu có sẵn < 3 km). */
+export function addPeakKms(wKms: number[], peaks: number[]): number[] {
+  for (const p of peaks) if (!wKms.some(k => Math.abs(k - p) < 3)) wKms.push(p);
+  return wKms;
+}
 
 export function assessPoint(wx: PointWx, elevM: number | null, vehicle: Vehicle = 'motorbike'): Hazard[] {
   const bike = vehicle === 'motorbike';
@@ -273,7 +280,9 @@ export function assessPoint(wx: PointWx, elevM: number | null, vehicle: Vehicle 
   const sr = slideRiskQD18(wx, e);
   const wetTxt = `${sr.wetDays}${sr.wetExact ? '' : '+'} ngày mưa trước đó`;
   if (sr.status === 'LEVEL') {
-    out.push({ kind: 'landslide', level: 3, text: `Mưa ${sr.r24} mm/24h sau ${wetTxt}: QĐ 18/2021 xếp rủi ro sạt lở, lũ quét ${fmtRange(sr.kv12)} ở miền núi phía Bắc` });
+    out.push({ kind: 'landslide', level: 3, text: sr.appRule
+      ? `Mưa ${sr.r24} mm/24h sau ${wetTxt}: QĐ 18/2021 không có ô riêng, app lấy ít nhất bằng ô 100-200 mm (${fmtRange(sr.kv12)} ở miền núi phía Bắc)`
+      : `Mưa ${sr.r24} mm/24h sau ${wetTxt}: QĐ 18/2021 xếp rủi ro sạt lở, lũ quét ${fmtRange(sr.kv12)} ở miền núi phía Bắc` });
   } else if (sr.status === 'NO_PRIOR') {
     out.push({ kind: 'landslide', level: 2, text: `Mưa rất to ${sr.r24} mm/24h (${wetTxt}, chưa đủ điều kiện để QĐ 18 xếp cấp): đề phòng sạt lở, đá lăn` });
   } else if (sr.status === 'BELOW' && sr.r24 !== null && sr.r24 > TH.R24_HARD) {
@@ -656,7 +665,7 @@ export async function planRoute(
     return elevs[best] ?? null;
   };
   const wKms = weatherKms(total);
-  if (stats && !wKms.some(k => Math.abs(k - stats.maxKm) < 3)) wKms.push(stats.maxKm);
+  if (stats) addPeakKms(wKms, [stats.maxKm, ...stats.passes.map(x => x.km)]);
   wKms.sort((a, b) => a - b);
 
   const base = wKms.map(km => ({ km, pos: pointAtKm(geom.coords, geom.cum, km), elev: elevAt(km) }));

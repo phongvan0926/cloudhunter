@@ -174,6 +174,14 @@ chưa kiểm chứng (1/86 ngày), chỉ hiện ghi chú tím trong app và ghi 
 Dấu hiệu vùng D "đêm quang đầu tiên sau đợt mưa" (phiếu g1a01): chốt trước, in trong calibrate, 2/86 ngày; cùng luật đóng băng như C.
 Lịch sử: `historyService` 10 lần phân tích; `rankingService.archiveRanking` lưu bảng xếp hạng 14 ngày (`ch-rank-archive-v1`), xem trong TonightRanking.
 
+Đợt sửa lỗi người dùng thấy sau kiểm toán (02/12/2026, phiếu g65c8, anh chốt #qb28d = A): `services/dawn.ts` giữ mốc giờ VN
+(`nextDawnDate`: trước 4h là hôm nay; `dawnStillAhead`: sáng hôm nay hết sau 9h) và câu chữ theo trạng thái (`isNearMiss`, `waypointNote`: không
+hứa biển mây khi trạng thái ngày không phải SEA). `aggregateDayModel` trả null khi thiếu HẲN mây thấp/giữa/cao, mưa, gió 850/925 (không gán 0;
+thiếu một phần giờ thì vẫn như cũ, chưa xử lý). `route-1.3`: `addPeakKms` lấy mẫu mọi đèo; `slideRiskQD18` thêm quy ước app `appRule` (có ngày
+mưa trước mà văn bản không có ô tương ứng thì lấy ít nhất bằng ô 100-200 mm), phải hiện rõ là quy ước. `RouteWeather` nhận prop `dest` để nhúng
+vào trang kết quả (nút `result-route-toggle`, tải lười), nhớ nơi xuất phát ở `ch-route-from-v1`. Không đổi điểm/trạng thái, không đổi
+`ENGINE_VERSION`. Test `tests/dawn.test.ts`.
+
 ## 🛠️ Quy tắc dev
 
 1. **Mọi call AI qua `executeWithFallback`** — không gọi `ai.models.generateContent` trực tiếp.
@@ -241,7 +249,7 @@ Lịch sử: `historyService` 10 lần phân tích; `rankingService.archiveRanki
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 302 test (phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 317 test (mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 

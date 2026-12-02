@@ -153,16 +153,18 @@ describe('mức độ khó tại một điểm', () => {
     expect(kinds(w({ tempC: 9 }))).toContain('cold1');
     expect(kinds(w({ tempC: 11 }))).toEqual([]);
   });
-  it('cờ sạt lở theo QĐ 18/2021 Điều 46 (route-1.2), chỉ ở đoạn >= 300 m', () => {
-    expect(ROUTE_RULES_VERSION).toBe('route-1.2');
+  it('cờ sạt lở theo QĐ 18/2021 Điều 46 (route-1.3), chỉ ở đoạn >= 300 m', () => {
+    expect(ROUTE_RULES_VERSION).toBe('route-1.3');
     // 100-200 mm cần mưa 1-2 ngày trước
     expect(kinds(w({ rain24h: 120, rainPrior: [5, 0, 0] }), 900)).toContain('landslide3');
     expect(kinds(w({ rain24h: 100, rainPrior: [5, 5, 0] }), 900)).toContain('landslide3');
     expect(kinds(w({ rain24h: 120, rainPrior: [0, 0, 0] }), 900)).toContain('landslide2');      // chưa đủ ngày mưa trước
-    expect(kinds(w({ rain24h: 120, rainPrior: [5, 5, 5] }), 900)).toContain('landslide2');      // 3 ngày: không thuộc ô 100-200
+    expect(kinds(w({ rain24h: 120, rainPrior: [5, 5, 5] }), 900)).toContain('landslide3');      // 3 ngày: không có ô, quy ước app lấy ít nhất bằng ô 100-200
     // trên 200 mm cần mưa trên 2 ngày trước
     expect(kinds(w({ rain24h: 250, rainPrior: [5, 5, 5] }), 900)).toContain('landslide3');
-    expect(kinds(w({ rain24h: 250, rainPrior: [5, 5, 0] }), 900)).toContain('landslide2');
+    expect(kinds(w({ rain24h: 250, rainPrior: [5, 5, 0] }), 900)).toContain('landslide3');      // quy ước app
+    expect(kinds(w({ rain24h: 250, rainPrior: [0, 0, 0] }), 900)).toContain('landslide2');
+    expect(assessPoint(w({ rain24h: 250, rainPrior: [5, 5, 0] }), 900).find(h => h.kind === 'landslide')!.text).toContain('không có ô riêng');
     // dưới 100 mm: QĐ 18 không xếp cấp; > 50 mm là mưa to (khoản 17) -> cờ mưa mức 1, không phải sạt lở
     expect(kinds(w({ rain24h: 99.9, rainPrior: [5, 5, 5] }), 900)).toEqual(['rain1']);
     expect(kinds(w({ rain24h: 50, rainPrior: [5, 5, 5] }), 900)).toEqual([]);

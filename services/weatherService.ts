@@ -384,6 +384,10 @@ export function aggregateDayModel(
   const wind925Dawn = pick(valley, 'wind_speed_925hPa', model, dawnIdxV);
   const wind925Night = pick(valley, 'wind_speed_925hPa', model, nightIdxV);
   const rh2mNight = pick(valley, 'relative_humidity_2m', model, nightIdxV);
+  // Thiếu HẲN mây / mưa / gió thì mô hình đó không có dữ liệu ngày này: gán 0 là bịa "trời quang, khô, lặng gió"
+  // (kiểm toán 02/12/2026, N10). Đo cùng ngày trên 6 mô hình x 14 điểm: 0 ca thiếu hẳn khi còn nhiệt độ.
+  if ([cloudLow, cloudMid, cloudHighDawn, cloudHighNight, precipDawn, precipNight, wind850, wind925Dawn, wind925Night]
+    .some(a => a.length === 0)) return null;
 
   // Profile tầng lúc ~06h: chỉ đưa vào các mực model này THẬT SỰ có nhiệt độ;
   // độ cao ưu tiên geopotential thật (thay hằng số 925≈760m vốn lệch 20-40m theo ngày)
@@ -415,12 +419,12 @@ export function aggregateDayModel(
     // KHÔNG chép điểm sương thung lũng lên cho điểm quan sát: hai chỗ chênh nhau cả
     // nghìn mét. Thiếu thì trả NaN để tầng trên hiện N/A (Luật 1: không bịa số).
     td_obs_dawn: tdObs.length ? +avg(tdObs).toFixed(1) : NaN,
-    cloud_low_dawn: cloudLow.length ? Math.round(avg(cloudLow)) : 0,
-    cloud_mid_dawn: cloudMid.length ? Math.round(avg(cloudMid)) : 0,
-    cloud_high_dawn: cloudHighDawn.length ? Math.round(avg(cloudHighDawn)) : 0,
-    precip_dawn: precipDawn.length ? +sum(precipDawn).toFixed(1) : 0,
-    wind850_dawn_max: wind850.length ? +Math.max(...wind850).toFixed(1) : 0,
-    wind925_dawn_max: wind925Dawn.length ? +Math.max(...wind925Dawn).toFixed(1) : 0,
+    cloud_low_dawn: Math.round(avg(cloudLow)),
+    cloud_mid_dawn: Math.round(avg(cloudMid)),
+    cloud_high_dawn: Math.round(avg(cloudHighDawn)),
+    precip_dawn: +sum(precipDawn).toFixed(1),
+    wind850_dawn_max: +Math.max(...wind850).toFixed(1),
+    wind925_dawn_max: +Math.max(...wind925Dawn).toFixed(1),
     wind700_dawn_max: wind700.length ? +Math.max(...wind700).toFixed(1) : undefined,
     t925: t925.length ? +avg(t925).toFixed(1) : NaN,
     t850: +avg(t850).toFixed(1),
@@ -428,9 +432,9 @@ export function aggregateDayModel(
     rh925: rh925.length ? Math.round(avg(rh925)) : NaN,
     rh850: rh850.length ? Math.round(avg(rh850)) : NaN,
     rh700: rh700.length ? Math.round(avg(rh700)) : NaN,
-    cloud_high_night: cloudHighNight.length ? Math.round(avg(cloudHighNight)) : 0,
-    wind925_night: wind925Night.length ? +avg(wind925Night).toFixed(1) : 0,
-    precip_night: precipNight.length ? +sum(precipNight).toFixed(1) : 0,
+    cloud_high_night: Math.round(avg(cloudHighNight)),
+    wind925_night: +avg(wind925Night).toFixed(1),
+    precip_night: +sum(precipNight).toFixed(1),
     rh2m_valley_night: rh2mNight.length ? Math.round(avg(rh2mNight)) : NaN,
     levels,
     blh_night_min: blhNight.length ? Math.round(Math.min(...blhNight)) : NaN,

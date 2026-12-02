@@ -1,11 +1,25 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { CloudAnalysis, TerrainAnalysis, TerrainPoint, DailyForecast } from '../types';
 import { formatModelDisplayName } from '../services/modelDiscoveryService';
 import { SatellitePanel } from './SatellitePanel';
 import { RadarPanel } from './RadarPanel';
 import { CloudLayerChart } from './CloudLayerChart';
 import { FieldReportPanel } from './FieldReportPanel';
+import { dawnStillAhead, isNearMiss, waypointNote } from '../services/dawn';
+import { MOUNTAIN_DB } from '../constants/mountains';
 import { CAP_WATCH_TEXT } from '../services/capWatch';
+
+const RouteWeather = React.lazy(() => import('./RouteWeather').then(m => ({ default: m.RouteWeather })));
+
+/** Đích cung đường lấy từ toạ độ THẬT của kết quả; trùng điểm thư viện thì dùng điểm thư viện (có khí hậu tháng). */
+function routeDestOf(r: CloudAnalysis): { key: string; name: string; lat: number; lon: number; elevation: number } | null {
+  const lat = r.weather_data_source?.lat, lon = r.weather_data_source?.lon;
+  if (typeof lat !== 'number' || typeof lon !== 'number') return null;
+  const hit = Object.entries(MOUNTAIN_DB).find(([, m]) => Math.abs(m.lat - lat) < 0.002 && Math.abs(m.lon - lon) < 0.002);
+  if (hit) return { key: hit[0], ...hit[1] };
+  const alt = r.weather_data_source?.elevation ?? r.elevation;
+  return typeof alt === 'number' ? { key: 'CUSTOM', name: r.locationName, lat, lon, elevation: alt } : null;
+}
 
 interface AnalysisResultProps {
   result: CloudAnalysis;
@@ -267,6 +281,8 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
     try { return JSON.parse(localStorage.getItem(BOOKMARK_KEY) || '[]'); } catch { return []; }
   });
   const [sharing, setSharing] = useState<boolean>(false);
+  const [showRoute, setShowRoute] = useState(false);
+  const routeDest = useMemo(() => routeDestOf(result), [result]);
 
   const toggleBookmark = (date: string) => {
     setBookmarkedDates(prev => {
@@ -489,7 +505,10 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
   // thì mới lấy ngày điểm cao nhất để giải thích vì sao không nên đi.
   const pickBest = (arr: typeof ratedForecasts) =>
     arr.length ? arr.reduce((a, b) => (b.score > a.score ? b : a)) : null;
-  const heroBest = pickBest(ratedForecasts.filter(f => f.worth_going)) ?? pickBest(ratedForecasts);
+  // Phán quyết chỉ chọn trong các buổi sáng CHƯA qua (sau 9h không khuyên đi sáng hôm nay).
+  const upcoming = ratedForecasts.filter(f => dawnStillAhead(f.date));
+  const allPast = ratedForecasts.length > 0 && upcoming.length === 0;
+  const heroBest = pickBest(upcoming.filter(f => f.worth_going)) ?? pickBest(upcoming);
   const heroBestDate = heroBest?.date;
 
   const filteredForecasts = filterGoldenOnly
@@ -516,7 +535,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
       {(() => {
         const best = heroBest;
         const go = !!best && !!best.worth_going;
-        const near = !!best && !go && best.score >= 45;
+        const near = !!best && isNearMiss(best);
         return (
           <div className={`rounded-3xl border p-5 md:p-6 shadow-2xl ${
             go ? 'bg-gradient-to-br from-emerald-950/90 to-slate-900 border-emerald-500/50'
@@ -528,6 +547,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                 <h2 className="text-xl md:text-2xl font-black text-white leading-tight">
                   {go ? `Nên đi — ${formatDate(best!.date)} đẹp nhất`
                       : near ? `Tạm được — ${formatDate(best!.date)} khá nhất, cân nhắc`
+                             : allPast ? 'Các buổi sáng đã tra đều đã qua'
                              : 'Chưa nên đi trong khoảng ngày này'}
                 </h2>
                 <p className="text-sm text-slate-300 mt-1 leading-relaxed">
@@ -552,7 +572,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                         {' · '}Điểm nguyên liệu: <b className={go ? 'text-emerald-300' : near ? 'text-amber-300' : 'text-slate-200'}>{best.score}/100</b>
                         {(go || near) && best.sun_times && <> · có mặt trước <b>{best.sun_times.sunrise}</b></>}
                       </>
-                    : 'Không có ngày nào trong khoảng này có dữ liệu mô hình.'}
+                    : allPast ? 'Bấm tra lại để xem các buổi sáng tới.' : 'Không có ngày nào trong khoảng này có dữ liệu mô hình.'}
                 </p>
                 {best?.expert_advice && (
                   <p className="text-xs text-slate-400 mt-2 leading-relaxed">{best.expert_advice}</p>
@@ -562,6 +582,25 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
           </div>
         );
       })()}
+
+      {/* Hai nửa của câu hỏi "có đi không": biển mây ở trên, đường đi tới đó ở đây (kiểm toán 02/12/2026, N5). */}
+      {routeDest && (
+        <div>
+          <button
+            onClick={() => setShowRoute(v => !v)}
+            aria-expanded={showRoute}
+            data-testid="result-route-toggle"
+            className="w-full min-h-11 px-4 py-3 rounded-2xl text-sm font-bold border border-orange-400/50 bg-orange-900/50 hover:bg-orange-800/60 text-orange-100"
+          >
+            🛵 {showRoute ? 'Ẩn cung đường' : `Kiểm tra cung đường tới ${routeDest.name}`}
+          </button>
+          {showRoute && (
+            <React.Suspense fallback={<p className="text-center text-cyan-300 text-sm py-4">Đang mở cung đường...</p>}>
+              <RouteWeather dest={routeDest} />
+            </React.Suspense>
+          )}
+        </div>
+      )}
 
       {/* Top Section */}
       <div id="ch-share-card" className="bg-slate-900/80 backdrop-blur-xl border border-slate-700 rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden">
@@ -748,22 +787,15 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
           let dynamicBoundaryNote = null;
           if (selectedWaypoint && typeof day.technical_indices.cloud_top_m === 'number') {
             const cloudTopAlt = day.technical_indices.cloud_top_m;
-            const deltaH = selectedWaypoint.altitude - cloudTopAlt;
-            
-            let deltaText = "";
-            let deltaColor = "";
-            if (deltaH > 300) {
-              deltaText = `Mặt mây (${cloudTopAlt}m) thấp hơn ${selectedWaypoint.label} (${selectedWaypoint.altitude}m) ${deltaH}m ➔ Biển mây tĩnh tuyệt đẹp, nằm hoàn toàn bên trên mây!`;
-              deltaColor = "bg-emerald-950/80 border-emerald-500/50 text-emerald-300";
-            } else if (deltaH >= -200 && deltaH <= 200) {
-              deltaText = `Đang ở ranh giới mặt mây (${selectedWaypoint.altitude}m vs mây ${cloudTopAlt}m, ΔH=${deltaH}m) ➔ Vùng mây dâng trùm từng lớp, cần kiên nhẫn chờ gió thổi mù đi!`;
-              deltaColor = "bg-indigo-950/80 border-indigo-500/50 text-indigo-300";
-            } else {
-              deltaText = `Chìm trong mây (${selectedWaypoint.altitude}m thấp hơn mặt mây ${cloudTopAlt}m ${Math.abs(deltaH)}m) ➔ Sương mù đặc quánh, nên di chuyển lên điểm cao hơn!`;
-              deltaColor = "bg-rose-950/80 border-rose-500/50 text-rose-300";
-            }
+            const n = waypointNote(selectedWaypoint.altitude, selectedWaypoint.label, cloudTopAlt, day.status_code, day.status_text);
+            const toneCls = {
+              above: 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300',
+              edge: 'bg-indigo-950/80 border-indigo-500/50 text-indigo-300',
+              inside: 'bg-rose-950/80 border-rose-500/50 text-rose-300',
+              blocked: 'bg-slate-900/80 border-slate-600 text-slate-300',
+            };
 
-            dynamicBoundaryNote = { text: deltaText, color: deltaColor };
+            dynamicBoundaryNote = { text: n.text, color: toneCls[n.tone] };
           }
 
           // Trăng cho rạng sáng ngày này — tính cục bộ (astronomy-engine, tải lười), chỉ khi có tọa độ thật

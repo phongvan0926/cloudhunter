@@ -11,18 +11,18 @@ Dưới đây là phần phiên CloudHunter tự đo lại bằng script offline
 | N1 | Đúng 8 điểm bị kẹp hạ độ cao đứng 101-713 m (Đồi Bò Sa Pa -713, Lau Camping -497, Hang Kia -383, Mâm Xôi -325...) | (a) | ĐÃ SỬA trong g2108, có test |
 | V8 (một phần) | `deploy.yml` chỉ build, không chạy lint/test | (a) | ĐÃ SỬA |
 | Nho3 | README ghi số test cũ | (a) | ĐÃ SỬA |
-| N2 | 150 mm/24h: mưa trước 1-2 ngày -> LEVEL, 3 ngày -> NO_PRIOR (mức app thấp hơn). Code chép đúng chữ QĐ 18; lỗi là hệ quả khi áp chữ | (c) quy ước | Chờ anh |
+| N2 | 150 mm/24h: mưa trước 1-2 ngày -> LEVEL, 3 ngày -> NO_PRIOR (mức app thấp hơn). Code chép đúng chữ QĐ 18; lỗi là hệ quả khi áp chữ | (c) quy ước | ĐÃ SỬA g65c8: quy ước app đơn điệu, `route-1.3` |
 | N3 | Mưa 10-50 mm đã tạnh không sinh cờ đường trơn nào (đọc code) | (c) cần ngưỡng mới | Chờ anh |
-| N4 | Đọc code: phán quyết đầu trang chọn cả sáng hôm nay đã qua; "Tạm được" chỉ xét điểm >= 45, không xét trạng thái; 200 < ΔH <= 300 rơi vào "Chìm trong mây". Ý `recommendPosition` chưa tự kiểm | (a) | Chờ đợt sau |
-| N5 | Trang kết quả không có đường sang cung đường | (c) tính năng | Chờ anh |
+| N4 | Đọc code: phán quyết đầu trang chọn cả sáng hôm nay đã qua; "Tạm được" chỉ xét điểm >= 45, không xét trạng thái; 200 < ΔH <= 300 rơi vào "Chìm trong mây". Ý `recommendPosition` đúng (đọc code khi sửa) | (a) | ĐÃ SỬA g65c8 (`services/dawn.ts`) |
+| N5 | Trang kết quả không có đường sang cung đường | (c) tính năng | ĐÃ SỬA g65c8: nút ở trang kết quả |
 | N6 | Khớp đúng: DISSIPATING = 24/53 ca bỏ sót người đi+FB, 102/141 bỏ sót vệ tinh (91 ca ΔH > 100); khi báo DISSIPATING vệ tinh thấy biển mây 102/475 | (b) | Luật cổng, sau khi sửa thước đo |
 | N7 (một phần) | Khớp: FOG = 19/53 ca bỏ sót người đi+FB | (b) | Luật cổng |
 | N8 | Khớp: SEA_MARGINAL 94/130 có đỉnh mây cao hơn chỗ đứng; 12 BLOCKED_HIGH bị chấm NO_SEA. Dưới 2.400 m, cặp người đi+FB_AUTO có biển mây mà vệ tinh bắt được: 1/60 (đếm thô, chưa khử trùng; báo cáo ghi 0/42) | (a) phép đo | Chờ đợt sau, viết trước bảng trước/sau |
 | N9 (một phần) | 3 bản chụp 22-24/08 chụp sau rạng sáng | (a) phép đo | Chờ đợt sau |
-| N10 | `aggregateDayModel` gán 0 khi thiếu mây/mưa/gió 850, 925. CHƯA đo bao nhiêu điểm-ngày thật bị | (a) | Chờ đợt sau, đo trước |
-| V1 | Bảng "Đêm nay đi đâu" luôn lấy hôm nay + 1, kể cả 00-04h | (a) | Chờ đợt sau |
+| N10 | `aggregateDayModel` gán 0 khi thiếu mây/mưa/gió 850, 925. Đo g65c8 (6 mô hình x 14 điểm, -3..+15 ngày): 0 ca thiếu hẳn khi còn nhiệt độ; thiếu một phần giờ: ECMWF mưa 14/252, UKMO 14/140 | (a) | ĐÃ SỬA phần thiếu hẳn; thiếu một phần giờ còn nguyên |
+| V1 | Bảng "Đêm nay đi đâu" luôn lấy hôm nay + 1, kể cả 00-04h | (a) | ĐÃ SỬA g65c8 (phần mốc giờ; ô chọn ở form thiếu 19 điểm chưa sửa) |
 | V3 (một phần) | Mưa 04-09h chia 5 thay vì 6 | (b) đổi điểm | Luật cổng |
-| V4 (một phần) | Chỉ chèn đèo cao nhất vào mẫu thời tiết | (a) | Chờ đợt sau |
+| V4 (một phần) | Chỉ chèn đèo cao nhất vào mẫu thời tiết | (a) | ĐÃ SỬA g65c8 (phần đèo; các ý khác của V4 còn nguyên) |
 | V6 | 36/66 điểm trong `spots.json` thiếu `valleyElevation`, vệ tinh tự đặt `elev - 900` | (a) phép đo | Chờ đợt sau; không chấm lại nhãn cũ nếu chưa viết trước |
 | V7 (một phần) | `verifyRun` tính FOG là "mô hình thấy mây thấp"; bỏ báo cáo trùng ngày theo thứ tự đọc | (a) | Chờ đợt sau |
 

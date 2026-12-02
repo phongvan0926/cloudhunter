@@ -154,6 +154,12 @@ dùng chính hàm này, nên khối chi tiết và mức độ khó của tuyế
   24h quanh giờ đi. Mùa mưa miền Bắc 5-9, miền Trung 9-12: dự kiến chấm 31/12/2026 cho tuyến Huế - Bạch Mã, 31/10/2027 cho tuyến
   miền Bắc. Dưới 5 sự kiện thì chỉ liệt kê, không tính tỉ lệ.
 
+- `route-1.3` (02/12/2026, g65c8, kiểm toán N2 + anh chốt A): áp đúng chữ QĐ 18 thì 150 mm/24h sau 3 ngày mưa bị xếp thấp hơn sau 1-2 ngày
+  (và 250 mm sau 1-2 ngày không có cấp). QUY ƯỚC CỦA APP: đã có ngày mưa trước mà văn bản không có ô tương ứng thì `LEVEL` với cấp của ô
+  100-200 mm, đánh dấu `appRule: true` (màn hình và bản chụp ghi rõ). Trước đó khô hẳn vẫn `NO_PRIOR`. Cũng từ bản này mọi đèo lớn đều có
+  mẫu thời tiết (`addPeakKms`), không chỉ đèo cao nhất. Chấm lại 1.043 mẫu của 13 bản chụp: 0 mẫu đổi trạng thái sạt lở (chưa mẫu nào
+  >= 100 mm/24h, nên phép đo này không nói được gì về luật mới).
+
 ## 9. Tuyến chưa tới đích (19/11/2026, gcc29 vòng 7)
 
 Máy tìm đường bám đích vào đoạn đường gần nhất mà nó cho đi. Đích là đỉnh núi hay điểm ngắm ở cuối đường mòn thì tuyến dừng sớm,

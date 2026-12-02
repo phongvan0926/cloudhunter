@@ -143,9 +143,13 @@ describe('sạt lở theo QĐ 18/2021 Điều 46', () => {
   it('150 mm nhưng trước đó khô -> văn bản không xếp cấp (NO_PRIOR)', () => {
     expect(slideRiskQD18({ rain24h: 150, rainPrior: [0, 0, 0] }).status).toBe('NO_PRIOR');
   });
-  it('250 mm cần mưa trên 2 ngày: 2 ngày chắc chắn -> NO_PRIOR; 3 ngày -> LEVEL; chưa đủ số -> LEVEL (xét khả năng xấu)', () => {
-    expect(slideRiskQD18({ rain24h: 250, rainPrior: [10, 10, 0] }).status).toBe('NO_PRIOR');
-    expect(slideRiskQD18({ rain24h: 250, rainPrior: [10, 10, 10] }).status).toBe('LEVEL');
+  it('250 mm: QĐ 18 cần mưa trên 2 ngày; 1-2 ngày -> quy ước app (cấp ô 100-200); khô -> NO_PRIOR', () => {
+    const two = slideRiskQD18({ rain24h: 250, rainPrior: [10, 10, 0] });
+    expect(two.status).toBe('LEVEL'); expect(two.appRule).toBe(true);
+    expect(two.kv12).toEqual([1, 3]); expect(two.kv34).toEqual([1, 2]);
+    expect(slideRiskQD18({ rain24h: 250, rainPrior: [0, 0, 0] }).status).toBe('NO_PRIOR');
+    const three = slideRiskQD18({ rain24h: 250, rainPrior: [10, 10, 10] });
+    expect(three.status).toBe('LEVEL'); expect(three.appRule).toBeFalsy();
     expect(slideRiskQD18({ rain24h: 250, rainPrior: [10, 10, null] }).status).toBe('LEVEL');
   });
   it('dưới 100 mm -> BELOW; thiếu mưa 24h -> NO_DATA', () => {

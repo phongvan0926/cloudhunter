@@ -1059,8 +1059,11 @@ export function combineModels(perModel: ModelDayScore[]): {
   return { score, status, cloudTop, agreement, scoreSpread, representative };
 }
 
-function recommendPosition(deltaH: number | null, top: number | null, ctx: DayContext): string | undefined {
+export function recommendPosition(deltaH: number | null, top: number | null, ctx: DayContext, status: StatusCode): string | undefined {
   if (top === null || deltaH === null) return undefined;
+  // Mưa / gió phá mây: đổi chỗ đứng không cứu được, đừng nói "đứng đâu cũng đẹp" (kiểm toán 02/12/2026, N4).
+  if (verdictOf(status) === 'BLOCKED') return `Hôm này "${STATUS_TEXT[status]}": đổi độ cao đứng không cứu được buổi sáng.`;
+  if (deltaH > 250 && verdictOf(status) !== 'SEA') return `Vị trí ${ctx.observerAlt}m cao hơn mặt mây ước tính ~${Math.round(deltaH)}m, nhưng trạng thái "${STATUS_TEXT[status]}" nên chưa chắc có biển mây.`;
   if (deltaH > 250) return `Vị trí ${ctx.observerAlt}m cao hơn mặt mây ~${Math.round(deltaH)}m — đứng đâu cũng đẹp, ưu tiên hướng đón nắng.`;
   const higher = (ctx.profile || [])
     .filter(p => p.altitude >= top + 300)
@@ -1222,7 +1225,7 @@ export function computeDayForecast(day: DayData, ctx: DayContext): EngineDayOutp
       air_quality: day.air,
       hourly_profile: day.hourly_profile,
       ensemble: day.ensemble,
-      recommended_position: recommendPosition(deltaH, combined.cloudTop, ctx),
+      recommended_position: recommendPosition(deltaH, combined.cloudTop, ctx, combined.status),
       technical_indices: indices,
       // Lời bình mặc định do engine sinh — AI sẽ thay bằng văn hay hơn nếu khả dụng
       weather_analysis: buildFallbackAnalysis(combined.status, rep, inv.strength, ctx),
@@ -1270,6 +1273,8 @@ function buildFallbackAdvice(
     parts.push(`Có mặt tại điểm ngắm trước ${sun.sunrise} (bình minh) — khung ảnh đẹp nhất trong ${sun.goldenHourMorning}.`);
   } else if (status === 'FLUCTUATING' || status === 'ROLLING') {
     parts.push('Đừng vội thất vọng khi thấy mù: bạn ở ngay ranh giới mặt mây, chờ các đợt gió đẩy mây xuống là có khoảnh khắc mây trào rất ảo.');
+  } else if (status === 'FOG' && deltaH !== null && deltaH >= 0) {
+    parts.push(`Mô hình báo bạn ở trong mù dù mặt mây ước tính thấp hơn chỗ đứng ~${Math.round(deltaH)}m: độ cao mặt mây hôm này không chắc, đừng trông vào việc leo thêm.`);
   } else if (status === 'FOG' && deltaH !== null) {
     parts.push(`Cần lên cao thêm ~${Math.abs(Math.round(deltaH)) + 100}m mới thoát khỏi lớp mù.`);
   } else if (status === 'RAIN') {
