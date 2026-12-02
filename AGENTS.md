@@ -76,7 +76,7 @@ Mục lục: đọc đúng tệp khi làm việc tương ứng. Không viết `@
 - `docs/engine-2-7-den-2-8.md` - đọc khi đụng luật đáng đi, bộ dò mây đội đỉnh, hoặc workflow vòng kiểm chứng GitHub Actions và lịch cron.
 - `docs/ca-thuc-dia-thang-10.md` - đọc khi xét ca thực địa tháng 10, ngày diện rộng (giả thuyết A/B), mức điểm >= 65, kết quả đợt `estimateCloudTop` 30/10.
 - `docs/kiem-chung-ngoai-mau-va-ve-tinh.md` - đọc khi so vệ tinh với người đi, nghi mẫu âm tính, lỗi PWA tự reload, hay số đo đầu tiên của luật đáng đi.
-- `docs/engine-2-8-x-va-diem-needsreview.md` - đọc khi động tới biên ΔH, `observerInCloud`, gió tại chỗ đứng, hindcast, hay thêm/sửa điểm trong thư viện (30/11/2026: thêm 6 điểm từ bài FB sau khi anh xác minh, bỏ 2 điểm không rõ chỗ đứng).
+- `docs/engine-2-8-x-va-diem-needsreview.md` - đọc khi động tới biên ΔH, `observerInCloud`, gió tại chỗ đứng, hindcast, hay thêm/sửa điểm trong thư viện (30/11/2026: thêm 6 điểm từ bài FB sau khi anh xác minh, bỏ 2 điểm không rõ chỗ đứng; 03/12/2026: thêm MU_LA theo plus code anh gửi).
 - `docs/rang-buoc-vat-ly.md` - đọc TRƯỚC khi sửa vật lý engine (nghịch nhiệt, mực áp suất, estimateCloudTop, BLH, gió theo zone, mùa, ensemble).
 - `docs/luong-du-lieu-file-chinh-backlog.md` - đọc khi cần bảng file chính, luồng dữ liệu v5, hoặc backlog.
 - `docs/cung-duong-kiem-chung.md` - đọc khi đụng ngưỡng độ khó cung đường, bản chụp tuyến, hay có báo cáo chuyến đi thật.

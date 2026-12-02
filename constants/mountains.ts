@@ -496,5 +496,15 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     lat: 21.58661, lon: 104.15670, elevation: 1477,   // nguồn: Google Maps "Lau Ecolodge Phình Hồ" H5P4+JMW (anh Phong gửi đúng mã này 30/11/2026, #qe6f2), DEM 1477m; KHÁC điểm PHINH_HO (Trạm Tấu) cách ~40km
     zone: "A_CLOUD_TRAP",
     aliases: ['lau camping', 'lau ecolodge', 'lau phình hồ']
-  }
+  },
+  // 03/12/2026 (phiếu g871d): điểm ngắm "Mù Là" ở xã Hồng Thái (Na Hang cũ, Tuyên Quang), anh Phong gửi plus code
+  // GG9X+GW9 (Google Maps) kèm ảnh bài FB "Bình minh Mù Là" có biển mây dày dưới chân. Mã đầy đủ khôi phục quanh node xã
+  // Hồng Thái của OSM (22.533,105.574): 7PJ7GG9X+GW9 = 22.51879, 105.54986 (cách mốc ~3km; ô liền kề lệch >= 100km).
+  // DEM (Open-Meteo) tại điểm 874m; độ cao = đúng DEM theo luật điểm ngắm. Tên "Mù Là" không có trong OSM.
+  MU_LA: {
+    name: "Mù Là (xã Hồng Thái, Tuyên Quang)",
+    lat: 22.51879, lon: 105.54986, elevation: 874,   // nguồn: plus code GG9X+GW9 anh Phong gửi 03/12/2026; DEM 874m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['mù là', 'mu la', 'bình minh mù là', 'săn mây mù là', 'hồng thái', 'hong thai', 'săn mây hồng thái']
+  },
 };

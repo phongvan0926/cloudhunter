@@ -307,3 +307,10 @@ Anh Phong chốt (câu q5f70): điểm máy không chắc thì gắn `needsRevie
   điểm `PHINH_HO` (Trạm Tấu) ~40km, toạ độ vốn đúng. Bài học: địa chỉ Google ghi tên xã mà cách điểm cùng tên trong thư viện xa
   thì đó là HAI chỗ khác nhau, không phải ghim sai. Đồng Phai, Hồng An anh chọn BỎ -> đã xoá. Thư viện 66 điểm, 0 `needsReview`,
   xếp hạng 66 điểm (~+10% lượt Open-Meteo so với 60 trước 30/11).
+
+### 📍 03/12/2026 (phiếu g871d): thêm MU_LA (Mù Là, xã Hồng Thái, Tuyên Quang)
+- Anh Phong gửi plus code `GG9X+GW9` (3 ký tự sau dấu +) và ảnh bài FB "Bình minh Mù Là". Khôi phục quanh node xã Hồng Thái của
+  OSM (22.533, 105.574) -> `7PJ7GG9X+GW9` = 22.51879, 105.54986; DEM 874m (độ cao = đúng DEM, điểm ngắm). Đáy thung lũng DEM 229m.
+  Tên "Mù Là" không thấy trong OSM/tìm web; làng OSM gần nhất Nà Kiếm, Khâu Pồng (~1km).
+- Nhãn `2026-12-02-mu-la` BELOW/THICK/DAWN. Không có bản chụp cặp (điểm chưa có trong thư viện hôm đó), không chụp bù.
+
