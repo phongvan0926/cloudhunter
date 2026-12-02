@@ -524,8 +524,12 @@ export function levelAtObserver(m: DayModelData, ctx: DayContext, dist = 400): {
  * Số đọc TRỰC TIẾP phải thắng số SUY RA: đỉnh mây là ước lượng (±200m), còn "mực này có mây"
  * là mô hình nói thẳng. Cổng này chỉ làm app bi quan hơn, không có đường nào ngược lại.
  */
-export function observerInCloud(m: DayModelData, ctx: DayContext): boolean {
-  const lv = levelAtObserver(m, ctx, 250);
+export function observerInCloud(m: DayModelData, ctx: DayContext, belowMax?: number): boolean {
+  // belowMax: THỬ NGHIỆM H2 (gdc20, chỉ cho scripts/study-observer-below.ts; mặc định tắt = engine-2.8.3):
+  // bỏ các mực thấp hơn chỗ đứng quá belowMax mét (RH cao ở đó là biển mây dưới chân, không phải mây quanh người).
+  const mm = belowMax === undefined ? m
+    : { ...m, levels: (m.levels ?? []).filter(l => l.h >= ctx.observerAlt - belowMax) } as DayModelData;
+  const lv = levelAtObserver(mm, ctx, 250);
   if (!lv) return false;
   return (Number.isFinite(lv.cc) && lv.cc >= 45) || (Number.isFinite(lv.rh) && lv.rh >= 90);
 }
@@ -744,7 +748,7 @@ export function scoreOneModel(
   model: WeatherModelId, m: DayModelData, ctx: DayContext, dateStr: string,
   // Chỉ dùng cho script đo: truyền Infinity để chấm lại bằng luật TRƯỚC engine-2.8.4 trên
   // cùng một mẻ dữ liệu (hai lần fetch không so được — Open-Meteo viết đè quá khứ).
-  opts?: { observerFogMaxDeltaH?: number; observerFogRelaxLowCloud?: number; cloudTop?: CloudTopOpts; windDecouple?: boolean }
+  opts?: { observerFogMaxDeltaH?: number; observerFogRelaxLowCloud?: number; observerBelowMax?: number; cloudTop?: CloudTopOpts; windDecouple?: boolean }
 ): ModelDayScore {
   const reasons: string[] = [];
   const inv = computeInversion(m, ctx.valleyElevation);
@@ -946,7 +950,7 @@ export function scoreOneModel(
            // nới cổng khi mô hình báo mây tầng thấp dày thật và mặt mây nằm dưới chân hơn biên đáng đi.
            && !(opts?.observerFogRelaxLowCloud !== undefined && deltaH > WORTH_GOING_DELTA_H
                 && m.cloud_low_dawn >= opts.observerFogRelaxLowCloud)
-           && observerInCloud(m, ctx)) status = 'FOG';
+           && observerInCloud(m, ctx, opts?.observerBelowMax)) status = 'FOG';
   else if (deltaH !== null && deltaH > 250) status = wind.level === 'Low' ? 'STATIC' : 'FLOWING';
   else if (deltaH !== null && deltaH >= -250) status = wind.level === 'Low' ? 'FLUCTUATING' : 'ROLLING';
   else status = 'FOG';
