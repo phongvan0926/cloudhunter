@@ -17,14 +17,14 @@ Dưới đây là phần phiên CloudHunter tự đo lại bằng script offline
 | N5 | Trang kết quả không có đường sang cung đường | (c) tính năng | ĐÃ SỬA g65c8: nút ở trang kết quả |
 | N6 | Khớp đúng: DISSIPATING = 24/53 ca bỏ sót người đi+FB, 102/141 bỏ sót vệ tinh (91 ca ΔH > 100); khi báo DISSIPATING vệ tinh thấy biển mây 102/475 | (b) | Luật cổng, sau khi sửa thước đo |
 | N7 (một phần) | Khớp: FOG = 19/53 ca bỏ sót người đi+FB | (b) | Luật cổng |
-| N8 | Khớp: SEA_MARGINAL 94/130 có đỉnh mây cao hơn chỗ đứng; 12 BLOCKED_HIGH bị chấm NO_SEA. Dưới 2.400 m, cặp người đi+FB_AUTO có biển mây mà vệ tinh bắt được: 1/60 (đếm thô, chưa khử trùng; báo cáo ghi 0/42) | (a) phép đo | Chờ đợt sau, viết trước bảng trước/sau |
-| N9 (một phần) | 3 bản chụp 22-24/08 chụp sau rạng sáng | (a) phép đo | Chờ đợt sau |
+| N8 | Khớp: SEA_MARGINAL 94/130 có đỉnh mây cao hơn chỗ đứng; 12 BLOCKED_HIGH bị chấm NO_SEA. Dưới 2.400 m, cặp người đi+FB_AUTO có biển mây mà vệ tinh bắt được: 1/60 (đếm thô, chưa khử trùng; báo cáo ghi 0/42) | (a) phép đo | Đã sửa 03/12 (g65c8 đợt 2): bảng chính chỉ vệ tinh >= 2.400 m, SEA_MARGINAL theo chỗ đứng, loại BLOCKED_HIGH; 07:00/07:30 mới thu, chưa tính. Cổng agy giữ luật cũ |
+| N9 (một phần) | 3 bản chụp 22-24/08 chụp sau rạng sáng | (a) phép đo | Đã sửa 03/12 (loại bản chụp sau 04:00, thêm tỉ lệ nền + Peirce) |
 | N10 | `aggregateDayModel` gán 0 khi thiếu mây/mưa/gió 850, 925. Đo g65c8 (6 mô hình x 14 điểm, -3..+15 ngày): 0 ca thiếu hẳn khi còn nhiệt độ; thiếu một phần giờ: ECMWF mưa 14/252, UKMO 14/140 | (a) | ĐÃ SỬA phần thiếu hẳn; thiếu một phần giờ còn nguyên |
 | V1 | Bảng "Đêm nay đi đâu" luôn lấy hôm nay + 1, kể cả 00-04h | (a) | ĐÃ SỬA g65c8 (phần mốc giờ; ô chọn ở form thiếu 19 điểm chưa sửa) |
 | V3 (một phần) | Mưa 04-09h chia 5 thay vì 6 | (b) đổi điểm | Luật cổng |
 | V4 (một phần) | Chỉ chèn đèo cao nhất vào mẫu thời tiết | (a) | ĐÃ SỬA g65c8 (phần đèo; các ý khác của V4 còn nguyên) |
-| V6 | 36/66 điểm trong `spots.json` thiếu `valleyElevation`, vệ tinh tự đặt `elev - 900` | (a) phép đo | Chờ đợt sau; không chấm lại nhãn cũ nếu chưa viết trước |
-| V7 (một phần) | `verifyRun` tính FOG là "mô hình thấy mây thấp"; bỏ báo cáo trùng ngày theo thứ tự đọc | (a) | Chờ đợt sau |
+| V6 | 36/66 điểm trong `spots.json` thiếu `valleyElevation`, vệ tinh tự đặt `elev - 900` | (a) phép đo | Đã sửa 03/12 cho nhãn mới từ 03/12; nhãn cũ không chấm lại |
+| V7 (một phần) | `verifyRun` tính FOG là "mô hình thấy mây thấp"; bỏ báo cáo trùng ngày theo thứ tự đọc | (a) | Đã sửa 03/12 |
 
 ## Chưa tự đo (đừng trích như sự thật)
 

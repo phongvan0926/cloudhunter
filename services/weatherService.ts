@@ -588,7 +588,8 @@ export async function fetchMountainWeather(
   if (mountainKey && MOUNTAIN_DB[mountainKey]) {
     mt = MOUNTAIN_DB[mountainKey];
   } else if (lat !== undefined && lon !== undefined && lat !== 0 && lon !== 0) {
-    mt = { name: locationName, lat, lon, elevation: observerAlt || 1500, zone: 'A_CLOUD_TRAP' };
+    if (!observerAlt) throw new Error(`Chưa có độ cao chỗ đứng cho "${locationName}" - nhập độ cao rồi phân tích lại, app không đoán.`);
+    mt = { name: locationName, lat, lon, elevation: observerAlt, zone: 'A_CLOUD_TRAP' };
   } else {
     // Trung thực: không có tọa độ thì báo lỗi rõ ràng, KHÔNG âm thầm dùng tọa độ mặc định
     throw new Error(`Không có tọa độ cho "${locationName}" — vui lòng chọn địa điểm từ gợi ý hoặc kiểm tra lại tên.`);

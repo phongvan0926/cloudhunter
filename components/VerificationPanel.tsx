@@ -63,6 +63,11 @@ export const VerificationPanel: React.FC<Props> = ({ analysis, onClose }) => {
             <span className="px-3 py-1.5 rounded-lg bg-rose-950/60 text-rose-300 border border-rose-600/40">
               ❌ Trượt {result.misses}
             </span>
+            {result.unjudged > 0 && (
+              <span className="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">
+                🌫️ Không phân định được (đoán chìm trong mây): {result.unjudged}
+              </span>
+            )}
             {result.pending > 0 && (
               <span className="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700">
                 ⏳ Chưa có ERA5: {result.pending}
@@ -75,14 +80,14 @@ export const VerificationPanel: React.FC<Props> = ({ analysis, onClose }) => {
                 <span className="w-16 shrink-0 font-mono text-slate-300">{fmtDate(d.date)}</span>
                 <span className="flex-1 text-slate-400">
                   Đoán: <b className={d.predictedCloudSea ? 'text-cyan-300' : 'text-slate-300'}>
-                    {d.predictedCloudSea ? 'có biển mây' : 'không'}
+                    {d.predictedCloudSea ? 'có biển mây' : d.predictedStatus === 'FOG' ? 'chìm trong mây' : 'không'}
                   </b> ({d.predictedStatus} · {d.predictedScore} điểm)
                   {' '}· Thực tế: {d.actualCloudLowPct === null
                     ? <i>chưa có dữ liệu</i>
                     : <b className={d.actualCloudSea ? 'text-cyan-300' : 'text-slate-300'}>mây thấp {d.actualCloudLowPct}%</b>}
                 </span>
                 <span className="shrink-0 text-base">
-                  {d.hit === null ? '⏳' : d.hit ? '✅' : '❌'}
+                  {d.actualCloudLowPct === null ? '⏳' : d.hit === null ? '🌫️' : d.hit ? '✅' : '❌'}
                 </span>
               </li>
             ))}

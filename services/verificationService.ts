@@ -11,8 +11,9 @@
 import { CloudAnalysis, StatusCode } from '../types';
 import { vnTodayStr, addDaysStr } from './weatherService';
 
-// Trạng thái mà engine coi là "mô hình thấy mây thấp lúc bình minh"
-const CLOUD_SEA_STATUSES: StatusCode[] = ['STATIC', 'FLOWING', 'FLUCTUATING', 'ROLLING', 'FOG'];
+// Trạng thái engine nghĩa là "ngắm được biển mây". FOG (chìm trong mây) không phải, và cũng không chấm được:
+// % mây thấp ERA5 không phân biệt được đứng trong mây với đứng trên mây.
+const CLOUD_SEA_STATUSES: StatusCode[] = ['STATIC', 'FLOWING', 'FLUCTUATING', 'ROLLING'];
 const ERA5_DELAY_DAYS = 5;
 const CLOUD_SEA_THRESHOLD = 40; // % mây thấp
 
@@ -32,6 +33,7 @@ export interface RunVerification {
   hits: number;
   misses: number;
   pending: number; // ngày chưa có ERA5
+  unjudged: number; // ngày app đoán FOG: có số ERA5 nhưng không phân định được
 }
 
 export async function verifyRun(analysis: CloudAnalysis): Promise<RunVerification> {
@@ -77,7 +79,7 @@ export async function verifyRun(analysis: CloudAnalysis): Promise<RunVerificatio
       predictedCloudSea,
       actualCloudLowPct: actual,
       actualCloudSea,
-      hit: actualCloudSea === null ? null : predictedCloudSea === actualCloudSea,
+      hit: actualCloudSea === null || f.status_code === 'FOG' ? null : predictedCloudSea === actualCloudSea,
     };
   });
 
@@ -86,6 +88,7 @@ export async function verifyRun(analysis: CloudAnalysis): Promise<RunVerificatio
     days,
     hits: days.filter(d => d.hit === true).length,
     misses: days.filter(d => d.hit === false).length,
-    pending: days.filter(d => d.hit === null).length,
+    pending: days.filter(d => d.actualCloudLowPct === null).length,
+    unjudged: days.filter(d => d.hit === null && d.actualCloudLowPct !== null).length,
   };
 }

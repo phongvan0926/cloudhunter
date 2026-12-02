@@ -14,6 +14,9 @@ sự thật độc lập**, xếp theo độ tin cậy:
 | Vệ tinh Himawari-9 (`tools/verify_satellite.py`) | cao | mọi điểm, mỗi ngày | **mù khi có tầng mây cao che phía trên** |
 | Mô hình dự báo | — | — | *không dùng làm sự thật* |
 
+> Từ 03/12/2026 (g65c8): bảng chính của `calibrate.ts` chỉ dùng nhãn vệ tinh ở điểm đứng >= 2.400 m; thấp hơn chỉ là bảng chẩn đoán.
+> Luật đầy đủ ở `scripts/truth-rules.ts`.
+
 **Vệ tinh đo đúng đại lượng engine dự báo.** Sản phẩm NOAA `AHI-L2-FLDK-Clouds/CldTopHght`
 (Himawari-9, 2km, 10 phút/lần, S3 công khai không cần khoá) cho **độ cao đỉnh mây**; so với
 `observerAlt` là ra ngay "đứng trên biển mây" hay "chìm trong mây". Chiếu toạ độ bằng phép

@@ -182,6 +182,13 @@ mưa trước mà văn bản không có ô tương ứng thì lấy ít nhất b
 vào trang kết quả (nút `result-route-toggle`, tải lười), nhớ nơi xuất phát ở `ch-route-from-v1`. Không đổi điểm/trạng thái, không đổi
 `ENGINE_VERSION`. Test `tests/dawn.test.ts`.
 
+Đợt sửa THƯỚC ĐO (03/12/2026, g65c8 đợt 2, đăng ký trước trong `NHAT-KY-HIEU-CHINH.md`): `scripts/truth-rules.ts` giữ luật gán sự thật của
+`calibrate.ts`: bản chụp phải trước 04:00 VN ngày được chấm; bảng chính chỉ vệ tinh ở điểm đứng >= 2400 m (thấp hơn = chẩn đoán);
+`SEA_MARGINAL` chỉ là CÓ khi đỉnh mây <= chỗ đứng; báo cáo rạng sáng thắng bản trưa chiều. Ngày diện rộng A-D, cờ C và `score-agy-gate.ts`
+GIỮ luật vệ tinh cũ theo đăng ký. Đọc số theo từng nguồn, đừng đọc số gộp. `verify_satellite.py` lấy đáy thung lũng từ `spots.json`
+(hồ sơ -> DEM seed, ghi `valleySrc`; sửa toạ độ thì chạy lại `export-spots.ts`), khung 07:00/07:30 chỉ nằm ở `lateFrames`.
+Thiếu độ cao thì báo lỗi, không gán 1200/1500.
+
 ## 🛠️ Quy tắc dev
 
 1. **Mọi call AI qua `executeWithFallback`** — không gọi `ai.models.generateContent` trực tiếp.
@@ -249,7 +256,7 @@ vào trang kết quả (nút `result-route-toggle`, tải lười), nhớ nơi x
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 317 test (mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 323 test (luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 

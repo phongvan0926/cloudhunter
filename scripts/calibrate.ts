@@ -6,6 +6,8 @@
  *   1. Báo cáo thực địa của người dùng (file JSON xuất từ app) — chuẩn nhất, nhưng thưa.
  *   2. Nhãn vệ tinh Himawari (tools/verify_satellite.py) — dày đặc và tự động, nhưng MÙ khi
  *      có tầng mây cao che phía trên; những ngày đó bị loại khỏi phép chấm, không đoán bừa.
+ *      Từ 03/12/2026: bảng chính chỉ dùng vệ tinh ở điểm đứng ≥ 2.400m (thấp hơn in riêng); bản chụp phải
+ *      trước 04:00 ngày được chấm. Luật đầy đủ: scripts/truth-rules.ts + NHAT-KY-HIEU-CHINH.md (g65c8).
  *   3. (không dùng mô hình dự báo làm sự thật — đó chính là thứ đang bị đem ra chấm.)
  *
  * Chạy:
@@ -23,10 +25,10 @@ import { WORTH_GOING_SCORE, isWorthGoing } from '../services/cloudScoreEngine';
 import { fbUsable, FB_MIN_CONFIDENCE } from './fb-auto';
 import { discoverAgreement, DISCOVER_PROMOTE } from './fb-discover';
 import { loadShadowCaptures, contrastLines } from './shadow-contrast';
+import { snapshotBeforeDawn, snapshotShortLead, satelliteTruth, satelliteTruthLegacy, SAT_MAIN_MIN_ALT, dawnRank, stats, type Truth } from './truth-rules';
 
 const DIR = 'data/observations';
 
-type Truth = 'SEA' | 'NO_SEA';
 interface Row {
   date: string; key: string; name: string;
   observerAlt?: number;
@@ -35,6 +37,7 @@ interface Row {
   deltaH?: number | null; worthGoing?: boolean;   // có từ engine-2.8; bản chụp cũ không có
   perModel?: { model: string; score: number; status: string; cloudTop: number | null }[];
   engineVersion?: string;   // engine nào đã TẠO RA bản chụp — để cảnh báo số liệu cũ
+  timeOfDay?: string;       // chỉ báo cáo người đi: để bản rạng sáng thắng bản ngoài rạng sáng
 }
 
 /** Trạng thái engine nào nghĩa là "ngắm được biển mây". FOG = chìm trong mây, KHÔNG tính. */
@@ -57,32 +60,47 @@ function main() {
 
   // "app dự báo gì": date -> key -> {score,status,agreement}
   const fc: Record<string, Record<string, { score: number; status: string; agreement: number }>> = {};
+  const lateSnapshots: string[] = [], shortLead: string[] = [];
   for (const f of files.filter(f => f.endsWith('-forecast.json'))) {
     const j = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf-8'));
+    if (!snapshotBeforeDawn(j.date, j.snapshotAt)) { lateSnapshots.push(j.date); continue; }
+    if (snapshotShortLead(j.date, j.snapshotAt)) shortLead.push(j.date);
     fc[j.date] = Object.fromEntries(j.spots.map((s: any) => [s.key, { ...s, engineVersion: j.engineVersion }]));
   }
 
   const rows: Row[] = [];
   const skipped: string[] = [];
 
-  // Nguồn 2 — vệ tinh
+  // Nguồn 2 — vệ tinh. Hai bộ: `rows` theo luật mới (bảng chính + chẩn đoán), `frozen` theo luật CŨ
+  // (mọi cao độ, SEA_MARGINAL = có) cho những giả thuyết đã đăng ký trước bằng định nghĩa đó.
+  const frozen: Row[] = [];
   for (const f of files.filter(f => f.endsWith('-satellite.json'))) {
     for (const o of JSON.parse(readFileSync(`${DIR}/${f}`, 'utf-8'))) {
       const p = fc[o.date]?.[o.key];
-      if (!p) { skipped.push(`${o.date} ${o.key}: chưa chụp dự báo cho ngày này`); continue; }
-      if (o.verdict === 'BLOCKED_ABOVE' || o.verdict === 'NO_DATA') {
-        skipped.push(`${o.date} ${o.key}: vệ tinh không nhìn được xuống dưới (${o.verdict})`); continue;
-      }
-      const truth: Truth = (o.verdict === 'SEA_CONFIRMED' || o.verdict === 'SEA_MARGINAL') ? 'SEA' : 'NO_SEA';
-      rows.push({ date: o.date, key: o.key, name: o.name,
+      if (!p) { skipped.push(`${o.date} ${o.key}: không có bản chụp dự báo trước rạng sáng cho ngày này`); continue; }
+      const old = satelliteTruthLegacy(o);
+      if (old === null) { skipped.push(`${o.date} ${o.key}: vệ tinh không nhìn được xuống dưới (${o.verdict})`); continue; }
+      const row: Row = { date: o.date, key: o.key, name: o.name,
         observerAlt: (p as any).observerAlt ?? o.observerAlt ?? MOUNTAIN_DB[o.key]?.elevation,
-        truth, truthSrc: 'vệ tinh',
+        truth: old, truthSrc: 'vệ tinh',
         truthDetail: `${o.verdict}, đỉnh mây ${o.cloudTopMedian_m ?? '—'}m`,
         score: p.score, status: p.status, agreement: p.agreement, perModel: (p as any).perModel,
         deltaH: (p as any).deltaH, worthGoing: (p as any).worthGoing,
-        engineVersion: (p as any).engineVersion });
+        engineVersion: (p as any).engineVersion };
+      frozen.push(row);
+      const truth = satelliteTruth({ ...o, observerAlt: o.observerAlt ?? row.observerAlt });
+      if (truth === null) { skipped.push(`${o.date} ${o.key}: vệ tinh không kết luận được (${o.verdict}, đỉnh mây ${o.cloudTopMedian_m ?? '—'}m)`); continue; }
+      rows.push({ ...row, truth });
     }
   }
+  // Báo cáo người nhìn đè vệ tinh ở CẢ hai bộ.
+  const put = (row: Row) => {
+    for (const set of [rows, frozen]) {
+      const i = set.findIndex(x => x.date === row.date && x.key === row.key);
+      if (i < 0) set.push(row);
+      else if (set[i].truthSrc !== 'người đi' || dawnRank(row.timeOfDay) >= dawnRank(set[i].timeOfDay)) set[i] = row;
+    }
+  };
 
   // Nguồn 1 — báo cáo thực địa (ưu tiên: cùng điểm+ngày thì ĐÈ nhãn vệ tinh).
   // Đọc cả kho trong repo lẫn file người dùng truyền vào dòng lệnh.
@@ -107,8 +125,7 @@ function main() {
         truthSrc: 'facebook', truthDetail: `${r.seaLevel}${r.thickness ? ' ' + r.thickness : ''} tin ${r.confidence} — "${r.evidence?.[0]?.text ?? ''}"`,
         score: p.score, status: p.status, agreement: p.agreement, perModel: (p as any).perModel,
         deltaH: (p as any).deltaH, worthGoing: (p as any).worthGoing, engineVersion: (p as any).engineVersion };
-      const i = rows.findIndex(x => x.date === r.date && x.key === r.spotKey);
-      if (i >= 0) rows[i] = row; else rows.push(row);
+      put(row);
     }
   }
 
@@ -135,17 +152,21 @@ function main() {
         skipped.push(`${r.date} ${key}: không biết app đã dự báo gì (báo cáo không kèm điểm, cũng chưa chụp)`); continue;
       }
       const truth: Truth = (r.seaLevel === 'BELOW' || r.seaLevel === 'AT_EYE') ? 'SEA' : 'NO_SEA';
-      const i = rows.findIndex(x => x.date === r.date && x.key === key);
-      const row: Row = { date: r.date, key, name: MOUNTAIN_DB[key]?.name || r.locationName,
+      const row: Row = { date: r.date, key, name: MOUNTAIN_DB[key]?.name || r.locationName, timeOfDay: r.timeOfDay,
         observerAlt: (p as any)?.observerAlt ?? MOUNTAIN_DB[key]?.elevation,
         truth,
         truthSrc: 'người đi', truthDetail: r.seaLevel + (r.duration === 'SHORT' ? ' (tan nhanh)' : '') + (r.note ? ` — "${r.note}"` : ''),
         score, status, agreement: p?.agreement ?? 0, perModel: (p as any)?.perModel,
         deltaH: (p as any)?.deltaH, worthGoing: (p as any)?.deltaH !== undefined ? (p as any)?.worthGoing : undefined,
         engineVersion: (p as any)?.engineVersion };
-      if (i >= 0) rows[i] = row; else rows.push(row);
+      put(row);
     }
   }
+
+  // Tách vệ tinh ở điểm thấp ra khỏi bảng chính.
+  const lowSat = rows.filter(r => r.truthSrc === 'vệ tinh' && !((r.observerAlt ?? 0) >= SAT_MAIN_MIN_ALT));
+  const allRows = rows.slice();
+  rows.splice(0, rows.length, ...allRows.filter(r => !lowSat.includes(r)));
 
   if (rows.length === 0) {
     console.log('Chưa có cặp (dự báo × sự thật) nào để chấm.\n');
@@ -156,27 +177,22 @@ function main() {
   }
 
   const evalOne = (label: string, predSea: (r: Row) => boolean, only?: Row[]) => {
-    const set = only ?? rows;
-    let tp = 0, fp = 0, fn = 0, tn = 0;
-    for (const r of set) {
-      const p = predSea(r);
-      if (r.truth === 'SEA') p ? tp++ : fn++;
-      else p ? fp++ : tn++;
-    }
-    const acc = (tp + tn) / set.length * 100;
-    const recall = tp + fn ? tp / (tp + fn) * 100 : NaN;
-    const prec = tp + fp ? tp / (tp + fp) * 100 : NaN;
+    const s = stats(only ?? rows, predSea);
+    const pc = (x: number) => Number.isNaN(x) ? '—' : `${(x * 100).toFixed(0)}%`;
     console.log(`\n  ${label}`);
-    console.log(`    đúng ${acc.toFixed(0)}%  |  bắt được ${Number.isNaN(recall) ? '—' : recall.toFixed(0) + '%'} số ngày CÓ biển mây`
-      + `  |  khi app báo có thì đúng ${Number.isNaN(prec) ? '—' : prec.toFixed(0) + '%'}`);
-    console.log(`    báo đúng có ${tp} · BỎ SÓT ${fn} · báo nhầm có ${fp} · báo đúng không ${tn}`);
-    return { fn, fp };
+    console.log(`    đúng ${pc(s.acc)}  |  bắt được ${pc(s.recall)} số ca CÓ biển mây  |  khi app báo có thì đúng ${pc(s.precision)}`);
+    console.log(`    tỉ lệ nền ${pc(s.baseRate)}  |  đúng cân bằng ${pc(s.balanced)}  |  Peirce ${Number.isNaN(s.peirce) ? '—' : s.peirce.toFixed(2)}  |  ${s.days} ngày độc lập (${s.seaDays} ngày có biển mây)`);
+    console.log(`    báo đúng có ${s.tp} · BỎ SÓT ${s.fn} · báo nhầm có ${s.fp} · báo đúng không ${s.tn}`);
+    return { fn: s.fn, fp: s.fp };
   };
 
   console.log(`\n📊 Hiệu chuẩn CloudHunter — ${rows.length} cặp (dự báo × sự thật), `
     + `${rows.filter(r => r.truthSrc === 'người đi').length} từ người đi, `
     + `${rows.filter(r => r.truthSrc === 'facebook').length} từ nhãn Facebook${withWeak ? ' (KỂ CẢ nhãn yếu)' : ` (độ tin ≥ ${FB_MIN_CONFIDENCE})`}, `
-    + `${rows.filter(r => r.truthSrc === 'vệ tinh').length} từ vệ tinh`);
+    + `${rows.filter(r => r.truthSrc === 'vệ tinh').length} từ vệ tinh ở điểm đứng ≥ ${SAT_MAIN_MIN_ALT}m`);
+  console.log(`   Bản chụp bị loại vì chụp sau 04:00 ngày được chấm (hoặc thiếu giờ chụp): ${lateSnapshots.length}${lateSnapshots.length ? ' (' + lateSnapshots.sort().join(', ') + ')' : ''};`
+    + ` chụp muộn 01:00-04:00 vẫn chấm: ${shortLead.length}`);
+  console.log(`   Vệ tinh ở điểm đứng < ${SAT_MAIN_MIN_ALT}m (${lowSat.length} cặp) KHÔNG nằm trong số chính, xem bảng chẩn đoán.`);
 
   evalOne(`Theo TRẠNG THÁI (STATIC/FLOWING/FLUCTUATING/ROLLING = có biển mây)`, r => SEA_STATUS.has(r.status));
   evalOne(`Theo NGƯỠNG ĐIỂM CŨ (>= ${WORTH_GOING_SCORE}/100 = khuyên đi) — chỉ để so sánh`, r => r.score >= WORTH_GOING_SCORE);
@@ -199,10 +215,12 @@ function main() {
   const strongPred = (r: Row) => isWorthGoing({ status: r.status as any, agreement: r.agreement, deltaH: r.deltaH ?? null })
     && r.score >= STRONG_SCORE;
   evalOne(`Mức "CHẮC ĂN" đang theo dõi: đáng đi ∧ điểm ≥ ${STRONG_SCORE} (CHƯA dùng trong app — xem AGENTS.md 29/10)`, strongPred);
-  const highAltRows = rows.filter(r => (r.observerAlt ?? 0) >= 2400);
-  const lowAltRows = rows.filter(r => (r.observerAlt ?? 0) < 2400);
+  const highAltRows = rows.filter(r => (r.observerAlt ?? 0) >= SAT_MAIN_MIN_ALT);
+  const lowAltRows = rows.filter(r => (r.observerAlt ?? 0) < SAT_MAIN_MIN_ALT);
   if (highAltRows.length) evalOne(`   └ mức ≥ ${STRONG_SCORE}, riêng đỉnh ≥ 2.400m (${highAltRows.length} cặp)`, strongPred, highAltRows);
-  if (lowAltRows.length) evalOne(`   └ mức ≥ ${STRONG_SCORE}, riêng điểm < 2.400m (${lowAltRows.length} cặp — vệ tinh mù sương mỏng & thung lũng thấp cộng trùng ẩm)`, strongPred, lowAltRows);
+  if (lowAltRows.length) evalOne(`   └ mức ≥ ${STRONG_SCORE}, riêng điểm < 2.400m, chỉ người nhìn (${lowAltRows.length} cặp)`, strongPred, lowAltRows);
+  if (lowSat.length) evalOne(`   ⚠️ CHẨN ĐOÁN, không phải điểm của app: luật đáng đi so với vệ tinh ở điểm < ${SAT_MAIN_MIN_ALT}m (vệ tinh hầu như mù sương thung lũng)`,
+    r => isWorthGoing({ status: r.status as any, agreement: r.agreement, deltaH: r.deltaH ?? null }), lowSat);
   // Cùng luật, tách theo NGUỒN sự thật — vệ tinh mù sương mỏng thung lũng (02/09), Facebook chỉ có
   // vài điểm và người đăng làm dịch vụ; số gộp che mất chỗ từng nguồn nói khác nhau.
   for (const src of ['người đi', 'facebook', 'vệ tinh']) {
@@ -235,7 +253,7 @@ function main() {
     console.log(`    khớp có/không với người đi + FB_AUTO: ${a.agree}/${a.pairs.length} (${pct(a.rate)}), ${a.days} ngày độc lập`
       + `  ⇒ ${a.ready ? 'ĐỦ điều kiện ĐỀ XUẤT trộn (anh duyệt)' : `chưa đủ (cần ≥ ${DISCOVER_PROMOTE.MIN_PAIRS} cặp, ≥ ${DISCOVER_PROMOTE.MIN_AGREE * 100}%, ≥ ${DISCOVER_PROMOTE.MIN_DAYS} ngày)`}`);
     for (const x of a.pairs.filter(x => !x.agree)) console.log(`      ✗ ${x.date} ${x.key}: khám phá ${x.discover}, tin cậy ${x.truth}`);
-    const s = discoverAgreement(disc, rows.filter(r => r.truthSrc === 'vệ tinh'));
+    const s = discoverAgreement(disc, allRows.filter(r => r.truthSrc === 'vệ tinh'));
     console.log(`    khớp với vệ tinh (chỉ tham khảo, vệ tinh mù sương thung lũng): ${s.agree}/${s.pairs.length} (${pct(s.rate)})`);
   }
   const strongDays = new Set(rows.filter(r => strongPred(r) && r.truth === 'SEA').map(r => r.date));
@@ -281,14 +299,14 @@ function main() {
   const wideRows = Object.keys(fc).sort().map(d => {
     const peaks = Object.values(fc[d]).filter((s: any) => s.score >= STRONG_SCORE
       && isWorthGoing({ status: s.status, agreement: s.agreement, deltaH: s.deltaH ?? null })).length;
-    const day = rows.filter(r => r.date === d);
+    const day = frozen.filter(r => r.date === d);
     const sea = day.filter(r => r.truth === 'SEA').length;
     const truth: boolean | null = sea >= WIDE_TRUTH ? true : day.length >= WIDE_MIN_SEEN ? false : null;
     return { d, peaks, seen: day.length, sea, truth, a: peaks >= WIDE_PEAKS, b: predB(d), c: predC(d) };
   });
   // Cho phân tích ngoài (scripts/capped-fog-study.py): sự thật theo ngày, cùng định nghĩa trên.
   // Cho phân tích ngoài: từng dòng (điểm-ngày) đã ghép sự thật, kể cả trạng thái engine.
-  if (process.env.DUMP_ROWS) writeFileSync(process.env.DUMP_ROWS, JSON.stringify(rows.map(({ perModel, ...r }) => r)));
+  if (process.env.DUMP_ROWS) writeFileSync(process.env.DUMP_ROWS, JSON.stringify(allRows.map(({ perModel, ...r }) => r)));
   if (process.env.DUMP_WIDE_DAYS) writeFileSync(process.env.DUMP_WIDE_DAYS, JSON.stringify(wideRows.map(({ d, seen, sea, truth }) => ({ d, seen, sea, truth }))));
   const score = (pick: (w: typeof wideRows[0]) => boolean | null, set: typeof wideRows) => {
     let tp = 0, fp = 0, fn = 0, tn = 0;
@@ -300,6 +318,7 @@ function main() {
     return `báo đúng ${tp} · bỏ sót ${fn} · báo nhầm ${fp} · đúng không ${tn}`;
   };
   console.log(`\n  NGÀY DIỆN RỘNG (≥ ${WIDE_TRUTH} điểm có biển mây) — chấm theo ngày, CHƯA dùng trong app`);
+  console.log(`    (giữ luật vệ tinh CŨ như lúc đăng ký. A dùng bản chụp thật; B, C, D tính trên regional-days = dữ liệu gần phân tích, KHÔNG phải dự báo tối hôm trước)`);
   for (const [lbl, set] of [['trong mẫu ≤ ' + WIDE_IN_SAMPLE_END, wideRows.filter(w => w.d <= WIDE_IN_SAMPLE_END)],
     ['NGOÀI MẪU (phép thử thật)', wideRows.filter(w => w.d > WIDE_IN_SAMPLE_END)]] as const) {
     console.log(`    ${lbl}:  A (≥ ${WIDE_PEAKS} đỉnh ≥ ${STRONG_SCORE}) ${score(w => w.a, set)}`);
@@ -312,10 +331,10 @@ function main() {
     + (dDays.length < 5 ? '  ⚠️  <5 ngày - chưa kiểm được, chờ thêm mẫu' : ''));
   // C trên DỰ BÁO THẬT (cờ capWatch lưu trong bản chụp từ khi có services/capWatch.ts, 14/11/2026). Ngưỡng đóng băng.
   {
-    const withCap = rows.filter(r => (fc[r.date]?.[r.key] as any)?.capWatch);
+    const withCap = frozen.filter(r => (fc[r.date]?.[r.key] as any)?.capWatch);
     const hit = withCap.filter(r => (fc[r.date][r.key] as any).capWatch.tier === 'MATCH');
     const hitDays = new Set(hit.map(r => r.date));
-    const seaOf = (xs: typeof rows) => xs.filter(r => r.truth === 'SEA').length;
+    const seaOf = (xs: Row[]) => xs.filter(r => r.truth === 'SEA').length;
     console.log(`    C trên dự báo thật: ${withCap.length} cặp có cờ, MATCH ${hit.length} cặp (${hitDays.size} ngày: ${[...hitDays].sort().join(', ') || '—'})`
       + (hit.length ? `; trong MATCH có biển mây ${seaOf(hit)}/${hit.length}, ngoài MATCH ${seaOf(withCap) - seaOf(hit)}/${withCap.length - hit.length}` : '')
       + (hitDays.size < 5 ? '  ⚠️  <5 ngày MATCH - chưa kết luận được' : ''));
@@ -336,18 +355,19 @@ function main() {
   }
 
   // Mô hình nào đúng? — bảng này là căn cứ để sau này quyết định có nên trọng số hoá mô hình.
-  const perModel: Record<string, { hit: number; n: number }> = {};
+  const SOURCES = ['người đi', 'facebook', 'vệ tinh'];
+  const perModel: Record<string, Record<string, { hit: number; n: number }>> = {};
   for (const r of rows) {
     for (const pm of r.perModel || []) {
-      const s = (perModel[pm.model] ||= { hit: 0, n: 0 });
+      const s = ((perModel[pm.model] ||= {})[r.truthSrc] ||= { hit: 0, n: 0 });
       s.n++;
       if ((r.truth === 'SEA') === SEA_STATUS.has(pm.status)) s.hit++;
     }
   }
-  const pmRows = Object.entries(perModel).sort((a, b) => (b[1].hit / b[1].n) - (a[1].hit / a[1].n));
+  const pmRows = Object.entries(perModel).sort(([a], [b]) => a.localeCompare(b));
   if (pmRows.length) {
-    console.log(`\n  TỪNG MÔ HÌNH đúng bao nhiêu ngày (chưa đủ số liệu để trọng số hoá, chỉ để theo dõi):`);
-    for (const [m, v] of pmRows) console.log(`     ${m.padEnd(22)} ${v.hit}/${v.n}`);
+    console.log(`\n  TỪNG MÔ HÌNH đúng bao nhiêu cặp, tách theo nguồn (chưa đủ số liệu để trọng số hoá, chỉ để theo dõi):`);
+    for (const [m, v] of pmRows) console.log(`     ${m.padEnd(26)} ${SOURCES.filter(x => v[x]).map(x => `${x} ${v[x].hit}/${v[x].n}`).join(' · ')}`);
     const stale = rows.filter(r => r.engineVersion && r.engineVersion < 'engine-2.4').length;
     if (stale > 0) {
       console.log(`     ⚠️  ${stale}/${rows.length} dòng đến từ bản chụp engine ≤2.3, thời điểm mà GFS được`);

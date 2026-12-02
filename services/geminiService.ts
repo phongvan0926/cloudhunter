@@ -205,7 +205,7 @@ export const analyzeLocation = async (locationName: string, model?: string): Pro
     if (elevation === undefined) {
       try {
         elevation = await pointElevation(geo.lat, geo.lon); // DEM thật của đúng điểm đó
-      } catch { elevation = 1200; }
+      } catch (e: any) { throw new Error(`Không lấy được độ cao của "${geo.name}" (${e?.message || e}) - thử lại sau, app không đoán độ cao.`); }
     }
     // AI chỉ bổ sung MÔ TẢ (không quyết định tọa độ) — best effort
     let description = `Tọa độ từ Open-Meteo Geocoding (${geo.lat.toFixed(4)}, ${geo.lon.toFixed(4)}); độ cao ~${elevation}m.`;

@@ -12,7 +12,7 @@ DƯỚI chỗ đứng. So được trực tiếp, không phải suy diễn.
 
 GIỚI HẠN TRUNG THỰC: vệ tinh hồng ngoại chỉ thấy LỚP MÂY TRÊN CÙNG. Hôm nào có mây cao
 dày che kín (vd 23/8/2026, ti tầng ở 13.800m, phát xạ 0.9) thì KHÔNG thể biết bên dưới có
-biển mây hay không — lúc đó tool trả 'BLOCKED_HIGH', KHÔNG đoán bừa.
+biển mây hay không — lúc đó tool trả 'BLOCKED_ABOVE', KHÔNG đoán bừa ('BLOCKED_HIGH' là tên cũ còn trong tệp tháng 8).
 
 Cài (một lần):
     python3 -m venv ~/.venvs/ch-verify && ~/.venvs/ch-verify/bin/pip install h5py fsspec requests aiohttp
@@ -44,6 +44,8 @@ CFAC = LFAC = 20466275
 
 # Cửa sổ săn mây 04:00-07:00 giờ VN = 21:00-00:00 UTC (VN = UTC+7)
 DAWN_UTC_SLOTS = ['2130', '2200', '2230', '2300', '2330']
+LATE_UTC_SLOTS = ['0000', '0030']  # 07:00, 07:30 VN
+LATE_VN = {'07:00', '07:30'}
 
 # Ngưỡng phân loại (m)
 MARGIN_BELOW = 100      # đỉnh mây phải thấp hơn chỗ đứng ít nhất ngần này mới tính "đứng trên biển mây"
@@ -79,6 +81,13 @@ def find_chgt(date: str, hhmm: str) -> str | None:
 
 # Trên chỗ đứng bao nhiêu thì coi là MỘT LỚP MÂY KHÁC (không phải lớp đang trùm lên mình)
 SEPARATE_DECK_M = 1500
+
+
+def valley_for(s: dict) -> tuple[int, str]:
+    """Đáy thung lũng cho nhãn (g65c8, từ ngày nhãn 03/12/2026): hồ sơ xác thực -> bảng DEM engine dùng -> chỗ đứng - 900."""
+    if s.get('valleyElevation'):
+        return s['valleyElevation'], s.get('valleySrc') or 'PROFILE'
+    return max(80, s['elevation'] - 900), 'ASSUMED'
 
 
 def classify(top: float | None, emiss: float | None, obs: int, valley: int) -> tuple[str, str]:
@@ -118,7 +127,7 @@ def main() -> None:
     # Rạng sáng ngày D giờ VN = 21:00-24:00 UTC ngày D-1 và 00:00 UTC ngày D
     d = datetime.strptime(args.date, '%Y-%m-%d')
     prev = (d - timedelta(days=1)).strftime('%Y-%m-%d')
-    slots = [(prev if h >= '2100' else args.date, h) for h in DAWN_UTC_SLOTS]
+    slots = [(prev if h >= '2100' else args.date, h) for h in DAWN_UTC_SLOTS + LATE_UTC_SLOTS]
 
     rc = {s['key']: row_col(s['lat'], s['lon']) for s in spots}
     rows = [r for r, _ in rc.values()]
@@ -159,8 +168,12 @@ def main() -> None:
 
     out = []
     for s in spots:
-        obs, valley = s['elevation'], s['valleyElevation'] or max(80, s['elevation'] - 900)
-        marks = [classify(t, e, obs, valley) for _, t, e in series[s['key']]]
+        obs = s['elevation']
+        valley, valley_src = valley_for(s)
+        # Khung muộn chỉ để dành so sau, KHÔNG vào verdict (đăng ký trước g65c8).
+        main = [x for x in series[s['key']] if x[0] not in LATE_VN]
+        late = [x for x in series[s['key']] if x[0] in LATE_VN]
+        marks = [classify(t, e, obs, valley) for _, t, e in main]
         labels = [m[0] for m in marks]
         # Nhãn của NGÀY: ưu tiên bằng chứng dương (chỉ cần vài khung có biển mây là có thật),
         # nhưng nếu đa số khung bị mây cao che thì phải thừa nhận là KHÔNG kiểm chứng được.
@@ -176,13 +189,14 @@ def main() -> None:
             verdict = 'CLEAR'
         else:
             verdict = 'NO_DATA'
-        tops = [t for _, t, _ in series[s['key']] if t is not None]
+        tops = [t for _, t, _ in main if t is not None]
+        frame = lambda x: {'vn': x[0], 'top_m': None if x[1] is None else round(x[1]), 'emiss': None if x[2] is None else round(x[2], 2)}
         out.append({
             'key': s['key'], 'name': s['name'], 'date': args.date, 'verdict': verdict,
-            'observerAlt': obs, 'valleyElevation': valley,
+            'observerAlt': obs, 'valleyElevation': valley, 'valleySrc': valley_src,
             'cloudTopMedian_m': None if not tops else round(float(np.median(tops))),
-            'frames': [{'vn': v, 'top_m': None if t is None else round(t), 'emiss': None if e is None else round(e, 2)}
-                       for (v, t, e) in series[s['key']]],
+            'frames': [frame(x) for x in main],
+            'lateFrames': [frame(x) for x in late],
             'source': 'NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km',
         })
 

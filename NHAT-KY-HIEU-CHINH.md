@@ -654,3 +654,24 @@ Biết trước (từ kiểm toán 02/12, không phải số của đợt này):
 6. **Báo cáo trùng điểm + ngày:** bản rạng sáng (DAWN hoặc không ghi giờ) thắng bản ngoài rạng sáng, không phụ thuộc thứ tự đọc; cùng hạng thì bản đọc sau. Luật gaf51 (thấy biển mây sáng muộn/trưa/chiều vẫn chấm) giữ nguyên.
 7. **Cách in:** thêm tỉ lệ nền, độ chính xác cân bằng, điểm Peirce, số ngày độc lập; bảng từng mô hình tách theo nguồn; ghi rõ B/C/D tính trên dữ liệu gần phân tích (không phải dự báo tối hôm trước).
 8. **Đối chiếu ERA5 trong app:** FOG không còn tính là "đoán có biển mây", và không chấm đúng/sai (ERA5 mây thấp không phân biệt được chìm trong mây với đứng trên mây).
+
+**KẾT QUẢ đợt 2 (03/12, đúng luật trên, đăng ký a6b6af1). Engine không đổi. Cùng kho nhãn, trước -> sau:**
+
+| `calibrate.ts` | trước | sau |
+| :--- | :--- | :--- |
+| Số cặp trong bảng chính (người đi / FB / vệ tinh) | 2222 (78 / 31 / 2113) | 732 (76 / 31 / 625) |
+| Luật đáng đi, gộp: đúng / bắt được / báo có thì đúng | 71% / 36% / 20% | 52% / 40% / 25% (tỉ lệ nền 27%, đúng cân bằng 48%, Peirce -0,04) |
+| └ riêng người đi | 47% / 41% / 93% | 50% / 43% / 93% (Peirce 0,27) |
+| └ riêng Facebook | 55% / 7% / 100% | 55% / 7% / 100% (Peirce 0,07) |
+| └ riêng vệ tinh | mọi cao độ: 72% / 36% / 15% | >= 2.400 m: 52% / 43% / 18% (Peirce -0,03) |
+| Mức đáng đi và điểm >= 65, gộp | 85% / 12% / 36% | 75% / 14% / 68% (Peirce 0,12) |
+| Vệ tinh < 2.400 m (chỉ chẩn đoán) | trộn trong số chính | 1.402 cặp, nền 1%, báo có thì đúng 2% |
+
+- Hai cặp người đi biến mất: Tà Xùa 23/08 và 24/08 (có biển mây, app bỏ sót) chỉ có bản chụp sau rạng sáng. Số người đi đẹp lên một phần vì vậy, không phải app giỏi hơn.
+- Fansipan 15/10 đổi từ CÓ (ảnh 09:11) sang KHÔNG (đính chính rạng sáng) theo điều 6.
+- Đọc thẳng: so với vệ tinh ở đỉnh >= 2.400 m, luật đáng đi KHÔNG hơn đoán mò (Peirce -0,03). Số gộp -0,04 còn bị trộn ba nguồn có tỉ lệ nền rất khác nhau, nên đọc theo từng nguồn. Chưa đổi gì ở engine từ số này.
+- Ngày diện rộng (luật cũ): ma trận A-D không đổi; chỉ 15/10 từ 5 còn 4 điểm có. Cờ C trên dự báo thật không đổi (421 cặp, MATCH 5).
+- Đối chứng skyradar dùng bộ nhãn của bảng chính nên còn 36 cặp (trước 93); riêng người đi 14 cặp không đổi. Luật chọn bản chụp không đổi.
+- Vệ tinh: chạy thử 02/12 (Fansipan, Pusilung) ra tệp tạm: có `valleySrc`, khung 07:00/07:30 nằm ở `lateFrames`. `spots.json` 66/66 điểm có đáy.
+- Trong app: đối chiếu ERA5 không chấm ngày FOG; bỏ hai độ cao bịa (1.200 m khi geocode không có độ cao và DEM lỗi; 1.500 m khi thiếu độ cao chỗ đứng), giờ báo lỗi.
+- `score-agy-gate.ts` và vòng tự đo cổng agy giữ nguyên luật cũ theo đăng ký của chúng (gồm cả bản chụp sau rạng sáng, vốn không có cột agyGate).
