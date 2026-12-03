@@ -223,6 +223,31 @@
   ]
  },
  {
+  "id": "2026-12-03-DEO_O_QUY_HO-fbd",
+  "spotKey": "DEO_O_QUY_HO",
+  "locationName": "Đèo Ô Quy Hồ",
+  "date": "2026-12-03",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "timeOfDay": "DAWN",
+  "observedAt": "06:18",
+  "confidence": 0.85,
+  "needsReview": true,
+  "firstPostAt": "2026-12-03T06:26:57+07:00",
+  "evidence": [
+   {
+    "postedAt": "2026-12-03T06:26:57+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "GAN",
+    "stamp": "06:18",
+    "text": "Lại là Bình minh trên biển Mây sáng sớm nay 03/12/2026",
+    "caps": []
+   }
+  ]
+ },
+ {
   "id": "2026-11-30-DON_DEN-fbd",
   "spotKey": "DON_DEN",
   "locationName": "Đồn Đèn (Ba Bể)",
@@ -330,6 +355,52 @@
   ]
  },
  {
+  "id": "2026-12-03-FANSIPAN-fbd",
+  "spotKey": "FANSIPAN",
+  "locationName": "Fansipan (Nóc nhà Đông Dương)",
+  "date": "2026-12-03",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "timeOfDay": "DAWN",
+  "observedAt": "06:08",
+  "confidence": 0.95,
+  "firstPostAt": "2026-12-03T07:04:46+07:00",
+  "evidence": [
+   {
+    "postedAt": "2026-12-03T07:04:46+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "06:08",
+    "text": "Tập tiếp theo! Series biển mây Sa Pa tháng 12 vẫn chưa có dấu hiệu kết thúc!",
+    "caps": []
+   },
+   {
+    "postedAt": "2026-12-03T07:53:13+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "Biển mây tại đỉnh Fansipan - Sapa 03/12 đẹp mê luôn ạ.",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postedAt": "2026-12-03T12:12:51+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "sáng 3/12 ở Fansipan đẹp quá trời! Mây trời trong xanh, biển mây bồng bềnh",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-11-27-KEO_LOM-fbd",
   "spotKey": "KEO_LOM",
   "locationName": "Kéo Lồm - Phiêng Pằn (Mai Sơn)",
@@ -349,6 +420,31 @@
     "text": "Mây tại đỉnh Pá Hốc, xã Phiêng Cằm ngày 27/11/2026",
     "caps": [
      "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-02-KY_QUAN_SAN-fbd",
+  "spotKey": "KY_QUAN_SAN",
+  "locationName": "Ky Quan San (Bạch Mộc Lương Tử)",
+  "date": "2026-12-02",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.35,
+  "needsReview": true,
+  "firstPostAt": "2026-12-02T21:27:40+07:00",
+  "evidence": [
+   {
+    "postedAt": "2026-12-02T21:27:40+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "GAN",
+    "text": "Dậy sớm để chào đón bình minh trên biển mây",
+    "caps": [
+     "không có bằng chứng ngày",
      "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
    }
@@ -558,10 +654,22 @@
   "date": "2026-12-02",
   "source": "FB_DISCOVER",
   "seaLevel": "BELOW",
-  "thickness": "THICK",
+  "thickness": "SPARSE",
   "confidence": 0.5,
-  "firstPostAt": "2026-12-02T11:07:02+07:00",
+  "needsReview": true,
+  "firstPostAt": "2026-12-02T15:25:20+07:00",
   "evidence": [
+   {
+    "postedAt": "2026-12-02T15:25:20+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Thời tiết hiện tại ở Phu Sa Phìn và Tà Chì Nhù, sau 2 ngày mù tịt thì nay trời khá trong",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
    {
     "postedAt": "2026-12-02T11:07:02+07:00",
     "seaLevel": "BELOW",
@@ -945,6 +1053,56 @@
     "text": "Biển Mây..... Tà xùa #taxua",
     "caps": [
      "không có bằng chứng ngày",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-02-TA_XUA_SON_LA-fbd",
+  "spotKey": "TA_XUA_SON_LA",
+  "locationName": "Tà Xùa (Sống lưng Khủng Long)",
+  "date": "2026-12-02",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.5,
+  "needsReview": true,
+  "firstPostAt": "2026-12-02T15:48:48+07:00",
+  "evidence": [
+   {
+    "postedAt": "2026-12-02T15:48:48+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Bản tin biển mây Tà Xùa ngày 02/12 – Hôm nay nhân phẩm thế nào rồi?",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-03-TA_XUA_SON_LA-fbd",
+  "spotKey": "TA_XUA_SON_LA",
+  "locationName": "Tà Xùa (Sống lưng Khủng Long)",
+  "date": "2026-12-03",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.5,
+  "needsReview": true,
+  "firstPostAt": "2026-12-03T13:54:29+07:00",
+  "evidence": [
+   {
+    "postedAt": "2026-12-03T13:54:29+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Biển mây và thác mây tại Đỉnh Gió Tà Xùa sáng ngày 03/12/2026",
+    "caps": [
+     "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
    }
