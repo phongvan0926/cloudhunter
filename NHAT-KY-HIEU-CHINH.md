@@ -539,6 +539,9 @@ Ghi chú để minh bạch: lượt kiểm tra thật lúc 27/11 khoảng 11h40 
 - Bảng 3 mô hình: 8 5 5 6 5 3 3.
 - Bóng 6 mô hình: 8 0 0 5 3 5 6.
 Chưa có sự thật cho các ngày này, nên đây không phải kết quả chấm.
+- Bổ sung 04/12 (phiếu g2efe, chỉ sửa nhịp gọi API, KHÔNG đổi luật chấm ở trên): tới 03/12 mới có 2 ngày chụp có bóng (27/11, 03/12).
+  Ngày 28, 29, 30/11 và 02/12 chụp được nhưng không có bóng (429 theo phút); ngày 01/12 không có tệp tuần. Không chụp bù. Nếu từ 04/12 không
+  mất ngày nào thì đủ 21 ngày vào tối 22/12/2026 (không phải 18-20/12 như ước ban đầu); chấm khi đủ 21 ngày, mất thêm ngày nào lùi ngày đó.
 - Bổ sung 27/11 (phiếu g42ec): Chiêu Lầu Thi sáng 27/11 có biển mây dày dưới chân (bài FB của lodge trên đỉnh, ~07h). App DISSIPATING 52, mặt mây 1452m, ΔH +950, không đáng đi = bỏ sót, lần thứ hai ở điểm này sau 15/11. Đếm người đi/FB DISSIPATING ΔH > 0 nay 8/10 có biển mây. Cổng bóng agy nói CÓ (81%). Engine không đổi; ca này vào hàng VIỆC 3 ý 2, không sửa lẻ.
 - Bổ sung 27/11 (phiếu g5277): Suôi Thầu sáng 27/11 có biển mây (video FB check-in, góc giống flycam nên chưa chắc chỗ đứng 1200m ở trên mây). App FOG 87, đồng thuận 100%, mặt mây 1695m, ΔH -495 = bỏ sót kiểu FOG, vào hàng đợt FOG (mốc >= 15 ca hoặc 15/12). Cổng bóng agy cũng nói không (15%). Engine không đổi.
 - Bổ sung 28/11 (phiếu g85f0, anh báo, không ảnh): sáng 28/11 Sì Thâu Chải và Đồn Đèn có biển mây, Fansipan và Tà Xùa không. Bản chụp 28/11: Sì Thâu Chải FOG 62 (đồng thuận 33%, ΔH -281) = bỏ sót kiểu FOG; Đồn Đèn DISSIPATING 21 (ΔH +85) = bỏ sót kiểu DISSIPATING ΔH > 0; Fansipan DISSIPATING 36 (ΔH +830) và Tà Xùa DISSIPATING 12 không đáng đi = đúng. Cổng bóng agy nói không ở cả 4 (đúng 2, sót 2). Engine không đổi; hai ca sót vào hàng đợt FOG / VIỆC 3 ý 2.

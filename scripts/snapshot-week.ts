@@ -6,7 +6,8 @@
  * Một file cho mỗi ngày chụp: data/observations/far/<ngày-chụp>-week.json, chứa cả các rạng sáng
  * ngày chụp + 1 .. + 7. Ngày chụp neo vào lịch cron (ngày UTC của lần chạy), giống job snapshot.
  *
- *   npx --no-install vite-node scripts/snapshot-week.ts <ngày-chụp>     # mặc định: hôm nay theo giờ VN
+ *   npx --no-install vite-node scripts/snapshot-week.ts <ngày-chụp> [--can-bong]     # mặc định: hôm nay theo giờ VN
+ * --can-bong: không lấy được bóng thì thoát 1, KHÔNG ghi tệp 3 mô hình (máy nhà dùng để nhờ Actions chụp thay).
  */
 if (typeof (globalThis as any).localStorage === 'undefined') {
   const mem = new Map<string, string>();
@@ -21,6 +22,7 @@ countCallsAs('snapshot-week');   // log 1 dòng lượt gọi theo máy chủ kh
 import { seedValleyCache, dumpValleyCache } from './valley-seed';
 import { mkdirSync, writeFileSync, existsSync } from 'fs';
 import { rankSpotsForWeek, rankSpotsForWeekWithShadow, WEEK_SHADOW_MODELS } from '../services/rankingService';
+import { loadWithShadow } from './week-shadow-load';
 import { vnTodayStr, addDaysStr } from '../services/weatherService';
 import { ENGINE_VERSION } from '../services/cloudScoreEngine';
 
@@ -32,13 +34,13 @@ const dates = Array.from({ length: 7 }, (_, i) => addDaysStr(TODAY, i + 1));
 console.log(`   nạp ${seedValleyCache()} đáy thung lũng từ data/valley-dem-seed.json`);
 // Bóng 6 mô hình (gf1b7 27/11/2026): một call 6 mô hình, các trường hiển thị vẫn tính từ 3 mô hình của app.
 // Gọi bóng lỗi thì lùi về đúng bảng 3 mô hình và ghi `shadowError` - bản chụp chính không được mất vì bóng.
-let shadowError: string | null = null;
-const load = () => rankSpotsForWeekWithShadow(TODAY, dates, m => console.log('   ' + m)).catch(e => {
-  shadowError = String(e?.message || e);
-  console.log(`   cảnh báo: bóng ${WEEK_SHADOW_MODELS.length} mô hình lỗi (${shadowError}), chụp lại bằng 3 mô hình`);
-  return new Promise(r => setTimeout(r, 65_000)).then(() => rankSpotsForWeek(TODAY, dates, m => console.log('   ' + m)));
-});
-load().then(rows => {
+// Nhịp gọi (nghỉ cho qua hạn mức phút sau bản chụp chính, thử lại) nằm ở week-shadow-load.ts.
+const say = (m: string) => console.log('   ' + m);
+loadWithShadow({
+  shadow: () => rankSpotsForWeekWithShadow(TODAY, dates, say),
+  plain: process.argv.includes('--can-bong') ? null : () => rankSpotsForWeek(TODAY, dates, say),
+  log: say,
+}).then(({ rows, shadowError }) => {
   if (!rows.length) throw new Error('không có điểm nào - không ghi file rỗng');
   mkdirSync('data/observations/far', { recursive: true });
   writeFileSync(path, JSON.stringify({

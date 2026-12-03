@@ -164,6 +164,10 @@ Kênh chụp thứ hai (17/11/2026, phiếu gb369): `tools/snapshot-local.sh` + 
 Nhánh 429-THEO-NGÀY (28/11/2026, phiếu g2a0b; tối 27/11 cả 19:30 lẫn 22:30 hỏng vì IP nhà hết hạn mức ngày Open-Meteo): sau mỗi lần chụp hỏng, script dò 1 lượt rẻ; thân phản hồi có "Daily API request limit" thì KHÔNG thử lại nữa mà `gh workflow run verify-loop.yml -f job=snapshot -f date=$D` (không kích trùng nếu đã có lượt verify-loop đang chạy/chờ) rồi chờ tối đa 40 phút cho `$D-forecast.json` lên origin/main; chỉ đỏ khi Actions cũng không ra tệp. 429 theo phút giữ đường thử lại cũ. Test `tests/snapshot-local.test.ts` (kho git tạm, npx/gh/lượt dò giả; đột biến bỏ nhánh thì đỏ). Script phân tích/replay chạy ở máy nhà vẫn ăn chung hạn mức ngày của IP: tránh chạy đợt lớn sau ~17:00 VN.
 
 Bóng 6 mô hình bản chụp tuần (27/11/2026, phiếu gf1b7, đăng ký trước trong `NHAT-KY-HIEU-CHINH.md`): `scripts/snapshot-week.ts` gọi `rankSpotsForWeekWithShadow` (1 call 6 mô hình `WEEK_SHADOW_MODELS`, ~1.279 lượt quy đổi). `weekDaysFromBlock` tính trường hiển thị CHỈ từ `RANK_MODELS` (3 mô hình, y hệt app), cột `shadow` từ cả 6. Bóng lỗi -> lùi về 3 mô hình + `shadowError`. Không tham gia bảng/điểm/đáng đi; đổi bảng sang 6 mô hình là sửa lớn. Test `tests/week-shadow.test.ts`.
+Nhịp gọi bóng (04/12/2026, phiếu g2efe): 28/11 - 02/12 mất bóng vì gọi chưa tới 2 giây sau bản chính (~800 lượt quy đổi, hạn mức 600/phút) nên 429.
+`scripts/week-shadow-load.ts` nghỉ 75 s trước lượt đầu, thử 3 lượt, hết mới lùi về 3 mô hình (`--can-bong`: không lùi, thoát 1). `snapshot-local.sh` đẩy bản
+chính trước, rồi bản tuần; hỏng thì nhờ Actions, cuối cùng mới chụp 3 mô hình; lượt 22:30 bù bản tuần còn thiếu. Đủ 21 ngày có bóng sớm nhất 22/12/2026.
+Test `tests/week-shadow-load.test.ts`, `tests/snapshot-local.test.ts`.
 
 ### 🔎 Cờ theo dõi "giống sáng 14/11" (14/11/2026, phiếu g6102)
 
@@ -264,7 +268,7 @@ Thiếu độ cao thì báo lỗi, không gán 1200/1500.
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 327 test (luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 336 test (luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 

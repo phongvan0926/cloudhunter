@@ -64,7 +64,11 @@ async function fetchJson(url: string): Promise<any> {
     const c = e?.cause; const why = c ? ` (${c.code || c.name || ''} ${c.message || ''})`.replace(/\s+/g, ' ') : '';
     throw new Error(`${e?.message || 'fetch lỗi'} khi gọi ${new URL(url).hostname}${why}`);
   }
-  if (!res.ok) throw new Error(`HTTP ${res.status} từ ${new URL(url).hostname}`);
+  if (!res.ok) {
+    // 04/12/2026: kèm lý do Open-Meteo ghi trong thân (429 theo phút, theo giờ hay theo ngày), thiếu thì thôi.
+    const reason = await res.text().then(t => JSON.parse(t)?.reason, () => '').catch(() => '');
+    throw new Error(`HTTP ${res.status} từ ${new URL(url).hostname}${reason ? ` (${String(reason).slice(0, 120)})` : ''}`);
+  }
   // Đo 08/10/2026: Open-Meteo trả HTTP 200 mà thân là chữ "Unexpected…", res.json() chết với
   // `Unexpected token 'U'` — không ai đọc ra đó là lỗi phía máy chủ, và vòng chụp mất ngày 09/10.
   const text = await res.text();
