@@ -240,6 +240,14 @@ Thiếu độ cao thì báo lỗi, không gán 1200/1500.
    14/10). Chuỗi dự phòng chỉ gồm Flash + Gemma cuối; họ model tên mã lạ ('custom') cũng bị
    loại vì chưa biết giá. Ra họ cao cấp mới có tên mã khác thì thêm từ khoá vào `PREMIUM_WORDS`.
    `isTextAnalysisModel` chặn thêm banana/transcribe/translate/lyria/omni/deep-research/antigravity.
+   **Gemini 4 đổi tên họ (03/12/2026, phiếu g895e; THAY các câu trên về "chỉ gồm Flash"):** bản miễn phí
+   mới nhất là `gemini-4-hydrogen` (trang pricing: "Free of charge"; Carbon, Neon "not available on the Free
+   tier"). `FREE_WORDS` (flash, hydrogen) -> tier 'flash' = bậc thang miễn phí; Hydrogen là mặc định.
+   Chỉ thêm họ vào `FREE_WORDS` sau khi xem trang giá. `GOOGLE_REDIRECTS` (trang deprecations): trong chuỗi
+   dự phòng bỏ tên cũ nếu key thấy model đích (2.5 Flash thật ra là 3.5 Flash-Lite); Google đổi thì cập nhật bảng.
+   503 quá tải: model đang chọn thử lại đúng 1 lần sau `OVERLOAD_RETRY_MS`; 429 xuống bậc ngay.
+   `describeFallback` liệt kê mọi model đã hỏng bằng lý do ngắn, không in JSON thô.
+   CHƯA đo bằng key thật: Hydrogen mặc định thinking "high" có kịp trần 15/30/60 giây không.
 10. **Ngày giờ**: mọi phép "hôm nay" dùng `vnTodayStr()` (Asia/Ho_Chi_Minh) — cấm
    `toISOString().split('T')` cho ngày hiển thị (đó là ngày UTC, lùi 1 ngày lúc 0-7h VN).
    Hiển thị 1 ngày cụ thể: `new Date(d + 'T12:00:00+07:00')` (không `new Date(d)` = 0h UTC).
@@ -256,7 +264,7 @@ Thiếu độ cao thì báo lỗi, không gán 1200/1500.
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 323 test (luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 327 test (luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 

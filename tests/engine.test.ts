@@ -366,6 +366,7 @@ describe('buildFallbackChain — thứ tự model dự phòng', () => {
     expect(chain[1]).toBe('gemini-3.5-flash');            // Flash có số gần nhất kế tiếp
     // alias -latest (không rõ bản) đứng sau mọi Flash có số ổn định (anh Phong 26/10)
     expect(chain.indexOf('gemini-flash-latest')).toBeGreaterThan(chain.indexOf('gemini-2.5-flash'));
+    // (danh sách này không có 3.6 Flash / 3.5 Flash-Lite nên tên chuyển hướng vẫn được thử)
     // mọi bản "lite" phải đứng SAU mọi bản flash thường (bug cũ: lite-latest nhảy lên đầu)
     const firstLite = chain.findIndex(id => id.includes('lite'));
     const lastNonLite = chain.reduce((acc, id, i) => (!id.includes('lite') ? i : acc), 0);
@@ -376,7 +377,7 @@ describe('buildFallbackChain — thứ tự model dự phòng', () => {
 });
 
 describe('buildFallbackChain — bậc thang đúng với danh sách model thật của user (18/8/2026)', () => {
-  it('3.7 lỗi → 3.6 → 3.5 → 2.5 → flash-latest → preview → mọi bản Lite cuối cùng', async () => {
+  it('3.7 lỗi → 3.6 → flash-latest → preview → mọi bản Lite cuối cùng (bỏ tên cũ Google chuyển hướng)', async () => {
     const { buildFallbackChain } = await import('../services/modelDiscoveryService');
     const mk = (id: string) => ({ id, name: id, displayName: id, tier: 'flash' as const, tierLabel: '⚡' });
     const models = [
@@ -386,16 +387,17 @@ describe('buildFallbackChain — bậc thang đúng với danh sách model thậ
       mk('gemini-3-flash-preview'), mk('gemini-2.5-flash-lite'), mk('gemini-2.5-flash'),
     ];
     const chain = buildFallbackChain('gemini-3.7-flash', models);
-    expect(chain.slice(0, 5)).toEqual([
+    expect(chain.slice(0, 3)).toEqual([
       'gemini-3.7-flash',      // lựa chọn của người dùng
       'gemini-3.6-flash',      // xuống dần từng bậc Flash CÓ SỐ...
-      'gemini-3.5-flash',
-      'gemini-2.5-flash',
       'gemini-flash-latest',   // alias không rõ bản: sau mọi bản có số (26/10), trước preview/Lite
     ]);
+    // 03/12: 3.5 Flash = 3.6 Flash, 2.5 Flash = 3.5 Flash-Lite — không thử lặp
+    expect(chain).not.toContain('gemini-3.5-flash');
+    expect(chain).not.toContain('gemini-2.5-flash');
     const firstLite = chain.findIndex(id => id.includes('lite'));
     expect(chain.slice(0, firstLite)).not.toContain('gemini-3.5-flash-lite');
-    expect(firstLite).toBeGreaterThanOrEqual(6); // toàn bộ flash thường + preview đứng trước Lite
+    expect(firstLite).toBeGreaterThanOrEqual(4); // toàn bộ flash thường + preview đứng trước Lite
   });
 
   it('HỒI QUY: Gemma không được chen vào bậc thang Flash — mọi Gemini đứng trước mọi Gemma', async () => {
@@ -409,9 +411,7 @@ describe('buildFallbackChain — bậc thang đúng với danh sách model thậ
       mkC('gemma-3-27b-it'), mkC('gemma-3n-e4b-it'),
     ];
     const chain = buildFallbackChain('gemini-3.7-flash', models);
-    expect(chain.slice(0, 4)).toEqual([
-      'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-2.5-flash',
-    ]);
+    expect(chain.slice(0, 3)).toEqual(['gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-2.5-flash']);
     const firstGemma = chain.findIndex(id => id.includes('gemma'));
     const lastGemini = chain.reduce((acc, id, i) => (id.includes('gemini') ? i : acc), 0);
     expect(firstGemma).toBeGreaterThan(lastGemini); // Gemma sau TẤT CẢ Gemini, kể cả Lite
@@ -1668,6 +1668,58 @@ describe('Model mới tự lên đời — Gemini 4 Argon và alias -latest (14/
     for (const id of ['gemini-4-argon', 'gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite']) {
       expect(isTextAnalysisModel(id, id), id).toBe(true);
     }
+  });
+});
+
+describe('Gemini 4 Hydrogen miễn phí + xuống bậc khi quá tải/hết lượt (phiếu g895e, 03/12/2026)', () => {
+  const REAL = ['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-4-argon', 'gemini-3.8-flash',
+    'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite'];
+  const load = async () => {
+    const m = await import('../services/modelDiscoveryService');
+    return { m, models: REAL.map(id => ({ id, name: id, displayName: id, tier: m.classifyTier(id), tierLabel: '' })) };
+  };
+  const E503 = '{"error":{"code":503,"message":"This model is currently experiencing high demand.","status":"UNAVAILABLE"}}';
+
+  it('mặc định là Hydrogen; Carbon/Neon trả phí không bao giờ tự chạy', async () => {
+    const { m, models } = await load();
+    expect(m.pickDefaultModel(models)?.id).toBe('gemini-4-hydrogen');
+    expect(m.DEFAULT_MODEL_ID).toBe('gemini-4-hydrogen');
+    for (const id of ['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-argon']) expect(m.classifyTier(id), id).toBe('pro');
+    expect(m.buildFallbackChain('gemini-3.8-flash', models)).toEqual(
+      ['gemini-3.8-flash', 'gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite']);
+  });
+
+  it('503: model chọn được thử lại đúng một lần; các bậc sau không thử lại', async () => {
+    const { m, models } = await load();
+    const calls: string[] = [];
+    const res = await m.executeWithFallback('gemini-4-hydrogen', models, async id => {
+      calls.push(id);
+      if (id !== 'gemini-3.6-flash') throw new Error(E503);
+      return 'ok';
+    }, 0);
+    expect(calls).toEqual(['gemini-4-hydrogen', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash']);
+    const note = m.describeFallback('gemini-4-hydrogen', res, 'gemini-3.6-flash');
+    expect(note).toContain('gemini-4-hydrogen: đang quá tải (503); gemini-3.8-flash: đang quá tải (503)');
+    expect(note).not.toContain('{"error"');
+  });
+
+  it('503 lần đầu, lần hai được: vẫn là model chọn, không tính là đổi model', async () => {
+    const { m, models } = await load();
+    let n = 0;
+    const res = await m.executeWithFallback('gemini-4-hydrogen', models, async () => { if (n++ === 0) throw new Error(E503); return 'ok'; }, 0);
+    expect(res.modelUsed).toBe('gemini-4-hydrogen');
+    expect(res.fallbackOccurred).toBe(false);
+  });
+
+  it('hết lượt (429) thì xuống bậc ngay, không thử lại', async () => {
+    const { m, models } = await load();
+    const calls: string[] = [];
+    await m.executeWithFallback('gemini-4-hydrogen', models, async id => {
+      calls.push(id);
+      if (calls.length === 1) throw new Error('429 RESOURCE_EXHAUSTED quota');
+      return 'ok';
+    }, 0);
+    expect(calls).toEqual(['gemini-4-hydrogen', 'gemini-3.8-flash']);
   });
 });
 

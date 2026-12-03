@@ -56,17 +56,16 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
   Điểm mới được thêm bằng quy trình xác minh: OSM/Nominatim hoặc **giải mã plus code
   Google Maps** + đối chiếu độ cao DEM — không bao giờ đưa tọa độ đoán vào thư viện.
 - 🔀 **Chọn model AI minh bạch**: dropdown chỉ hiện model phân tích văn bản (lọc model
-  tạo ảnh/Live); model bạn chọn lỗi (429...) thì hạ bậc thang chất lượng (3.7 → flash-latest
-  → 3.6 → 3.5..., Lite gần cuối, **Gemma tuyệt đối cuối cùng** — không chen vào bậc thang
-  Flash) và app nói rõ model nào đã viết lời bình. Số liệu dự báo không phụ thuộc model AI.
-  **Tự lên đời model:** danh sách lấy từ API theo key của bạn mỗi lần mở app (hoặc bấm 🔄 Cập
-  nhật); mặc định là bản Flash có số phiên bản cao nhất mà key thấy (hiện 3.8 Flash), nên ra
-  model Flash mới thì app dùng ngay không cần sửa code. Alias `gemini-flash-latest` vẫn chọn tay
-  được, nhưng Google không nói nó đang trỏ bản nào (16/10/2026 nó ra 2.5 Flash), nên kết quả
-  hiện thêm tên model Google báo đã chạy thật. Khi phải dự phòng, alias đứng SAU mọi bản Flash có số
-  (26/10/2026), và ghi chú dự phòng nói luôn bản Google báo đã chạy. Model cao cấp (vd **Gemini 4 Argon**,
-  chỉ gói trả phí) chọn tay được, kèm cảnh báo, nhưng không bao giờ là mặc định hay dự phòng
-  tự động; họ model mới chưa rõ giá cũng vậy.
+  tạo ảnh/Live). Mặc định là model **có hạn mức miễn phí mới nhất** key thấy (03/12/2026:
+  **Gemini 4 Hydrogen**). Khi quá tải (503) app thử lại model đang chọn một lần sau 4 giây; vẫn lỗi
+  hoặc hết lượt (429) thì xuống dần: 3.8 Flash → 3.6 Flash → ... → alias `-latest` → Lite,
+  **Gemma tuyệt đối cuối cùng**. Tên cũ mà Google đã chuyển hướng (3.7 → 3.8, 3.5 → 3.6,
+  2.5 Flash → 3.5 Flash-Lite) không thử lặp. Ghi chú dưới kết quả nói đủ từng model đã thử, lý do
+  bằng tiếng Việt, và bản Google báo đã chạy. Số liệu dự báo không phụ thuộc model AI.
+  Danh sách lấy từ API theo key của bạn mỗi lần mở app (hoặc bấm 🔄 Cập nhật); Flash/Hydrogen đời
+  mới được dùng ngay. Họ model tên mã lạ chưa rõ giá thì không tự chạy. Model cao cấp (**Gemini 4
+  Carbon, Neon**..., chỉ gói trả phí) chọn tay được, kèm cảnh báo, không bao giờ là mặc định hay dự phòng.
+  Nếu trước đây bạn đã tự chọn một model trong dropdown, app giữ lựa chọn đó; muốn dùng bản mới thì chọn lại.
 - 🕐 **Ngày giờ neo theo Asia/Ho_Chi_Minh** — đúng ngày Việt Nam kể cả khi thiết bị đặt
   múi giờ khác.
 - 🕘 **Lịch sử dự báo** (localStorage): mở lại tức thì, và là nền tảng để đối chiếu
@@ -153,7 +152,7 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 npm install
 npm run dev      # http://localhost:3000
 npm run lint     # type-check
-npm test         # 323 test: luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
+npm test         # 327 test: luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
 npm run build
 
 # công cụ kiểm chứng (gọi API thật, không phải unit test)

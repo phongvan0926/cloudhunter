@@ -49,7 +49,7 @@ export function formatModelDisplayName(modelId: string, discoveredModels?: Disco
 
   let tierLabel = '🤖 AI Model';
   const t = classifyTier(cleanId);
-  if (t === 'flash') tierLabel = '⚡ Flash';
+  if (t === 'flash') tierLabel = cleanId.toLowerCase().includes('flash') ? '⚡ Flash' : '⚡ Miễn phí';
   else if (t === 'pro') tierLabel = '🚀 Cao cấp';
   else if (t === 'experimental') tierLabel = '🧪 Preview';
 
@@ -66,49 +66,25 @@ const STORAGE_KEY = 'cloudhunter_selected_model';
 
 const PREMIUM_TIER_LABEL = '🚀 Cao cấp (thường cần gói trả phí)';
 
-// Danh sách dự phòng khi không gọi được list-models (thiếu key / lỗi mạng).
-// Danh sách dự phòng khi không gọi được list-models (đối chiếu trang models 14/10/2026).
+// Danh sách dự phòng khi không gọi được list-models (thiếu key / lỗi mạng). Đối chiếu trang models,
+// pricing, deprecations của Google ngày 03/12/2026: Gemini 4 Hydrogen là bản mới nhất còn hạn mức
+// miễn phí (Carbon, Neon "not available on the Free tier").
 // Mặc định là bản SỐ ổn định cao nhất, không phải alias: Google không công bố alias "-latest"
-// đang trỏ tới bản nào (trang models 13/10/2026 chỉ ghi "có thể là stable, preview hoặc
-// experimental"), và anh Phong gặp kết quả ra 2.5 Flash khi chọn alias (16/10/2026).
+// đang trỏ tới bản nào, và anh Phong gặp kết quả ra 2.5 Flash khi chọn alias (16/10/2026).
+const FREE_TIER_LABEL = '⚡ Nhanh (có hạn mức miễn phí)';
+const mkDefault = (id: string, displayName: string, description: string, tier: DiscoveredModel['tier'] = 'flash'): DiscoveredModel =>
+  ({ id, name: id, displayName, description, tier, tierLabel: tier === 'pro' ? PREMIUM_TIER_LABEL : FREE_TIER_LABEL });
 const FALLBACK_DEFAULT_MODELS: DiscoveredModel[] = [
-  {
-    id: 'gemini-3.8-flash',
-    name: 'gemini-3.8-flash',
-    displayName: 'Gemini 3.8 Flash',
-    description: 'Flash ổn định (14/10/2026) — có hạn mức miễn phí',
-    tier: 'flash',
-    tierLabel: '⚡ Nhanh / Tiết kiệm (Flash)',
-    isDefaultCandidate: true,
-  },
-  {
-    id: 'gemini-flash-latest',
-    name: 'gemini-flash-latest',
-    displayName: 'Gemini Flash (alias, Google tự trỏ)',
-    description: 'Alias do Google tự trỏ — không biết trước đang là bản nào',
-    tier: 'flash',
-    tierLabel: '⚡ Nhanh / Tiết kiệm (Flash)',
-  },
-  {
-    id: 'gemini-3.5-flash-lite',
-    name: 'gemini-3.5-flash-lite',
-    displayName: 'Gemini 3.5 Flash-Lite',
-    description: 'Nhẹ, rẻ — có hạn mức miễn phí',
-    tier: 'flash',
-    tierLabel: '⚡ Nhanh / Tiết kiệm (Flash)',
-  },
-  {
-    id: 'gemini-4-argon',
-    name: 'gemini-4-argon',
-    displayName: 'Gemini 4 Argon',
-    description: 'Model lập luận hàng đầu — CHỈ gói trả phí, không có hạn mức miễn phí',
-    tier: 'pro',
-    tierLabel: PREMIUM_TIER_LABEL,
-  },
+  { ...mkDefault('gemini-4-hydrogen', 'Gemini 4 Hydrogen', 'Mới nhất có hạn mức miễn phí (03/12/2026)'), isDefaultCandidate: true },
+  mkDefault('gemini-3.8-flash', 'Gemini 3.8 Flash', 'Flash ổn định, có hạn mức miễn phí'),
+  mkDefault('gemini-3.6-flash', 'Gemini 3.6 Flash', 'Flash đời trước, có hạn mức miễn phí'),
+  mkDefault('gemini-flash-latest', 'Gemini Flash (alias, Google tự trỏ)', 'Alias do Google tự trỏ — không biết trước đang là bản nào'),
+  mkDefault('gemini-3.5-flash-lite', 'Gemini 3.5 Flash-Lite', 'Nhẹ, có hạn mức miễn phí'),
+  mkDefault('gemini-4-carbon', 'Gemini 4 Carbon', 'Model lập luận hàng đầu — CHỈ gói trả phí', 'pro'),
 ];
 
 /** Id dùng khi chưa biết gì (không có danh sách). Bình thường mặc định do `pickDefaultModel` dò. */
-export const DEFAULT_MODEL_ID = 'gemini-3.8-flash';
+export const DEFAULT_MODEL_ID = 'gemini-4-hydrogen';
 /** Alias Google tự trỏ — chỉ là phương án khi key không thấy bản Flash có số nào. */
 export const FLASH_ALIAS_ID = 'gemini-flash-latest';
 
@@ -121,10 +97,16 @@ const API_KEY_STORAGE_KEY = 'cloudhunter_custom_api_key';
  * Họ model mới có tên mã chưa biết (vd "gemini-5-xyz") rơi vào 'custom': hiện trong danh sách để
  * chọn tay, nhưng cũng KHÔNG vào chuỗi dự phòng — chưa biết giá thì không tự tiêu tiền.
  */
-const PREMIUM_WORDS = ['pro', 'ultra', 'argon', 'thinking', 'reasoning'];
+const PREMIUM_WORDS = ['pro', 'ultra', 'argon', 'carbon', 'neon', 'thinking', 'reasoning'];
+/**
+ * Họ model ĐÃ XÁC NHẬN có hạn mức miễn phí (tier 'flash' = bậc thang miễn phí). Gemini 4 đổi tên:
+ * bản miễn phí là Hydrogen (trang pricing 03/12/2026: "Free of charge"), không còn chữ "flash" nên
+ * bản cũ xếp nó vào 'custom' và app không bao giờ dùng tới. Thêm họ mới vào đây CHỈ sau khi xem trang giá.
+ */
+const FREE_WORDS = ['flash', 'hydrogen'];
 export function classifyTier(id: string): DiscoveredModel['tier'] {
   const lower = id.toLowerCase();
-  if (lower.includes('flash')) return 'flash';
+  if (FREE_WORDS.some(w => lower.includes(w))) return 'flash';
   if (PREMIUM_WORDS.some(w => lower.includes(w))) return 'pro';
   if (lower.includes('exp') || lower.includes('preview')) return 'experimental';
   return 'custom';
@@ -292,7 +274,7 @@ export async function discoverModels(apiKey?: string): Promise<DiscoveredModel[]
 
       // Classify Tiers (R2)
       const tier = classifyTier(cleanId);
-      const tierLabel = tier === 'flash' ? '⚡ Nhanh / Tiết kiệm (Flash)'
+      const tierLabel = tier === 'flash' ? FREE_TIER_LABEL
         : tier === 'pro' ? PREMIUM_TIER_LABEL
         : tier === 'experimental' ? '🧪 Thử nghiệm (Preview)'
         : '🤖 Khác';
@@ -414,20 +396,64 @@ export function fallbackPriority(id: string): number {
   return score;
 }
 
-/** Chuỗi thử: [model người dùng chọn, rồi các Flash khác xếp theo chất lượng giảm dần]. */
+/**
+ * Tên cũ Google đã chuyển hướng sang model khác (trang deprecations, đọc 03/12/2026). Gọi tên cũ là
+ * gọi lại đúng model đích: 3.7 Flash = 3.8 Flash đang quá tải, còn 2.5 Flash thật ra là 3.5 Flash-Lite
+ * (anh Phong gặp 03/12: lời bình "2.5 Flash" mà Google báo chạy 3.5 Flash-Lite). Chỉ dùng để bỏ bước
+ * thừa trong chuỗi dự phòng khi key THẤY model đích; người dùng vẫn chọn tay được.
+ */
+const GOOGLE_REDIRECTS: Record<string, string> = {
+  'gemini-3.7-flash': 'gemini-3.8-flash',
+  'gemini-3.5-flash': 'gemini-3.6-flash',
+  'gemini-2.5-flash': 'gemini-3.5-flash-lite',
+};
+
+/** Chuỗi thử: [model người dùng chọn, rồi các model miễn phí xếp từ mới/tốt nhất xuống dần]. */
 export function buildFallbackChain(primaryModel: string, discoveredModels: DiscoveredModel[]): string[] {
   const chain: string[] = [primaryModel];
   const safeFallbacks = discoveredModels
-    // Chỉ Flash (có hạn mức miễn phí) + Gemma ở cuối. KHÔNG có Cao cấp/Preview/họ mới chưa biết giá:
-    // model trả phí chỉ chạy khi người dùng tự chọn nó làm model chính.
+    // Chỉ bậc thang miễn phí (Flash, Hydrogen) + Gemma ở cuối. KHÔNG có Cao cấp/Preview/họ mới chưa
+    // biết giá: model trả phí chỉ chạy khi người dùng tự chọn nó làm model chính.
     .filter(m => m.tier === 'flash' || m.id.toLowerCase().includes('gemma'))
     .map(m => m.id)
     .sort((a, b) => fallbackPriority(b) - fallbackPriority(a));
   for (const fb of safeFallbacks) {
+    const target = GOOGLE_REDIRECTS[fb];
+    if (target && (target === primaryModel || safeFallbacks.includes(target))) continue;
     if (!chain.includes(fb)) chain.push(fb);
   }
   return chain;
 }
+
+/** Quá tải tạm thời phía Google (503 "high demand"), khác hết hạn mức (429). */
+export function isOverloaded(error: any): boolean {
+  const msg = String(error?.message || error || '').toLowerCase();
+  if (/429|quota|resource_exhausted/.test(msg)) return false;
+  return error?.status === 503 || /\b503\b|high demand|overloaded|unavailable/.test(msg);
+}
+
+/** Lý do lỗi bằng tiếng Việt, ngắn — không đổ JSON thô của Google ra màn hình. */
+export function shortReason(why: string): string {
+  if (/429|quota|resource_exhausted/i.test(why)) return 'hết lượt/hạn mức (429)';
+  if (/\b503\b|high demand|overloaded|unavailable/i.test(why)) return 'đang quá tải (503)';
+  if (/timeout/i.test(why)) return 'quá thời gian chờ';
+  if (/404|not found|deprecated/i.test(why)) return 'không tồn tại hoặc đã ngừng';
+  return why.slice(0, 80);
+}
+
+/** Ghi chú minh bạch khi app đổi model: nói đủ từng bước đã thử và bản Google THẬT chạy. */
+export function describeFallback(primaryModel: string, res: Pick<FallbackResult<unknown>, 'modelUsed' | 'attemptedModels' | 'attemptErrors'>, reportedVersion?: unknown): string {
+  const failed = res.attemptedModels.filter(m => m !== res.modelUsed);
+  const steps = failed.map(m => `${m}: ${shortReason(res.attemptErrors[m] || 'không phản hồi')}`).join('; ');
+  // Nói luôn bản Google báo đã chạy (response.modelVersion), vì modelUsed có thể là alias/tên chuyển hướng.
+  const reported = typeof reportedVersion === 'string' ? reportedVersion.replace(/^models\//, '') : '';
+  const realModel = reported && reported !== res.modelUsed ? ` (Google báo bản thật: ${reported})`
+    : reported ? '' : ' (Google không báo tên bản trong phản hồi)';
+  return `Model bạn chọn (${primaryModel}) chưa dùng được. Đã thử: ${steps}. Lời bình được viết bởi ${res.modelUsed}${realModel}. Con số dự báo KHÔNG bị ảnh hưởng (engine tính, không phụ thuộc model AI).`;
+}
+
+/** Chờ trước khi thử lại MỘT lần model chính bị quá tải. */
+export const OVERLOAD_RETRY_MS = 4000;
 
 /**
  * R5: Automatic Fallback Execution Engine
@@ -437,7 +463,8 @@ export function buildFallbackChain(primaryModel: string, discoveredModels: Disco
 export async function executeWithFallback<T>(
   primaryModel: string,
   discoveredModels: DiscoveredModel[],
-  fn: (modelId: string) => Promise<T>
+  fn: (modelId: string) => Promise<T>,
+  retryDelayMs: number = OVERLOAD_RETRY_MS
 ): Promise<FallbackResult<T>> {
   const chain = buildFallbackChain(primaryModel, discoveredModels);
 
@@ -448,7 +475,16 @@ export async function executeWithFallback<T>(
   for (const modelId of chain) {
     attemptedModels.push(modelId);
     try {
-      const result = await fn(modelId);
+      let result: T;
+      try {
+        result = await fn(modelId);
+      } catch (err) {
+        // Model đang chọn quá tải: Google ghi đợt tăng tải "thường chỉ tạm thời" → thử lại đúng một
+        // lần rồi mới xuống bậc. Hết hạn mức (429) hay lỗi khác thì xuống ngay.
+        if (modelId !== primaryModel || !isOverloaded(err)) throw err;
+        await new Promise(r => setTimeout(r, retryDelayMs));
+        result = await fn(modelId);
+      }
       return {
         result,
         modelUsed: modelId,
