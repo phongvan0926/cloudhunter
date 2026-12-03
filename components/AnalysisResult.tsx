@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { freshnessLine } from '../services/freshness';
+import { viLabel } from '../services/viLabels';
 import { CloudAnalysis, TerrainAnalysis, TerrainPoint, DailyForecast } from '../types';
 import { formatModelDisplayName } from '../services/modelDiscoveryService';
 import { SatellitePanel } from './SatellitePanel';
@@ -101,7 +103,7 @@ const TerrainVisualizer: React.FC<{
                 }`}>
                     <div>
                         <span className="block text-[10px] uppercase text-slate-400 font-bold tracking-wider">Khả năng tụ mây</span>
-                        <div className="text-xl font-black">{analysis.cloud_trap_potential}</div>
+                        <div className="text-xl font-black">{viLabel('level', analysis.cloud_trap_potential)}</div>
                     </div>
                     <div className="text-2xl">
                         {analysis.cloud_trap_potential === 'High' ? '🌫️' : analysis.cloud_trap_potential === 'Medium' ? '⛅' : '🌬️'}
@@ -479,7 +481,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
 
     result.dailyForecasts.forEach(fc => {
       text += `\n--- Ngày ${fc.date} (Score: ${fc.score}/100) ---\n`;
-      text += `Trạng thái: ${fc.status_text} (${fc.status_code})\n`;
+      text += `Trạng thái: ${fc.status_text}\n`;
       text += `Khung giờ vàng: ${fc.golden_hours || fc.sun_times?.goldenHourMorning || 'N/A (thiếu dữ liệu)'}\n`;
       text += `LCL: ${fc.technical_indices.LCL_base} | Mặt mây: ${fc.technical_indices.cloud_top_estimated} | FSI: ${fc.technical_indices.FSI_score}\n`;
       text += `Lời khuyên: ${fc.expert_advice}\n`;
@@ -520,7 +522,17 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
 
       {/* Trung thực dữ liệu: offline/mạng chậm → service worker có thể trả dữ liệu cũ,
           phải NÓI RÕ thay vì đeo badge "tin cậy" như dữ liệu mới (audit vòng 2) */}
-      {typeof result.dataAgeMinutes === 'number' && result.dataAgeMinutes >= 90 && (
+      {typeof result.dataFetchedAt === 'number' && (() => {
+        const f = freshnessLine(result.dataFetchedAt!, !!result.dataFromSavedCopy, Date.now());
+        return (
+          <p data-testid="data-fetched" role={f.warn ? 'alert' : undefined}
+             className={f.warn ? 'text-xs text-amber-200 bg-amber-950/50 border border-amber-500/50 rounded-xl p-3 leading-relaxed' : 'text-[11px] text-slate-400'}>
+            {f.warn ? '⚠️' : '🕒'} {f.text}
+          </p>
+        );
+      })()}
+
+      {typeof result.dataFetchedAt !== 'number' && typeof result.dataAgeMinutes === 'number' && result.dataAgeMinutes >= 90 && (
         <div className="bg-amber-950/60 border border-amber-500/50 rounded-2xl p-4 text-amber-200 text-sm leading-relaxed flex items-start gap-2">
           <span>📴</span>
           <span>
@@ -623,7 +635,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                      result.dataReliability === 'MEDIUM' ? 'bg-amber-950 text-amber-300 border-amber-700' :
                      'bg-rose-950 text-rose-300 border-rose-700'
                    }`}>
-                     Độ tin cậy dữ liệu: {result.dataReliability}
+                     Độ tin cậy dữ liệu: {viLabel('level', result.dataReliability)}
                    </span>
                  )}
               </div>
@@ -873,7 +885,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                           {day.status_text}
                       </h3>
                       <div className="mt-2 text-[10px] text-slate-500 uppercase tracking-widest font-bold border border-slate-700 rounded px-2 py-1 inline-block">
-                          {day.status_code}
+                          {viLabel('status', day.status_code)}
                       </div>
                   </div>
                 </div>
@@ -902,7 +914,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                             {typeof day.technical_indices.inversion_height_m === 'number'
                               ? `${day.technical_indices.inversion_height_m}m` : 'N/A'}
                           </div>
-                          <div className="text-[10px] text-slate-500">{day.technical_indices.inversion_strength || '—'}</div>
+                          <div className="text-[10px] text-slate-500">{viLabel('inversion', day.technical_indices.inversion_strength)}</div>
                       </div>
                       <div className="bg-slate-900/60 rounded-lg p-2.5 border border-slate-700/50">
                           <span className="block text-[10px] text-slate-400 uppercase font-bold mb-0.5">Mặt mây</span>
@@ -914,7 +926,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                           <div className={`font-mono font-bold text-base ${day.technical_indices.FSI_score < 30 ? 'text-green-400' : 'text-yellow-400'}`}>
                               {day.technical_indices.FSI_score}
                           </div>
-                          <div className="text-[10px] text-slate-500">Stability</div>
+                          <div className="text-[10px] text-slate-500">Độ ổn định</div>
                       </div>
                       <div className="bg-slate-900/60 rounded-lg p-2.5 border border-slate-700/50">
                           <span className="block text-[10px] text-slate-400 uppercase font-bold mb-0.5">VRII bức xạ</span>
@@ -924,7 +936,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                               <div className={`font-mono font-bold text-base ${day.technical_indices.vrii_score >= 80 ? 'text-emerald-400' : 'text-cyan-300'}`}>
                                   {day.technical_indices.vrii_score}/100
                               </div>
-                              <div className="text-[10px] text-slate-500">{day.technical_indices.vrii_label || 'Thung lũng'}</div>
+                              <div className="text-[10px] text-slate-500">{day.technical_indices.vrii_label ? viLabel('vrii', day.technical_indices.vrii_label) : 'Thung lũng'}</div>
                             </>
                           ) : (
                             <>
@@ -936,14 +948,14 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                       <div className="bg-slate-900/60 rounded-lg p-2.5 border border-slate-700/50">
                           <span className="block text-[10px] text-slate-400 uppercase font-bold mb-0.5">Tác động gió</span>
                           <div className={`font-mono font-bold text-base ${day.technical_indices.wind_impact_level === 'High' ? 'text-red-400' : 'text-slate-200'}`}>
-                              {day.technical_indices.wind_impact_level}
+                              {viLabel('wind', day.technical_indices.wind_impact_level)}
                           </div>
                           <div className="text-[10px] text-slate-500">Gió xé mây</div>
                       </div>
                        <div className="bg-slate-900/60 rounded-lg p-2.5 border border-slate-700/50">
                           <span className="block text-[10px] text-slate-400 uppercase font-bold mb-0.5">Độ ẩm tầng</span>
                           <div className={`font-mono font-bold text-base ${day.technical_indices.moisture_type === 'Deep' ? 'text-blue-400' : 'text-orange-300'}`}>
-                              {day.technical_indices.moisture_type}
+                              {viLabel('moisture', day.technical_indices.moisture_type)}
                           </div>
                           <div className="text-[10px] text-slate-500">Ẩm tầng cao</div>
                       </div>

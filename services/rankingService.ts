@@ -14,6 +14,7 @@
  *  - Điểm nào thiếu dữ liệu thì bị loại khỏi bảng, không chèn số mặc định.
  */
 import { capWatchOf, type CapWatch } from './capWatch';
+import { cachedStampOf } from './freshness';
 import { AGY_GATE_ENABLED, gatedWorth } from './agyGateFlag';
 import { agyGateColumn, type AgyGateColumn } from './agyGate';
 import { MOUNTAIN_DB } from '../constants/mountains';
@@ -57,6 +58,10 @@ export interface SpotRank {
   perModel: { model: string; score: number; status: StatusCode; cloudTop: number | null }[];
 }
 
+/** Bảng nào dựng từ bản đã lưu trong máy (service worker trả khi mạng mất/chậm) -> giờ tải của bản đó. */
+const SAVED_COPY = new WeakMap<object, number>();
+export function savedCopyAt(result: object): number | null { return SAVED_COPY.get(result) ?? null; }
+
 async function fetchJson(url: string): Promise<any> {
   let res: Response;
   try { res = await fetch(url); } catch (e: any) {
@@ -71,12 +76,14 @@ async function fetchJson(url: string): Promise<any> {
   }
   // Đo 08/10/2026: Open-Meteo trả HTTP 200 mà thân là chữ "Unexpected…", res.json() chết với
   // `Unexpected token 'U'` — không ai đọc ra đó là lỗi phía máy chủ, và vòng chụp mất ngày 09/10.
+  const saved = cachedStampOf(res);
   const text = await res.text();
   let data: any;
   try { data = JSON.parse(text); } catch {
     throw new Error(`${new URL(url).hostname} trả HTTP ${res.status} nhưng KHÔNG phải JSON: "${text.slice(0, 80)}"`);
   }
   if (data && !Array.isArray(data) && data.error) throw new Error(`Open-Meteo: ${data.reason || 'lỗi không rõ'}`);
+  if (saved !== null && data && typeof data === 'object') SAVED_COPY.set(data, saved);
   return data;
 }
 
@@ -292,6 +299,11 @@ export async function rankSpotsForDawn(
 
   // Đáng đi lên đầu; trong mỗi nhóm điểm mới quyết định thứ tự (điểm chỉ để XẾP, không để CHỌN).
   results.sort((a, b) => Number(b.worthGoing) - Number(a.worthGoing) || b.score - a.score);
+  const saved = SAVED_COPY.get(data);
+  if (saved !== undefined) {   // bản cũ: gắn dấu, không cất 30 phút / không ghi lịch sử như bảng vừa tính
+    SAVED_COPY.set(results, saved);
+    return results;
+  }
   RANK_CACHE = { targetDate, ts: Date.now(), results };
   saveRankCache(targetDate, results);
   archiveRanking(targetDate, results);
@@ -428,5 +440,7 @@ async function computeWeekRows(
     if (days.length) rows.push({ key, name: mt.name, elevation: mt.elevation, zone: mt.zone, days, worthDays: days.filter(x => x.worthGoing).length });
   });
   rows.sort((a, b) => b.worthDays - a.worthDays || Math.max(...b.days.map(x => x.score)) - Math.max(...a.days.map(x => x.score)));
+  const saved = SAVED_COPY.get(data);
+  if (saved !== undefined) SAVED_COPY.set(rows, saved);
   return rows;
 }

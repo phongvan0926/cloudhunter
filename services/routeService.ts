@@ -12,6 +12,7 @@
  * phải engine biển mây và không đụng điểm/trạng thái/đáng đi.
  */
 import { slideRiskQD18, fmtRange, SLIDE_MIN_ELEV } from './slideService';
+import { cachedStampOf } from './freshness';
 
 export interface LatLon { lat: number; lon: number }
 
@@ -430,7 +431,7 @@ export function dawnHours(om: any, date: string, elevM: number | null): DawnHour
 
 // ---------------------------------------------------------------- gọi mạng (không test đơn vị)
 
-const MEM = new Map<string, { ts: number; data: any }>();
+const MEM = new Map<string, { ts: number; data: any; saved?: boolean }>();
 /** Chỉ dùng khi chạy script (Node): FOSSGIS đòi User-Agent nêu tên ứng dụng. Trình duyệt tự gửi UA + Referer. */
 let EXTRA_HEADERS: Record<string, string> | undefined;
 export function setFetchHeaders(h: Record<string, string>) { EXTRA_HEADERS = h; }
@@ -444,9 +445,10 @@ export function httpErrorText(status: number, host: string): string {
 }
 /** Lúc tải thật của một URL đang nằm trong đệm (ms), để hiện "dự báo tải lúc HH:MM". */
 export function fetchedAtOf(url: string): number | null { return MEM.get(url)?.ts ?? null; }
+export function fromSavedCopyOf(url: string): boolean { return !!MEM.get(url)?.saved; }
 export async function getJson(url: string, ttlMs: number): Promise<any> {
   const hit = MEM.get(url);
-  if (hit && Date.now() - hit.ts < ttlMs) return hit.data;
+  if (hit && !hit.saved && Date.now() - hit.ts < ttlMs) return hit.data;
   const host = new URL(url).hostname;
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = ctl ? setTimeout(() => ctl.abort(), FETCH_TIMEOUT_MS) : null;
@@ -456,10 +458,15 @@ export async function getJson(url: string, ttlMs: number): Promise<any> {
     if (e?.name === 'AbortError') throw new Error(`${host} không trả lời sau ${FETCH_TIMEOUT_MS / 1000} giây`);
     throw new Error(`Không gọi được ${host}: ${e?.message || 'lỗi mạng'}`);
   } finally { if (timer) clearTimeout(timer); }
-  if (!res.ok) throw new Error(httpErrorText(res.status, host));
+  if (!res.ok) {
+    const reason = res.status === 429 ? await res.text().then(t => JSON.parse(t)?.reason).catch(() => '') : '';
+    throw new Error(`${httpErrorText(res.status, host)}${reason ? ` (${String(reason).slice(0, 120)})` : ''}`);
+  }
+  const saved = cachedStampOf(res);
   const data = await res.json();
   if (data && !Array.isArray(data) && data.error) throw new Error(`${new URL(url).hostname}: ${data.reason || data.message || 'lỗi'}`);
-  MEM.set(url, { ts: Date.now(), data });
+  // ts = lúc TẢI THẬT; bản lấy từ đệm service worker thì lần sau vẫn gọi lại mạng (saved)
+  MEM.set(url, { ts: saved ?? Date.now(), data, saved: saved !== null });
   if (MEM.size > 30) { const o = [...MEM.entries()].sort((a, b) => a[1].ts - b[1].ts)[0]; if (o) MEM.delete(o[0]); }
   return data;
 }
@@ -635,6 +642,7 @@ export interface RoutePlan {
   endNote?: string;
   /** Lúc tải dự báo dọc tuyến thật (ms; lấy từ đệm 30 phút thì là lúc tải lần đầu), để hiện "dự báo tải lúc HH:MM". */
   fetchedAt: number;
+  fromSavedCopy?: boolean;   // dự báo dọc tuyến là bản đã lưu trong máy (g988e)
 }
 
 /**
@@ -674,6 +682,7 @@ export async function planRoute(
   const omsAll = await fetchRouteWeather(wxPts);
   const oms = omsAll.slice(0, base.length);
   const fetchedAt = fetchedAtOf(routeWeatherUrl(wxPts)) ?? Date.now();
+  const fromSavedCopy = fromSavedCopyOf(routeWeatherUrl(wxPts));
   const samples: RouteSample[] = base.map((b, i) => {
     const eta = etaMs(b.km, total, durationH, departMs);
     const hourKey = vnHourKey(eta);
@@ -683,7 +692,7 @@ export async function planRoute(
   });
   return {
     from, to, vehicle, speedKmh, departMs, distanceKm: geom.distanceKm, durationH, routerH: geom.durationH, router: geom.router, fallbackNote: geom.fallbackNote, cautionNote: geom.cautionNote,
-    coords: geom.coords, elevKms: eKms, elevs, stats, samples, summary: summarizeRoute(samples), destOm: omsAll[omsAll.length - 1], fetchedAt,
+    coords: geom.coords, elevKms: eKms, elevs, stats, samples, summary: summarizeRoute(samples), destOm: omsAll[omsAll.length - 1], fetchedAt, fromSavedCopy,
     destElev, endGapKm: geom.endGapKm, endNote: endGapNote(geom.endGapKm),
   };
 }

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { rankSpotsForDawn, SpotRank, listRankArchive, RankArchiveEntry } from '../services/rankingService';
+import { LoadError, SavedCopyNote } from './NetNotice';
+import { savedCopyAt, rankSpotsForDawn, SpotRank, listRankArchive, RankArchiveEntry } from '../services/rankingService';
 import { STATUS_TEXT } from '../services/cloudScoreEngine';
 import { MOUNTAIN_DB } from '../constants/mountains';
 import { CAP_WATCH_TEXT } from '../services/capWatch';
@@ -29,6 +30,7 @@ export const TonightRanking: React.FC<Props> = ({ targetDate, onPickSpot }) => {
   const [ranks, setRanks] = useState<SpotRank[] | null>(null);
   const [progress, setProgress] = useState('Chuẩn bị...');
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);   // bấm "Thử lại" thì tính lại
   const [showAll, setShowAll] = useState(false);
   // Xem lại bảng đã lưu (phiếu g1a01): null = bảng của targetDate đang tính.
   const [viewing, setViewing] = useState<RankArchiveEntry | null>(null);
@@ -61,7 +63,7 @@ export const TonightRanking: React.FC<Props> = ({ targetDate, onPickSpot }) => {
       .then(r => { if (!cancelled) { setRanks(r); setArchive(listRankArchive()); } })
       .catch(e => { if (!cancelled) setError(e?.message || String(e)); });
     return () => { cancelled = true; };
-  }, [targetDate]);
+  }, [targetDate, attempt]);
 
   const fmtDate = (d: string) => new Date(d + 'T12:00:00+07:00')
     .toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric' });
@@ -94,11 +96,8 @@ export const TonightRanking: React.FC<Props> = ({ targetDate, onPickSpot }) => {
         </div>
       )}
 
-      {error && (
-        <p className="mt-3 text-xs text-rose-300 bg-rose-950/50 border border-rose-700/50 rounded-xl p-3">
-          Không xếp hạng được: {error}
-        </p>
-      )}
+      {error && <LoadError prefix="Không xếp hạng được" error={error} onRetry={() => setAttempt(a => a + 1)} />}
+      {!viewing && ranks && savedCopyAt(ranks) !== null && <SavedCopyNote at={savedCopyAt(ranks)!} onRetry={() => setAttempt(a => a + 1)} />}
       {!shown && !error && (
         <p className="mt-3 text-xs text-cyan-300 flex items-center gap-2">
           <svg className="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">

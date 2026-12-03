@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { friendlyError } from '../services/errorText';
+import { freshnessLine } from '../services/freshness';
 import { MOUNTAIN_DB } from '../constants/mountains';
 import { computeSunTimes, vnTodayStr, addDaysStr } from '../services/weatherService';
 import {
@@ -100,7 +102,7 @@ export const RouteWeather: React.FC<Props> = ({ onPickSpot, dest: fixedDest }) =
       const hits = await geocodeVN(fromQuery);
       setFromHits(hits);
       if (hits.length === 0) setError(`Không tìm thấy "${fromQuery}". Thử tên tỉnh/huyện/xã khác hoặc dùng vị trí của bạn.`);
-    } catch (e: any) { setError(e.message); } finally { setBusy(null); }
+    } catch (e: any) { setError(friendlyError(e.message)?.text ?? e.message); } finally { setBusy(null); }
   };
 
   const useMyLocation = () => {
@@ -151,7 +153,7 @@ export const RouteWeather: React.FC<Props> = ({ onPickSpot, dest: fixedDest }) =
       setPlan(p); setNote(lateNote);
       try { saveUserRoute(p, from.name, destKey); setSavedCount(loadUserRoutes().length); } catch { /* đầy bộ nhớ: bỏ qua, không chặn kết quả */ }
     } catch (e: any) {
-      setError(`Không lập được cung đường (${step.toLowerCase()}): ${e.message}`);
+      setError(`Không lập được cung đường (${step.toLowerCase()}): ${friendlyError(e.message)?.text ?? e.message}`);
     } finally { clearInterval(tick); setBusy(null); }
   };
 
@@ -303,6 +305,12 @@ export const RouteWeather: React.FC<Props> = ({ onPickSpot, dest: fixedDest }) =
             <a className="min-h-11 inline-flex items-center underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
             <a className="min-h-11 inline-flex items-center underline" href="https://openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">sửa bản đồ</a>
           </p>
+
+          {plan.fromSavedCopy && (
+            <p role="status" data-testid="route-saved-copy" className="text-xs text-amber-200 bg-amber-950/40 border border-amber-500/50 rounded-xl p-2.5 leading-relaxed">
+              ⚠️ {freshnessLine(plan.fetchedAt, true, Date.now()).text}
+            </p>
+          )}
 
           <p className="text-[11px] text-slate-400" data-testid="route-fetched">🕒 Dự báo tải lúc <b className="text-slate-200">{fmtHM(plan.fetchedAt)}</b> giờ VN, ngày {fmtVN(plan.fetchedAt).split(' ').pop()} (Open-Meteo, lưu tạm 30 phút; lập lại sau đó sẽ tải mới).</p>
 

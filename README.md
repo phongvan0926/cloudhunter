@@ -42,8 +42,8 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
   giữa lúc đang xem kết quả (lỗi thật 07/09/2026). Bảng xếp hạng cũng được cache trong localStorage
   theo phiên bản engine nên mở lại tức thì, không nã lại API.
 - ⛔ **Trung thực dữ liệu**: ngày ngoài phạm vi dự báo hiện UNKNOWN + "ngoài phạm vi dữ
-  liệu" thay vì số bịa; ngày xa (4–15 ngày) dán nhãn "chỉ là xu hướng"; **dữ liệu tải từ
-  cache offline cũ hơn 1.5h hiện banner "tải cách đây ~X giờ"** thay vì đeo badge tin cậy.
+  liệu" thay vì số bịa; ngày xa (4–15 ngày) dán nhãn "chỉ là xu hướng"; **trang kết quả luôn ghi
+  giờ tải số liệu; mất mạng/mạng chậm mà app dùng bản đã lưu thì báo vàng "BẢN ĐÃ LƯU" kèm tuổi** (cả bảng xếp hạng, cung đường).
 - 📸 **Chỉ số "cháy mây" bình minh** riêng cho nhiếp ảnh: một ít mây cao 15–55% = trời đẹp
   nhất để hứng màu, **hiệu chỉnh theo độ đục khí quyển THẬT** (AOD/PM2.5 từ CAMS — mù khô
   mùa đốt nương làm mặt trời mọc xỉn màu dù mây đẹp).
@@ -106,7 +106,8 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 - 🌧️ **Radar mưa RainViewer** quanh điểm (composite có 10 trạm radar VN): "mưa phùn tối
   nay có tan trước sáng không?" — quy luật vàng của biển mây.
 - 📴 **PWA offline**: cài lên màn hình chính, mất sóng trên đèo vẫn mở lại được app và
-  dự báo đã tải (cache app shell + dữ liệu Open-Meteo 12h).
+  dự báo đã tải (cache app shell + dữ liệu Open-Meteo 12h). Hết lượt API hay mất sóng thì báo
+  bằng tiếng Việt đúng nguyên nhân, có nút "Thử lại"; đang tải thì có thanh báo ở đáy màn hình.
 - 📤 **Chia sẻ ảnh kết quả**: chụp thẻ tổng quan thành PNG ngay trên máy (không server)
   để đăng nhóm săn mây; tên file giữ chữ Việt bỏ dấu đúng cách.
 - ⚡ **Tải nhanh**: code-split — SDK AI (~300KB) và màn kết quả chỉ tải khi cần;
@@ -152,7 +153,7 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 npm install
 npm run dev      # http://localhost:3000
 npm run lint     # type-check
-npm test         # 336 test: luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
+npm test         # 354 test: soát app trên điện thoại (g988e) + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
 npm run build
 
 # công cụ kiểm chứng (gọi API thật, không phải unit test)

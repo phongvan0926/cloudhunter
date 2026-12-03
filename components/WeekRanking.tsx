@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { rankSpotsForWeek, WeekRow, WEEK_CONFIDENT_LEAD_DAYS } from '../services/rankingService';
+import { LoadError, SavedCopyNote } from './NetNotice';
+import { savedCopyAt, rankSpotsForWeek, WeekRow, WEEK_CONFIDENT_LEAD_DAYS } from '../services/rankingService';
 import { STATUS_TEXT } from '../services/cloudScoreEngine';
 import { CAP_WATCH_TEXT } from '../services/capWatch';
 
@@ -24,6 +25,7 @@ export const WeekRanking: React.FC<Props> = ({ today, dates, onPickSpot }) => {
   const [rows, setRows] = useState<WeekRow[] | null>(null);
   const [progress, setProgress] = useState('Chuẩn bị...');
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);   // bấm "Thử lại" thì tính lại
   const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export const WeekRanking: React.FC<Props> = ({ today, dates, onPickSpot }) => {
       .then(r => { if (!cancelled) setRows(r); })
       .catch(e => { if (!cancelled) setError(e?.message || String(e)); });
     return () => { cancelled = true; };
-  }, [today, dates.join(',')]);
+  }, [today, dates.join(','), attempt]);
 
   const weekend = dates.filter(d => dow(d) === 6 || dow(d) === 0);
   const goodOnWeekend = rows ? rows.filter(r => r.days.some(x => weekend.includes(x.date) && x.worthGoing)) : [];
@@ -47,7 +49,8 @@ export const WeekRanking: React.FC<Props> = ({ today, dates, onPickSpot }) => {
         cao hơn mặt mây (không dựa vào điểm). <b>Số</b> = điểm nguyên liệu sương bức xạ, chỉ để xếp hạng, KHÔNG phải mức khuyên:
         ô ✓ vẫn có thể kèm điểm thấp. ★ = điểm đã kiểm chứng thực địa. Ô viền đứt = dự báo xa hơn {WEEK_CONFIDENT_LEAD_DAYS} ngày, chỉ để tham khảo, hãy xem lại gần ngày đi (đo trên kho tới 30/11/2026: từ ngày thứ 6 trở đi bảng chưa phân biệt được ngày có với ngày không biển mây; ô xa hay báo ✓ hơn ô gần, đừng chốt chuyến chỉ theo ô xa). Bảng này xếp nhanh bằng 3 mô hình (GFS, ICON, UKMO); bấm vào điểm để phân tích đầy đủ 6 mô hình, có thể ra khác.
       </p>
-      {error && <p className="mt-3 text-xs text-rose-300 bg-rose-950/50 border border-rose-700/50 rounded-xl p-3">Không xếp hạng được: {error}</p>}
+      {error && <LoadError prefix="Không xếp hạng được" error={error} onRetry={() => setAttempt(a => a + 1)} />}
+      {rows && savedCopyAt(rows) !== null && <SavedCopyNote at={savedCopyAt(rows)!} onRetry={() => setAttempt(a => a + 1)} />}
       {!rows && !error && <p className="mt-3 text-xs text-cyan-300">{progress}</p>}
       {rows && (
         <>

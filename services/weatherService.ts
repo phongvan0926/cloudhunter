@@ -8,6 +8,7 @@
  *  - 6 mô hình toàn cầu (ECMWF/GFS/ICON/JMA/UKMO 10km/AIFS-AI) trong cùng 1 call → đồng thuận THẬT ở engine.
  */
 import { MOUNTAIN_DB, MountainInfo } from '../constants/mountains';
+import { cachedStampOf } from './freshness';
 import { SunTimes, TerrainPoint, DataQuality, HourlyLevelProfile, EnsembleDay } from '../types';
 
 export const WEATHER_MODELS = ['ecmwf_ifs025', 'gfs_seamless', 'icon_seamless', 'jma_seamless', 'ukmo_seamless', 'ecmwf_aifs025_single'] as const;
@@ -93,6 +94,8 @@ export interface WeatherPackage {
   days: DayData[];
   modelsCompared: string[];
   servedAgeMin?: number; // tuổi dữ liệu lớn nhất được phục vụ (phút) — >90' = cảnh báo stale
+  fetchedAt?: number;      // giờ tải (ms) của số liệu dự báo cũ nhất trong gói
+  fromSavedCopy?: boolean; // có số liệu lấy từ bản đã lưu trong máy (service worker)
 }
 
 // Cắt biến thừa là đúng (mỗi biến nhân chi phí quy đổi × mọi model × mọi lần gọi), nhưng
@@ -210,29 +213,45 @@ const isNum = (v: unknown): v is number => typeof v === 'number' && !Number.isNa
 
 // Cache in-memory theo URL (TTL 30 phút) — mô hình toàn cầu cập nhật 6h/lần nên 30 phút là an toàn,
 // tránh đập API khi người dùng tra đi tra lại cùng địa điểm trong một phiên.
-const FETCH_CACHE = new Map<string, { ts: number; data: any; ageMin: number }>();
+const FETCH_CACHE = new Map<string, { ts: number; data: any; fetchedAt: number }>();
 const CACHE_TTL_MS = 30 * 60 * 1000;
 
-// Theo dõi TUỔI dữ liệu được phục vụ: khi offline/mạng chậm, service worker có thể trả
-// response cũ tới 12h — app phải NÓI THẬT điều đó thay vì đeo badge "tin cậy" (audit vòng 2).
-let maxServedAgeMin = 0;
-export function resetServedAgeTracking(): void { maxServedAgeMin = 0; }
-export function getMaxServedAgeMin(): number { return Math.round(maxServedAgeMin); }
+// Theo dõi TUỔI số liệu DỰ BÁO được phục vụ: khi offline/mạng chậm, service worker có thể trả bản
+// cũ tới 12h - app phải NÓI THẬT điều đó (g988e: bản cũ đọc header `Date`, trình duyệt không cho đọc).
+let oldestFetchedAt: number | null = null;
+let servedSavedCopy = false;
+export function resetServedAgeTracking(): void { oldestFetchedAt = null; servedSavedCopy = false; }
+export function getMaxServedAgeMin(): number {
+  return oldestFetchedAt === null ? 0 : Math.max(0, Math.round((Date.now() - oldestFetchedAt) / 60000));
+}
+export function getServedFreshness(): { fetchedAt: number | null; fromCache: boolean } {
+  return { fetchedAt: oldestFetchedAt, fromCache: servedSavedCopy };
+}
 
-async function cachedJson(url: string): Promise<any> {
+export async function cachedJson(url: string): Promise<any> {
+  // Độ cao địa hình không "cũ đi", chỉ tính tuổi của số liệu thời tiết/không khí
+  const track = (fetchedAt: number, saved: boolean) => {
+    if (url.includes('/v1/elevation')) return;
+    oldestFetchedAt = oldestFetchedAt === null ? fetchedAt : Math.min(oldestFetchedAt, fetchedAt);
+    if (saved) servedSavedCopy = true;
+  };
   const hit = FETCH_CACHE.get(url);
   if (hit && Date.now() - hit.ts < CACHE_TTL_MS) {
-    maxServedAgeMin = Math.max(maxServedAgeMin, hit.ageMin + (Date.now() - hit.ts) / 60000);
+    track(hit.fetchedAt, false);
     return hit.data;
   }
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`HTTP ${res.status} từ ${new URL(url).hostname}`);
-  // Header Date là lúc server TẠO response — SW trả bản cache thì Date là quá khứ
-  const dateHdr = res.headers.get('date');
-  const ageMin = dateHdr ? Math.max(0, (Date.now() - new Date(dateHdr).getTime()) / 60000) : 0;
-  maxServedAgeMin = Math.max(maxServedAgeMin, ageMin);
+  if (!res.ok) {
+    // Kèm lý do Open-Meteo ghi trong thân: giới hạn theo ngày khác hẳn theo phút
+    const reason = await res.text().then(t => JSON.parse(t)?.reason).catch(() => '');
+    throw new Error(`HTTP ${res.status} từ ${new URL(url).hostname}${reason ? ` (${String(reason).slice(0, 120)})` : ''}`);
+  }
+  const saved = cachedStampOf(res);
+  const fetchedAt = saved ?? Date.now();
   const data = await res.json();
-  FETCH_CACHE.set(url, { ts: Date.now(), data, ageMin });
+  track(fetchedAt, saved !== null);
+  // Bản lấy từ đệm service worker thì KHÔNG giữ trong bộ nhớ: có mạng lại, bấm thử lại phải tải mới
+  if (saved === null) FETCH_CACHE.set(url, { ts: Date.now(), data, fetchedAt });
   if (FETCH_CACHE.size > 40) {
     const oldest = [...FETCH_CACHE.entries()].sort((a, b) => a[1].ts - b[1].ts)[0];
     if (oldest) FETCH_CACHE.delete(oldest[0]);
@@ -702,5 +721,7 @@ export async function fetchMountainWeather(
     days,
     modelsCompared: WEATHER_MODELS.map(m => MODEL_LABELS[m]),
     servedAgeMin: getMaxServedAgeMin(),
+    fetchedAt: getServedFreshness().fetchedAt ?? undefined,
+    fromSavedCopy: getServedFreshness().fromCache,
   };
 }

@@ -4,6 +4,7 @@ import { NORTHWEST_PEAKS } from '../constants';
 import { MOUNTAIN_DB } from '../constants/mountains';
 import { ModelSelector } from './ModelSelector';
 import { vnTodayStr, addDaysStr } from '../services/weatherService';
+import { sameSpotName } from '../services/rankingService';
 
 function getDistanceFromLatLonInKm(lat1: number, lon1: number, lat2: number, lon2: number) {
   const R = 6371; // Radius of the earth in km
@@ -35,6 +36,24 @@ interface InputFormProps {
 export function defaultObserverAlt(name: string, altitude: number): number {
   const peak = NORTHWEST_PEAKS.find(p => p.name === name);
   return peak?.standAtTop ? altitude : Math.max(300, altitude - 100);
+}
+
+/**
+ * Điểm có trong thư viện xác thực nhưng thiếu ở danh sách preset - ô "Chọn nhanh" phải có đủ
+ * (g988e: Sìn Hồ, Sì Thâu Chải đứng đầu bảng tuần mà không chọn được ở đây).
+ */
+export function libraryOnlySpots() {
+  return Object.values(MOUNTAIN_DB)
+    .filter(m => !NORTHWEST_PEAKS.some(p => sameSpotName(p.name, m.name)))
+    .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+}
+const LIBRARY_ONLY = libraryOnlySpots();
+
+/** Độ cao đứng khi chọn nhanh: preset theo luật cũ; điểm thư viện thì đứng đúng độ cao đã xác thực. */
+export function quickPickAlt(name: string): number | undefined {
+  const peak = NORTHWEST_PEAKS.find(p => p.name === name);
+  if (peak) return defaultObserverAlt(peak.name, peak.altitude);
+  return Object.values(MOUNTAIN_DB).find(m => m.name === name)?.elevation;
 }
 
 export const InputForm: React.FC<InputFormProps> = ({ onSubmit, isLoading }) => {
@@ -113,12 +132,8 @@ export const InputForm: React.FC<InputFormProps> = ({ onSubmit, isLoading }) => 
   const handlePresetChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const name = e.target.value;
     if (!name) return;
-    const peak = NORTHWEST_PEAKS.find(p => p.name === name);
-    setFormData(prev => ({
-      ...prev,
-      locationName: name,
-      ...(peak ? { observerAlt: defaultObserverAlt(peak.name, peak.altitude) } : {}),
-    }));
+    const alt = quickPickAlt(name);
+    setFormData(prev => ({ ...prev, locationName: name, ...(alt !== undefined ? { observerAlt: alt } : {}) }));
     setSuggestions([]);
   };
 
@@ -175,6 +190,13 @@ export const InputForm: React.FC<InputFormProps> = ({ onSubmit, isLoading }) => 
                         ))}
                         </optgroup>
                     ))}
+                    <optgroup label="--- Điểm khác trong thư viện ---" className="text-slate-400 font-bold bg-slate-900">
+                        {LIBRARY_ONLY.map(m => (
+                            <option key={m.name} value={m.name} className="text-slate-100 font-normal">
+                            {m.name} ({m.elevation}m){m.needsReview ? ' - chưa chắc toạ độ' : ''}
+                            </option>
+                        ))}
+                    </optgroup>
                 </select>
                 <div className="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none text-cyan-600">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>

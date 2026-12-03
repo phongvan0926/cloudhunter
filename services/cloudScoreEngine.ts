@@ -13,6 +13,7 @@
  *    tính từ thung lũng.
  *  - Độ cao gần đúng các mực áp suất: 925hPa≈760m, 850hPa≈1500m, 700hPa≈3100m (ASL).
  */
+import { viLabel } from './viLabels';
 import { capWatchOf } from './capWatch';
 import {
   DailyForecast, DataQuality, StatusCode, SunTimes, TechnicalIndices, TerrainPoint,
@@ -1247,7 +1248,7 @@ export function computeDayForecast(day: DayData, ctx: DayContext): EngineDayOutp
 function buildFallbackAnalysis(
   status: StatusCode, m: DayModelData, invStrength: string, ctx: DayContext
 ): { general: string; cloud_behavior: string; topography_effect: string; risk_factors?: string } {
-  const general = `Rạng sáng: thung lũng ${m.t_valley_dawn}°C (điểm sương ${m.td_valley_dawn}°C), mây tầng thấp ${m.cloud_low_dawn}%, gió 850hPa ${m.wind850_dawn_max}km/h, nghịch nhiệt ${invStrength}.`;
+  const general = `Rạng sáng: thung lũng ${m.t_valley_dawn}°C (điểm sương ${m.td_valley_dawn}°C), mây tầng thấp ${m.cloud_low_dawn}%, gió 850hPa ${m.wind850_dawn_max}km/h, nghịch nhiệt ${viLabel('inversion', invStrength).toLowerCase()}.`;
   const behavior: Record<StatusCode, string> = {
     STATIC: 'Thảm mây nằm im trong thung lũng nhờ nghịch nhiệt và gió lặng — dạng biển mây đẹp và bền nhất.',
     FLOWING: 'Mây bị gió đẩy chảy thành luồng qua các khe núi — chuyển động đẹp cho ảnh phơi sáng.',

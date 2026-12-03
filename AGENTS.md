@@ -193,6 +193,15 @@ GIỮ luật vệ tinh cũ theo đăng ký. Đọc số theo từng nguồn, đ�
 (hồ sơ -> DEM seed, ghi `valleySrc`; sửa toạ độ thì chạy lại `export-spots.ts`), khung 07:00/07:30 chỉ nằm ở `lateFrames`.
 Thiếu độ cao thì báo lỗi, không gán 1200/1500.
 
+Đợt soát app như người đi phượt dùng điện thoại 390px, mạng chậm (04/12/2026, phiếu g988e; chỉ phần hiển thị, không đổi điểm/ngưỡng/cờ):
+(1) `handleInputSubmit` PHẢI `await runAnalysis` (thiếu thì `finally` tắt cờ đang tải sau 0,2 giây); `components/LoadingToast.tsx` báo đang tải ở đáy màn hình.
+(2) Trình duyệt không cho đọc header `Date` của Open-Meteo nên cảnh báo dữ liệu cũ trước đây không bao giờ hiện. Nay service worker đóng
+`x-ch-fetched-at` vào bản cất đệm (`stampCachedForecast` trong vite.config.ts: bị chép nguyên văn vào sw.js nên phải tự đứng một mình, và tự chặn
+phản hồi khác 200); `services/freshness.ts` đọc; trang kết quả luôn ghi giờ tải, bảng xếp hạng/cung đường báo vàng khi dựng từ bản đã lưu và
+không cất bảng đó vào bộ đệm 30 phút/lịch sử. (3) `services/errorText.ts`: 429 theo ngày/giờ/phút và mất mạng nói bằng tiếng Việt, chỉ tự thử lại
+khi 429 theo phút, có nút "Thử lại"; câu `throw` giữ nguyên cho script đọc. (4) Ô "Chọn nhanh" thêm nhóm điểm thư viện thiếu preset.
+(5) `services/viLabels.ts` đổi mã tiếng Anh ra tiếng Việt khi hiển thị (kể cả chữ "nghịch nhiệt ..." trong lời chiến thuật của engine). Test `tests/ui-fixes.test.ts`.
+
 ## 🛠️ Quy tắc dev
 
 1. **Mọi call AI qua `executeWithFallback`** — không gọi `ai.models.generateContent` trực tiếp.
@@ -268,7 +277,7 @@ Thiếu độ cao thì báo lỗi, không gán 1200/1500.
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 336 test (luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 354 test (soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 

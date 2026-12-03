@@ -9,6 +9,8 @@ import { SnapshotHistory } from './components/SnapshotHistory';
 import { VerificationPanel } from './components/VerificationPanel';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { UpdateBanner } from './components/UpdateBanner';
+import { LoadingToast } from './components/LoadingToast';
+import { friendlyError } from './services/errorText';
 import { CloudAnalysis, WeatherInput, LocationAnalysis } from './types';
 import { listRuns, loadRun, saveRun } from './services/historyService';
 import { vnTodayStr, addDaysStr } from './services/weatherService';
@@ -49,6 +51,10 @@ const App: React.FC = () => {
   const [locationAnalysis, setLocationAnalysis] = useState<LocationAnalysis | null>(null);
   const [pendingInput, setPendingInput] = useState<WeatherInput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [loadingSpot, setLoadingSpot] = useState('');
+  const retryRef = React.useRef<(() => void) | null>(null);
+  const errorRef = React.useRef<HTMLDivElement>(null);
+  const autoRetryRef = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined); // hẹn tự thử lại khi 429 theo phút
   const [error, setError] = useState<string | null>(null);
   const [errorNeedsKey, setErrorNeedsKey] = useState(false); // chỉ hiện nút "Cấu hình Key" khi ĐÚNG là lỗi key
   const [isApiKeyModalOpen, setIsApiKeyModalOpen] = useState(false);
@@ -58,6 +64,9 @@ const App: React.FC = () => {
   const [showSnaps, setShowSnaps] = useState(false);
   const [showRoute, setShowRoute] = useState(false);
   const [verifyTarget, setVerifyTarget] = useState<CloudAnalysis | null>(null);
+
+  // Lỗi hiện ở đầu trang: người đang cuộn giữa bảng xếp hạng phải thấy nó
+  React.useEffect(() => { if (error) errorRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, [error]);
 
   // Mở app bằng link chia sẻ → chạy thẳng phân tích điểm đó
   React.useEffect(() => {
@@ -72,12 +81,14 @@ const App: React.FC = () => {
   };
 
   const handleInputSubmit = async (data: WeatherInput, autoConfirm = false) => {
+    clearTimeout(autoRetryRef.current);
+    setLoadingSpot(data.locationName);
+    retryRef.current = () => { handleInputSubmit(data, autoConfirm); };
     setIsLoading(true);
     setError(null);
     try {
       const { analyzeLocation } = await import('./services/geminiService');
       const locAnalysis = await analyzeLocation(data.locationName, data.model);
-      setLocationAnalysis(locAnalysis);
       // Kẹp độ cao đứng theo núi THẬT: slider mặc định 2200m từng cao hơn cả đỉnh
       // (vd Bà Đen 986m) → ΔH sai toàn bộ. Vượt đỉnh thì hạ về vị trí gợi ý/đỉnh.
       const peak = locAnalysis.estimated_elevation;
@@ -91,10 +102,11 @@ const App: React.FC = () => {
       // Điểm chọn từ THƯ VIỆN ĐÃ XÁC THỰC (vd bấm từ bảng xếp hạng): tọa độ đã chắc chắn,
       // màn "Xác nhận địa điểm" chỉ là thuế 1 chạm → chạy thẳng phân tích
       if (autoConfirm && locAnalysis.source === 'DB') {
-        setIsLoading(false);
-        runAnalysis(confirmed);
+        // PHẢI await: thiếu thì `finally` bên dưới tắt cờ đang tải ngay, màn hình đứng im 7-9 giây (g988e)
+        await runAnalysis(confirmed);
         return;
       }
+      setLocationAnalysis(locAnalysis);
     } catch (err: any) {
       const msg = err?.message || String(err);
       if (msg.includes('403') || msg.includes('leaked') || msg.includes('Xác thực thất bại')) {
@@ -104,7 +116,7 @@ const App: React.FC = () => {
         setError(msg); // lỗi trung thực từ bộ phân giải địa danh — hiển thị nguyên văn
         setErrorNeedsKey(false);
       } else {
-        setError(`Không thể nhận diện địa điểm: ${msg}`);
+        setError(`Không thể nhận diện địa điểm: ${friendlyError(msg)?.text ?? msg}`);
         setErrorNeedsKey(false);
       }
       console.error(err);
@@ -114,6 +126,9 @@ const App: React.FC = () => {
   };
 
   const runAnalysis = async (input: WeatherInput, isRetry = false) => {
+    clearTimeout(autoRetryRef.current); // người dùng bấm sớm thì bỏ lượt hẹn
+    setLoadingSpot(input.locationName);
+    retryRef.current = () => { runAnalysis(input); };
     setIsLoading(true);
     setError(null);
     try {
@@ -132,11 +147,12 @@ const App: React.FC = () => {
     } catch (err: any) {
       const msg = err?.message || String(err);
       const lower = msg.toLowerCase();
-      if (lower.includes('429') && !isRetry) {
+      const friendly = friendlyError(msg);
+      if (friendly?.autoRetry && !isRetry) {
         // Open-Meteo giới hạn tần suất — tự thử lại 1 lần thay vì chết với lỗi thô (audit vòng 2)
-        setError('⏳ Open-Meteo đang giới hạn tần suất — app tự thử lại sau 30 giây, bạn không cần làm gì...');
+        setError('⏳ Open-Meteo đang giới hạn số lần gọi - app tự thử lại sau 30 giây, bạn không cần làm gì...');
         setErrorNeedsKey(false);
-        setTimeout(() => { runAnalysis(input, true); }, 30000);
+        autoRetryRef.current = setTimeout(() => { runAnalysis(input, true); }, 30000);
         return; // giữ isLoading? không — nhả nút để user có thể tự bấm sớm hơn
       }
       if (msg.includes('403') && !lower.includes('open-meteo')) {
@@ -145,6 +161,9 @@ const App: React.FC = () => {
       } else if (lower.includes('leaked') || msg.includes('Xác thực thất bại')) {
         setError("⚠️ API Key Gemini không hợp lệ hoặc đã bị vô hiệu hóa. Nhấp nút bên dưới để nhập API Key cá nhân.");
         setErrorNeedsKey(true);
+      } else if (friendly) {
+        setError(`Không lấy được dữ liệu khí tượng. ${friendly.text} App không hiển thị số liệu bịa thay thế.`);
+        setErrorNeedsKey(false);
       } else if (lower.includes('open-meteo') || lower.includes('elevation') || lower.includes('http')) {
         setError(`Không lấy được dữ liệu khí tượng (${msg}). Kiểm tra kết nối mạng rồi thử lại — app không hiển thị số liệu bịa thay thế.`);
         setErrorNeedsKey(false);
@@ -169,6 +188,8 @@ const App: React.FC = () => {
   };
 
   const handleReset = () => {
+    clearTimeout(autoRetryRef.current);
+    retryRef.current = null;
     try { window.history.replaceState(null, '', window.location.pathname); } catch { /* bỏ qua */ }
     setAnalysis(null);
     setLocationAnalysis(null);
@@ -189,8 +210,16 @@ const App: React.FC = () => {
         
         <main className="transition-all duration-500 ease-in-out">
           {error && (
-            <div className="max-w-2xl mx-auto bg-red-900/40 border border-red-500 text-red-200 p-5 rounded-2xl mb-6 text-center shadow-xl space-y-3">
+            <div ref={errorRef} role="alert" className="max-w-2xl mx-auto bg-red-900/40 border border-red-500 text-red-200 p-5 rounded-2xl mb-6 text-center shadow-xl space-y-3">
               <p className="font-semibold text-sm leading-relaxed">{error}</p>
+              {!errorNeedsKey && !isLoading && retryRef.current && (
+                <button
+                  onClick={() => retryRef.current?.()}
+                  className="min-h-11 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-500"
+                >
+                  🔄 Thử lại
+                </button>
+              )}
               {errorNeedsKey && (
                 <button
                   onClick={() => setIsApiKeyModalOpen(true)}
@@ -378,6 +407,8 @@ const App: React.FC = () => {
           </p>
         </footer>
       </div>
+
+      <LoadingToast spot={isLoading ? loadingSpot : null} />
 
       <ApiKeyModal
         isOpen={isApiKeyModalOpen}

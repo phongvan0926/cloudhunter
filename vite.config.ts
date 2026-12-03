@@ -18,6 +18,21 @@ function copyVercelJson(): Plugin {
   };
 }
 
+/**
+ * Đóng giờ tải vào RIÊNG bản cất đệm (g988e): trang đọc header này để biết đang xem bản đã lưu.
+ * Hàm bị chép nguyên văn vào sw.js nên phải tự đứng một mình, không tham chiếu gì bên ngoài.
+ * Tên header = FETCHED_AT_HEADER (services/freshness.ts), test so hai nơi.
+ * Plugin có `cacheWillUpdate` thay luật mặc định của NetworkFirst, nên phải tự chặn phản hồi lỗi.
+ */
+export const stampCachedForecast = async ({ response }: { response: Response }) => {
+  if (response.status !== 200) return null;
+  const headers = new Headers(response.headers);
+  headers.set('x-ch-fetched-at', String(Date.now()));
+  headers.set('access-control-expose-headers', 'x-ch-fetched-at');
+  headers.set('access-control-allow-origin', '*');
+  return new Response(await response.blob(), { status: 200, headers });
+};
+
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, '.', '');
     // Vercel serve ở gốc domain (base '/'); chỉ GitHub Pages cần '/cloudhunter/'.
@@ -73,6 +88,7 @@ export default defineConfig(({ mode }) => {
                   cacheName: 'open-meteo',
                   networkTimeoutSeconds: 8,
                   expiration: { maxEntries: 60, maxAgeSeconds: 12 * 3600 },
+                  plugins: [{ cacheWillUpdate: stampCachedForecast }],
                 },
               },
               {

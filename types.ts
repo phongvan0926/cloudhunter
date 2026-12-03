@@ -192,6 +192,8 @@ export interface CloudAnalysis {
   aiNarrative?: boolean;   // false = AI không phản hồi, phần lời bình là văn bản do engine sinh
   engineVersion?: string;
   dataAgeMinutes?: number; // tuổi dữ liệu khí tượng lúc phân tích — >90' hiện cảnh báo stale (offline/SW cache)
+  dataFetchedAt?: number;      // giờ tải số liệu dự báo (ms) - g988e
+  dataFromSavedCopy?: boolean; // số liệu lấy từ bản đã lưu trong máy vì mạng mất/chậm - g988e
 }
 
 export interface PeakPreset {
