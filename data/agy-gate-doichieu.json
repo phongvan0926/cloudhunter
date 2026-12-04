@@ -1,47 +1,47 @@
 {
  "moiNhat": {
-  "ngay": "2026-12-03",
+  "ngay": "2026-12-04",
   "engine": "engine-2.8.3",
   "hanhDong": "khoa",
   "duDieuKienCham": true,
   "vt": {
-   "n": 272,
-   "ngay": 10,
-   "baoDung": 3,
-   "botSot": 36,
-   "baoNham": 30,
-   "dungKhong": 203
+   "n": 318,
+   "ngay": 12,
+   "baoDung": 6,
+   "botSot": 45,
+   "baoNham": 36,
+   "dungKhong": 231
   },
   "field": {
-   "n": 33,
-   "ngay": 11,
-   "baoDung": 4,
-   "botSot": 22,
+   "n": 35,
+   "ngay": 12,
+   "baoDung": 5,
+   "botSot": 23,
    "baoNham": 0,
    "dungKhong": 7
   },
   "nguoiDi": {
-   "n": 26,
+   "n": 27,
    "ngay": 7,
-   "baoDung": 4,
+   "baoDung": 5,
    "botSot": 20,
    "baoNham": 0,
    "dungKhong": 2
   },
   "congG": {
-   "lossFA_vt": 26.7,
-   "lossTP_vt": 33.3,
+   "lossFA_vt": 27.8,
+   "lossTP_vt": 16.7,
    "lossFA_field": null,
-   "lossTP_field": 0,
+   "lossTP_field": 20,
    "thieuDuLieuCong_vt": 0,
-   "p5LossFA": 0,
-   "p5Hieu": -100,
+   "p5LossFA": 13.6,
+   "p5Hieu": -38.5,
    "K": {
     "K1": "CHUA_DU",
     "K2": "TRUOT",
     "K3": "CHUA_DU",
-    "K4": "DAT",
-    "K5": "DAT",
+    "K4": "TRUOT",
+    "K5": "TRUOT",
     "K6": "CHUA_DU"
    },
    "ketLuan": "KHONG_GIU"
@@ -576,6 +576,54 @@
      "K3": "CHUA_DU",
      "K4": "DAT",
      "K5": "DAT",
+     "K6": "CHUA_DU"
+    },
+    "ketLuan": "KHONG_GIU"
+   }
+  },
+  {
+   "ngay": "2026-12-04",
+   "engine": "engine-2.8.3",
+   "hanhDong": "khoa",
+   "duDieuKienCham": true,
+   "vt": {
+    "n": 318,
+    "ngay": 12,
+    "baoDung": 6,
+    "botSot": 45,
+    "baoNham": 36,
+    "dungKhong": 231
+   },
+   "field": {
+    "n": 35,
+    "ngay": 12,
+    "baoDung": 5,
+    "botSot": 23,
+    "baoNham": 0,
+    "dungKhong": 7
+   },
+   "nguoiDi": {
+    "n": 27,
+    "ngay": 7,
+    "baoDung": 5,
+    "botSot": 20,
+    "baoNham": 0,
+    "dungKhong": 2
+   },
+   "congG": {
+    "lossFA_vt": 27.8,
+    "lossTP_vt": 16.7,
+    "lossFA_field": null,
+    "lossTP_field": 20,
+    "thieuDuLieuCong_vt": 0,
+    "p5LossFA": 13.6,
+    "p5Hieu": -38.5,
+    "K": {
+     "K1": "CHUA_DU",
+     "K2": "TRUOT",
+     "K3": "CHUA_DU",
+     "K4": "TRUOT",
+     "K5": "TRUOT",
      "K6": "CHUA_DU"
     },
     "ketLuan": "KHONG_GIU"
