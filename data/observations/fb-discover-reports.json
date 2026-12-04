@@ -117,6 +117,28 @@
   ]
  },
  {
+  "id": "2026-12-03-CAU_DAT-fbd",
+  "spotKey": "CAU_DAT",
+  "locationName": "Đồi chè Cầu Đất (Đà Lạt)",
+  "date": "2026-12-03",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.72,
+  "needsReview": true,
+  "firstPostAt": "2026-12-03T20:00:56+07:00",
+  "evidence": [
+   {
+    "postedAt": "2026-12-03T20:00:56+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "GAN",
+    "text": "03/12/2026 (chữ trên video); ĐÓN NHỮNG BIỂN MÂY CUỐI NĂM",
+    "caps": []
+   }
+  ]
+ },
+ {
   "id": "2026-11-23-DEO_KHAU_PHA-fbd",
   "spotKey": "DEO_KHAU_PHA",
   "locationName": "Đèo Khau Phạ",
@@ -244,6 +266,30 @@
     "stamp": "06:18",
     "text": "Lại là Bình minh trên biển Mây sáng sớm nay 03/12/2026",
     "caps": []
+   }
+  ]
+ },
+ {
+  "id": "2026-12-03-DOI_BO_SAPA-fbd",
+  "spotKey": "DOI_BO_SAPA",
+  "locationName": "Đồi Bò Sa Pa",
+  "date": "2026-12-03",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.5,
+  "firstPostAt": "2026-12-03T20:26:29+07:00",
+  "evidence": [
+   {
+    "postedAt": "2026-12-03T20:26:29+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "Biển mây và bình minh lại oà về Đồi Bò sáng nay ngày 3/12",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
    }
   ]
  },
@@ -397,6 +443,38 @@
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-04-FANSIPAN-fbd",
+  "spotKey": "FANSIPAN",
+  "locationName": "Fansipan (Nóc nhà Đông Dương)",
+  "date": "2026-12-04",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THIN",
+  "timeOfDay": "DAWN",
+  "observedAt": "08:16",
+  "confidence": 0.95,
+  "firstPostAt": "2026-12-04T08:16:51+07:00",
+  "evidence": [
+   {
+    "postedAt": "2026-12-04T08:16:51+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "text": "Đỉnh Fansipan hiện tại nắng đẹp, có biển mây, nhiệt độ 9*C",
+    "caps": []
+   },
+   {
+    "postedAt": "2026-12-04T08:47:21+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "08:16",
+    "text": "Đỉnh Fansipan thứ 6 ngày 4/12/2026 trời nắng, biển mây đẹp",
+    "caps": []
    }
   ]
  },
@@ -1101,6 +1179,17 @@
     "dateEvidence": "CHU_HOM_NAY",
     "match": "GAN",
     "text": "Biển mây và thác mây tại Đỉnh Gió Tà Xùa sáng ngày 03/12/2026",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postedAt": "2026-12-03T21:06:36+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Biển mây tà xùa ngày 3/12",
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
