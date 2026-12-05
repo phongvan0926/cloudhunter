@@ -251,6 +251,8 @@ Dự báo chỉ mang tính tham khảo — luôn quan sát thời tiết thực 
 
 **Giả thuyết M "hôm trước mưa cả ngày => sáng sau biển mây diện rộng"** (02/12/2026, `scripts/rain-day-before-study.py`, đăng ký trước): BỊ BÁC. Mô hình ECMWF có "mưa >= 6 giờ ban ngày" vào 44/62 ngày mùa mây nên không phân biệt được; ngày có >= 3 điểm biển mây chiếm 9% khi bật so với 39% khi tắt. Sáng 02/12 app sót Tà Xùa và Fansipan vì cổng FOG/gió, không vì thiếu dấu hiệu (mặt mây mô hình nằm dưới chỗ đứng ở cả hai nơi). Giả thuyết N (tầng thấp bão hoà + tầng giữa quang) chấm ngoài mẫu một lần 15/01/2027.
 
+**Ngày diện rộng giống sáng 05/12** (05/12/2026, phiếu g737d, `scripts/analog-g737d/`, `scripts/analog-truth-g737d.py`, báo cáo `tep-gui/20261205-bien-may-dien-rong.md`): kiểu 'hồi ẩm sau gió mùa, nắp khô ấm gió tây' (tầng thấp bão hoà, RH700 khô, khí áp tụt); ngày giống nhất 16/11, 03/12, 25/10, 02/12. Giả thuyết H (mây thấp đêm 4 ô núi >= 45% và RH700 < 50%) đăng ký trước, chấm ngoài mẫu một lần 15/02/2027. Engine không đổi.
+
 **Xem lại lịch sử:** "Lần tra gần đây" giữ 10 lần phân tích (trước là 5); bảng "Đêm nay đi đâu săn mây?" tự lưu một bản mỗi ngày rạng sáng, 14 ngày gần nhất, mở lại trong mục "🗂️ Bảng đã lưu" (không gọi API, không tính lại). Hết chỗ localStorage thì tự bỏ bản cũ nhất. Lưu trên máy người dùng, không đồng bộ giữa máy.
 
 - **Vòng đối chiếu cổng agy tự động (g2448)**: timer đêm đo, ghi `data/agy-gate-doichieu.md`, bật/tắt cờ `data/agy-gate-flag.json` theo tiêu chí đăng ký trước (xem AGENTS.md).

@@ -152,6 +152,8 @@ Vòng TỰ ĐO / BẬT CỜ / TỰ LÙI cho cổng bóng (19/11/2026, phiếu g2
 
 Giả thuyết M "mưa cả ngày hôm trước => sáng sau biển mây diện rộng" (02/12/2026, phiếu g2598) ĐÃ BỊ BÁC: ECMWF báo mưa >= 6 giờ ban ngày ở >= 2/4 cụm vào 44/62 ngày mùa mây, ngày diện rộng khi bật 9% so với 39% khi tắt (ngược chiều); bản Hà Nội 19% so với 17%. Đừng thử lại cùng luật. Giả thuyết N (tầng thấp bão hoà + tầng giữa quang) chỉ chấm ngoài mẫu từ 03/12, một lần 15/01/2027. `scripts/rain-day-before-study.py`, chi tiết `NHAT-KY-HIEU-CHINH.md` 02/12.
 
+**Ngày diện rộng giống sáng 05/12** (05/12/2026, phiếu g737d, `scripts/analog-g737d/`, `scripts/analog-truth-g737d.py`, báo cáo `tep-gui/20261205-bien-may-dien-rong.md`): kiểu 'hồi ẩm sau gió mùa, nắp khô ấm gió tây' (tầng thấp bão hoà, RH700 khô, khí áp tụt); ngày giống nhất 16/11, 03/12, 25/10, 02/12. Giả thuyết H (mây thấp đêm 4 ô núi >= 45% và RH700 < 50%) đăng ký trước, chấm ngoài mẫu một lần 15/02/2027. Engine không đổi.
+
 Đợt "cổng gió tách tầng" (28/11/2026, phiếu gb6fe, VIỆC 3 ý 2): luật H (gió trong lớp mây thay gió 850 khi lớp mặt mây -> 850 có Ri khối >= 0,25) ĐÃ BỊ BÁC sau phản biện dù qua 3 tiêu chí hình thức: lợi chính danh 1 ca người đi, 25 ca vệ tinh nhầm thêm, Ri khối lớp dày quá dễ dãi, lỡ gộp cả việc bỏ nhánh gió đỉnh cao. Còn lại: `decoupledCloudWind` sinh dòng cảnh báo "gió 850 trên nắp, có thể tan sớm, lên trước 8h" (không đổi điểm/trạng thái/đáng đi); cờ `windDecouple` (mặc định tắt) + `scripts/ab-winddecouple.ts` chỉ để đo. Biến thể H' (NHAT-KY 28/11) chỉ được chấm trên nhãn MỚI.
 
 Đợt "dự báo tại điểm thung lũng" (19/11/2026, ý b skyradar): luật "điểm DEM thấp nhất trong 20 km" ĐÃ BỊ BÁC (báo nhầm 419 -> 612,

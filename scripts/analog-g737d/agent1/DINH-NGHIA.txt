@@ -1,0 +1,23 @@
+Dinh nghia "ngay tuong tu" (viet truoc khi xep hang, 05/12/2026)
+Thoi diem: ngay d, gia tri trung binh 03-06h VN (rang sang). Diem nui M = SAPA, MU_CANG_CHAI, MOC_CHAU, HA_GIANG; diem thap L = HA_NOI, LANG_SON; tat ca A = 6 diem.
+Nhom A - cau truc thang dung (co che nap):
+ f1 RH850 tb M (w2)   am lop ~1500 m
+ f2 RH700 tb A (w2)   kho tang ~3100 m (Fansipan tren may)
+ f3 T850-T700 tb {MOC_CHAU,HA_GIANG,HA_NOI,LANG_SON} (w1.5) do on dinh lop 1500-3100 m (nho = nghich nhiet/dang nhiet)
+ f4 T925-T850 tb L (w1) on dinh lop thap
+ f5 may thap 00-06h tb M (w1)
+ f6 RH925 tb L (w1) lop bien am o dong bang
+Nhom B - kieu synop:
+ f7 MSLP LANG_SON 06h (w1); f8 dP24 LANG_SON (w1)
+ f9,f10 u,v gio 850 LANG_SON (w0.5 moi cai)
+ f11,f12 u,v gio 700 tb A (w1, w0.5)
+ f13 T850 tb A (w0.5); f14 RH500 tb A (w0.5)
+Nhom C - chuoi truoc d-3..d-1:
+ f15 log1p(mua 72h truoc 06h ngay d) tb M (w1)
+ f16 RH850 tb M luc 06h cua d-3..d-1 (w1)
+ f17 RH700 tb A luc 06h cua d-3..d-1 (w0.5)
+ f18 T850(d) - T850(d-3) tb A (w1) binh luu nong/lanh
+ f19 max dP24 LANG_SON trong d-8..d-1 (w1) dau vet dot gio mua gan nhat
+Chuan hoa z-score tren moi ngay 20/08-05/12. Khoang cach = sqrt(sum w*dz^2 / sum w).
+Bien the V2 ("co che"): chi f1-f6 + f14 + f18 (bo ap, gio, nhiet tuyet doi, mua).
+Kieu thoi tiet: k-means k=6 tren z cua f1-f19 (co trong so), ten kieu dat sau khi xem trung tam cum.
