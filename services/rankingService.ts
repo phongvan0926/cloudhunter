@@ -21,8 +21,7 @@ import { MOUNTAIN_DB } from '../constants/mountains';
 import { NORTHWEST_PEAKS } from '../constants';
 import {
   addDaysStr, aggregateDayModel, makeHourlyBlock, WeatherModelId, HOURLY_VARS, type DayModelData,
-  getCachedValley, setCachedValley,
-} from './weatherService';
+  getCachedValley, setCachedValley, fetchWithin } from './weatherService';
 import { scoreOneModel, combineModels, isWorthGoing, climateRegion, ENGINE_VERSION } from './cloudScoreEngine';
 import { StatusCode } from '../types';
 
@@ -62,22 +61,23 @@ export interface SpotRank {
 const SAVED_COPY = new WeakMap<object, number>();
 export function savedCopyAt(result: object): number | null { return SAVED_COPY.get(result) ?? null; }
 
+const BULK_TIMEOUT_MS = 60_000; // gói xếp hạng cả thư viện nặng hơn tra một điểm
 async function fetchJson(url: string): Promise<any> {
-  let res: Response;
-  try { res = await fetch(url); } catch (e: any) {
+  let res: Response, text: string;
+  try { ({ res, body: text } = await fetchWithin(url, BULK_TIMEOUT_MS, 1, r => r.text())); } catch (e: any) {
     // 13/11/2026: chỉ thấy "fetch failed" nên không biết DNS/TLS/hết giờ; kèm nguyên nhân gốc để chẩn đoán.
     const c = e?.cause; const why = c ? ` (${c.code || c.name || ''} ${c.message || ''})`.replace(/\s+/g, ' ') : '';
     throw new Error(`${e?.message || 'fetch lỗi'} khi gọi ${new URL(url).hostname}${why}`);
   }
   if (!res.ok) {
     // 04/12/2026: kèm lý do Open-Meteo ghi trong thân (429 theo phút, theo giờ hay theo ngày), thiếu thì thôi.
-    const reason = await res.text().then(t => JSON.parse(t)?.reason, () => '').catch(() => '');
+    let reason = '';
+    try { reason = JSON.parse(text)?.reason || ''; } catch { /* thân không phải JSON */ }
     throw new Error(`HTTP ${res.status} từ ${new URL(url).hostname}${reason ? ` (${String(reason).slice(0, 120)})` : ''}`);
   }
   // Đo 08/10/2026: Open-Meteo trả HTTP 200 mà thân là chữ "Unexpected…", res.json() chết với
   // `Unexpected token 'U'` — không ai đọc ra đó là lỗi phía máy chủ, và vòng chụp mất ngày 09/10.
   const saved = cachedStampOf(res);
-  const text = await res.text();
   let data: any;
   try { data = JSON.parse(text); } catch {
     throw new Error(`${new URL(url).hostname} trả HTTP ${res.status} nhưng KHÔNG phải JSON: "${text.slice(0, 80)}"`);

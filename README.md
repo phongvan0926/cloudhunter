@@ -64,6 +64,7 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
   Google Maps** + đối chiếu độ cao DEM — không bao giờ đưa tọa độ đoán vào thư viện.
 - ⚡ **Số liệu hiện ngay, lời bình AI về sau (06/12/2026)**: điểm, trạng thái, cảnh báo hiện sau 2-3 giây; phần lời bình
   ghi "AI đang viết" rồi tự thay vào. Chọn điểm từ "Chọn nhanh" thì chạy thẳng, không qua màn xác nhận.
+- ⏱️ **Không quay vô tận (06/12/2026)**: lượt tải thời tiết im quá 25 giây thì tự gọi lại một lần, vẫn im thì báo lỗi kèm nút "Thử lại".
 - 🔀 **Chọn model AI minh bạch**: dropdown chỉ hiện model phân tích văn bản (lọc model
   tạo ảnh/Live). Mặc định là model **có hạn mức miễn phí mới nhất** key thấy (03/12/2026:
   **Gemini 4 Hydrogen**). Khi quá tải (503) app thử lại model đang chọn một lần sau 4 giây; vẫn lỗi
@@ -162,7 +163,7 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 npm install
 npm run dev      # http://localhost:3000
 npm run lint     # type-check
-npm test         # 369 test: số liệu trước lời bình AI + bố cục trang kết quả trên điện thoại (g52d9) + thẻ biển mây diện rộng + soát app trên điện thoại (g988e) + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
+npm test         # 372 test: trần giờ lượt tải + số liệu trước lời bình AI + bố cục trang kết quả trên điện thoại (g52d9) + thẻ biển mây diện rộng + soát app trên điện thoại (g988e) + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
 npm run build
 
 # công cụ kiểm chứng (gọi API thật, không phải unit test)

@@ -228,7 +228,30 @@ export function getServedFreshness(): { fetchedAt: number | null; fromCache: boo
   return { fetchedAt: oldestFetchedAt, fromCache: servedSavedCopy };
 }
 
-export async function cachedJson(url: string): Promise<any> {
+/**
+ * g2f8e (06/12/2026): trước đây fetch không có trần giờ. Điện thoại treo kết nối lúc người dùng rời tab thì
+ * vòng quay chạy mãi. Quá trần hoặc đứt mạng thì gọi lại (số lần `retries`); lỗi HTTP thì KHÔNG gọi lại.
+ */
+export const DATA_TIMEOUT_MS = 25_000;
+const OPTIONAL_TIMEOUT_MS = 20_000; // ensemble, không khí: hỏng thì bỏ qua, không gọi lại
+export async function fetchWithin<T>(
+  url: string, timeoutMs: number, retries: number, read: (res: Response) => Promise<T>,
+): Promise<{ res: Response; body: T }> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+      return { res, body: await read(res) };   // đọc thân cũng nằm trong trần giờ
+    } catch (e: any) {
+      if (attempt < retries) continue;
+      if (e?.name === 'TimeoutError' || e?.name === 'AbortError') {
+        throw new Error(`${new URL(url).hostname} không trả lời sau ${Math.round(timeoutMs / 1000)} giây`);
+      }
+      throw e;
+    }
+  }
+}
+
+export async function cachedJson(url: string, timeoutMs = DATA_TIMEOUT_MS, retries = 1): Promise<any> {
   // Độ cao địa hình không "cũ đi", chỉ tính tuổi của số liệu thời tiết/không khí
   const track = (fetchedAt: number, saved: boolean) => {
     if (url.includes('/v1/elevation')) return;
@@ -240,15 +263,15 @@ export async function cachedJson(url: string): Promise<any> {
     track(hit.fetchedAt, false);
     return hit.data;
   }
-  const res = await fetch(url);
+  const { res, body: data } = await fetchWithin(url, timeoutMs, retries,
+    r => (r.ok ? r.json() : r.json().catch(() => null)));
   if (!res.ok) {
     // Kèm lý do Open-Meteo ghi trong thân: giới hạn theo ngày khác hẳn theo phút
-    const reason = await res.text().then(t => JSON.parse(t)?.reason).catch(() => '');
+    const reason = data?.reason;
     throw new Error(`HTTP ${res.status} từ ${new URL(url).hostname}${reason ? ` (${String(reason).slice(0, 120)})` : ''}`);
   }
   const saved = cachedStampOf(res);
   const fetchedAt = saved ?? Date.now();
-  const data = await res.json();
   track(fetchedAt, saved !== null);
   // Bản lấy từ đệm service worker thì KHÔNG giữ trong bộ nhớ: có mạng lại, bấm thử lại phải tải mới
   if (saved === null) FETCH_CACHE.set(url, { ts: Date.now(), data, fetchedAt });
@@ -507,7 +530,7 @@ export async function fetchEnsembleDays(
     `https://ensemble-api.open-meteo.com/v1/ensemble?latitude=${lat}&longitude=${lon}` +
     `&elevation=${Math.round(valleyElev)}&hourly=cloud_cover_low,precipitation` +
     `&models=ecmwf_ifs025&start_date=${startStr}&end_date=${endStr}&timezone=Asia%2FBangkok`;
-  const data = await cachedJson(url);
+  const data = await cachedJson(url, OPTIONAL_TIMEOUT_MS, 0);
   const hourly = data?.hourly;
   const time: string[] = hourly?.time || [];
   // control (không hậu tố) + member01..member50
@@ -556,7 +579,7 @@ export async function fetchAirQualityDays(
   const url =
     `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}` +
     `&hourly=aerosol_optical_depth,pm2_5&start_date=${startStr}&end_date=${endStr}&timezone=Asia%2FBangkok`;
-  const data = await cachedJson(url);
+  const data = await cachedJson(url, OPTIONAL_TIMEOUT_MS, 0);
   const time: string[] = data?.hourly?.time || [];
   const aodArr = data?.hourly?.aerosol_optical_depth;
   const pmArr = data?.hourly?.pm2_5;
