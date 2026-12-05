@@ -152,3 +152,27 @@ describe('5. nhãn tiếng Anh đổi ra tiếng Việt khi hiển thị', () =>
     expect(viLabel('level', undefined)).toBe('-');
   });
 });
+
+// Phiếu g52d9 (05/12/2026): ở điện thoại trang kết quả từng lồng 3 lớp khung (thẻ tổng quan > mặt cắt địa hình
+// > ô con), chữ cách mép màn hình 64px và hai viền chạy song song. Ở dưới md, phần chiến thuật và mặt cắt địa hình
+// chỉ ngăn bằng đường kẻ trên; khung/nền/bo góc chỉ bật từ md trở lên. Đo thật bằng Chromium 390px trong phiếu.
+describe('g52d9. trang kết quả ở điện thoại không lồng khung', () => {
+  const src = readFileSync(resolve(__dirname, '../components/AnalysisResult.tsx'), 'utf8');
+  const classOf = (testid: string) => {
+    const m = src.match(new RegExp(`data-testid="${testid}"[^>]*?className="([^"]+)"`));
+    if (!m) throw new Error(`không thấy data-testid="${testid}" (đổi tên thì sửa phép kiểm)`);
+    return m[1].split(/\s+/);
+  };
+  for (const id of ['terrain-section', 'strategy-section']) {
+    it(`${id}: dưới md không có khung, nền, bo góc, đệm 4 phía`, () => {
+      const base = classOf(id).filter(c => !c.includes(':'));
+      expect(base).toContain('border-t');
+      const boxy = base.filter(c => /^(border|rounded(-|$)|bg-|p-\d|px-\d|shadow)/.test(c) && c !== 'border-t' && !c.startsWith('border-slate'));
+      expect(boxy).toEqual([]);
+    });
+  }
+  it('thẻ tổng quan đệm 16px ở điện thoại', () => {
+    const m = src.match(/id="ch-share-card" className="([^"]+)"/);
+    expect(m && m[1].split(/\s+/)).toContain('p-4');
+  });
+});

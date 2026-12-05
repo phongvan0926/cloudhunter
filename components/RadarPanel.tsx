@@ -66,7 +66,7 @@ export const RadarPanel: React.FC<Props> = ({ lat, lon }) => {
       <summary className="cursor-pointer select-none px-4 py-3 min-h-11 flex items-center gap-2 text-sm font-bold text-sky-300 hover:bg-slate-800/60 transition-colors">
         <span>🌧️</span>
         <span>Radar mưa quanh điểm (RainViewer · 10 trạm radar VN)</span>
-        <span className="ml-auto text-slate-500 text-xs group-open:hidden">mở ▾</span>
+        <span className="ml-auto shrink-0 whitespace-nowrap text-slate-500 text-xs group-open:hidden">mở ▾</span>
       </summary>
       <div className="px-4 pb-4 space-y-3">
         <p className="text-xs text-slate-400 leading-relaxed">

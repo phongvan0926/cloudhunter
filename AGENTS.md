@@ -211,6 +211,11 @@ luôn giữ nhãn "Thử nghiệm", sáng xa hơn `WIDE_SEA_FAR_DAYS` vẽ nét 
 (test chặn engine/ranking đọc cờ), không đổi ngưỡng trước khi chấm 15/02/2027. Bản chụp tối ghi thêm `wideSea` (lỗi thì ghi `error`, không hỏng bản chụp).
 Luật bố cục trang chủ (đo ở 390px, trước 1.847px sau ~1.150px): đầu trang một hàng; một nút chính "Đêm nay" + ba nút phụ một hàng; phần ít dùng
 nằm trong `<details>` (form: độ cao đứng + mô hình AI). Thêm tính năng mới thì đừng thêm nút lớn full-width nữa.
+Luật bố cục trang KẾT QUẢ ở điện thoại (05/12/2026, phiếu g52d9; đo Chromium 390px, Đỉnh Pha Luông: trang 5.584px -> 4.832px, chữ cách mép 64px -> 32px):
+tối đa HAI lớp khung (thẻ ngoài + ô con). Trong thẻ tổng quan `#ch-share-card`, phần chiến thuật (`strategy-section`) và mặt cắt địa hình
+(`terrain-section`) dưới md chỉ ngăn bằng `border-t`, khung/nền/bo góc chỉ bật từ `md:` (test `tests/ui-fixes.test.ts` mục g52d9). Thẻ đệm `p-4` ở
+điện thoại; nhãn nhỏ một hàng; ba nút xuất là lưới 3 cột đều; vị trí đứng lưới 2 cột (tên rồi độ cao, không cắt chữ); thẻ ngày ở điện thoại không lặp
+lại ngày + điểm đã có ở dòng tóm tắt; lưới chỉ số lẻ thì ô cuối kéo hết hàng. Không đổi số/điểm/trạng thái.
 
 ## 🛠️ Quy tắc dev
 
@@ -287,7 +292,7 @@ nằm trong `<details>` (form: độ cao đứng + mô hình AI). Thêm tính n�
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 362 test (thẻ biển mây diện rộng + soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 365 test (bố cục trang kết quả trên điện thoại g52d9 + thẻ biển mây diện rộng + soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 

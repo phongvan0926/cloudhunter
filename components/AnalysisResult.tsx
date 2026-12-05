@@ -62,14 +62,14 @@ const TerrainVisualizer: React.FC<{
   pathD += ` L ${getX(points.length - 1)} ${height} Z`;
 
   return (
-    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-700 rounded-3xl p-6 mt-6 shadow-2xl overflow-hidden relative group">
+    <div data-testid="terrain-section" className="relative group overflow-hidden mt-5 pt-5 border-t border-slate-700/60 md:mt-6 md:p-6 md:border md:border-slate-700 md:rounded-3xl md:bg-slate-900/60 md:shadow-2xl">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-full bg-cyan-900/10 blur-[100px] pointer-events-none"></div>
 
-        <div className="relative z-10 flex flex-col md:flex-row md:justify-between md:items-start mb-6 gap-6">
+        <div className="relative z-10 flex flex-col md:flex-row md:justify-between md:items-start mb-4 md:mb-6 gap-3 md:gap-6">
              <div>
-                <h3 className="text-cyan-400 font-extrabold text-lg uppercase flex items-center tracking-wide">
-                    <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.806-.982l-4.661-2.51m-4.661 2.51l-4.661 2.51m16.5 16.5L12 14.272l-7.5 7.732" /></svg>
-                    Mặt cắt Địa hình Tương tác (Interactive Elevation Profile)
+                <h3 className="text-cyan-300 font-bold text-base md:text-lg flex items-center">
+                    <svg className="w-5 h-5 mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.806-.982l-4.661-2.51m-4.661 2.51l-4.661 2.51m16.5 16.5L12 14.272l-7.5 7.732" /></svg>
+                    Mặt cắt địa hình
                 </h3>
                 <div className="flex flex-wrap items-center gap-2 mt-2">
                     {analysis.source === 'HARDCODED' ? (
@@ -88,24 +88,24 @@ const TerrainVisualizer: React.FC<{
                             ⚠️ ƯỚC TÍNH CŨ — CHƯA XÁC THỰC
                         </span>
                     )}
-                    <span className="text-xs text-slate-400 italic">👉 Nhấp vào một điểm trên đồ thị để xem góc nhìn mây tại độ cao đó</span>
+                    <span className="basis-full text-xs text-slate-400">👉 Chạm một vị trí đứng bên dưới để xem mây so với độ cao đó</span>
                 </div>
-                <p className="text-slate-300 text-sm mt-3 max-w-2xl leading-relaxed border-l-2 border-cyan-500/50 pl-3">
+                <p className="text-slate-300 text-sm mt-2 md:mt-3 max-w-2xl leading-relaxed">
                     {analysis.summary}
                 </p>
              </div>
              
-             <div className="flex-shrink-0 flex flex-col gap-2">
-                <div className={`px-4 py-2 rounded-lg border backdrop-blur-md shadow-lg flex items-center gap-3 ${
+             <div className="flex-shrink-0 flex flex-col items-start md:items-stretch gap-2">
+                <div className={`px-3 py-2 md:px-4 rounded-xl border flex items-center gap-3 ${
                     analysis.cloud_trap_potential === 'High' ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-400' : 
                     analysis.cloud_trap_potential === 'Medium' ? 'bg-amber-950/50 border-amber-500/40 text-amber-400' : 
                     'bg-rose-950/50 border-rose-500/40 text-rose-400'
                 }`}>
                     <div>
                         <span className="block text-[10px] uppercase text-slate-400 font-bold tracking-wider">Khả năng tụ mây</span>
-                        <div className="text-xl font-black">{viLabel('level', analysis.cloud_trap_potential)}</div>
+                        <div className="text-base md:text-xl font-black leading-tight">{viLabel('level', analysis.cloud_trap_potential)}</div>
                     </div>
-                    <div className="text-2xl">
+                    <div className="text-xl md:text-2xl">
                         {analysis.cloud_trap_potential === 'High' ? '🌫️' : analysis.cloud_trap_potential === 'Medium' ? '⛅' : '🌬️'}
                     </div>
                 </div>
@@ -128,29 +128,29 @@ const TerrainVisualizer: React.FC<{
         </div>
 
         {/* Dynamic Waypoint Selector Pills */}
-        <div className="flex flex-wrap gap-2 mb-4 relative z-10">
-          <span className="text-xs text-slate-400 self-center font-bold mr-1">Vị trí đứng:</span>
+        <div data-testid="waypoint-pills" className="grid grid-cols-2 gap-2 mb-4 relative z-10 md:flex md:flex-wrap">
+          <span className="col-span-2 text-xs text-slate-400 self-center font-bold mr-1">Vị trí đứng:</span>
           {points.map((p, i) => {
             const isSelected = selectedPoint?.label === p.label;
             return (
               <button
                 key={i}
                 onClick={() => onSelectPoint(isSelected ? null : p)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all border flex items-center gap-1.5 ${
+                className={`min-h-11 min-w-0 px-3 py-1.5 rounded-xl md:rounded-full text-xs font-semibold transition-all border flex flex-col md:flex-row items-start md:items-center justify-center md:justify-start gap-0.5 md:gap-1.5 text-left ${
                   isSelected 
-                    ? 'bg-cyan-500 text-slate-950 border-cyan-300 shadow-lg shadow-cyan-500/30 scale-105 font-bold' 
+                    ? 'bg-cyan-500 text-slate-950 border-cyan-300 shadow-lg shadow-cyan-500/30 font-bold' 
                     : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:border-slate-500 hover:text-white'
                 }`}
               >
-                <span>{p.label}</span>
-                <span className={`font-mono text-[10px] ${isSelected ? 'text-slate-900' : 'text-cyan-400'}`}>{p.altitude}m</span>
+                <span className="leading-tight break-words">{p.label}</span>
+                <span className={`shrink-0 font-mono text-[11px] ${isSelected ? 'text-slate-900' : 'text-cyan-400'}`}>{p.altitude}m</span>
               </button>
             );
           })}
         </div>
 
-        <div className="relative w-full aspect-[16/10] md:aspect-[21/9] bg-gradient-to-b from-slate-800/80 to-slate-950 rounded-2xl overflow-hidden border border-slate-700/50 shadow-inner">
-            <div className="absolute inset-0 opacity-20 pointer-events-none flex flex-col justify-between py-12 px-12">
+        <div className="relative w-full aspect-[16/10] md:aspect-[21/9] bg-gradient-to-b from-slate-800/80 to-slate-950 rounded-xl md:rounded-2xl overflow-hidden border border-slate-700/50 shadow-inner">
+            <div className="absolute inset-0 opacity-20 pointer-events-none flex flex-col justify-between py-8 px-6 md:py-12 md:px-12">
                 <div className="border-t border-dashed border-slate-400 w-full"></div>
                 <div className="border-t border-dashed border-slate-400 w-full"></div>
                 <div className="border-t border-dashed border-slate-400 w-full"></div>
@@ -338,7 +338,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
   };
 
   const getStatusIcon = (code: string) => {
-    const className = "w-10 h-10 mb-2 opacity-90";
+    const className = "w-8 h-8 md:w-10 md:h-10 md:mb-2 opacity-90";
     switch (code) {
       case 'STATIC':
         return (
@@ -518,7 +518,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
     : sortedForecasts;
   
   return (
-    <div className="max-w-6xl mx-auto space-y-6 animate-fade-in">
+    <div className="max-w-6xl mx-auto space-y-4 md:space-y-6 animate-fade-in">
 
       {/* Trung thực dữ liệu: offline/mạng chậm → service worker có thể trả dữ liệu cũ,
           phải NÓI RÕ thay vì đeo badge "tin cậy" như dữ liệu mới (audit vòng 2) */}
@@ -549,12 +549,12 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
         const go = !!best && !!best.worth_going;
         const near = !!best && isNearMiss(best);
         return (
-          <div className={`rounded-3xl border p-5 md:p-6 shadow-2xl ${
+          <div className={`rounded-2xl md:rounded-3xl border p-4 md:p-6 shadow-2xl ${
             go ? 'bg-gradient-to-br from-emerald-950/90 to-slate-900 border-emerald-500/50'
                : near ? 'bg-gradient-to-br from-amber-950/80 to-slate-900 border-amber-500/40'
                       : 'bg-gradient-to-br from-slate-900 to-slate-950 border-slate-700'}`}>
-            <div className="flex items-start gap-4">
-              <span className="text-4xl md:text-5xl leading-none">{go ? '🎉' : near ? '🤔' : '😕'}</span>
+            <div className="flex items-start gap-3 md:gap-4">
+              <span className="text-3xl md:text-5xl leading-none">{go ? '🎉' : near ? '🤔' : '😕'}</span>
               <div className="min-w-0 flex-1">
                 <h2 className="text-xl md:text-2xl font-black text-white leading-tight">
                   {go ? `Nên đi — ${formatDate(best!.date)} đẹp nhất`
@@ -615,67 +615,67 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
       )}
 
       {/* Top Section */}
-      <div id="ch-share-card" className="bg-slate-900/80 backdrop-blur-xl border border-slate-700 rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden">
+      <div id="ch-share-card" className="bg-slate-900/80 backdrop-blur-xl border border-slate-700 rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
 
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 relative z-10">
-           <div>
-             <h2 className="text-3xl font-black text-white mb-1 tracking-tight">Dự báo: {result.locationName}</h2>
-             <div className="flex flex-wrap items-center gap-2">
-                 <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-900 text-cyan-300 border border-cyan-700">CLOUDHUNTER V5</span>
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-4 md:mb-6 relative z-10">
+           <div className="min-w-0">
+             <h2 className="text-2xl md:text-3xl font-black text-white mb-2 tracking-tight leading-tight">Dự báo: {result.locationName}</h2>
+             <div className="flex flex-wrap items-center gap-1.5 md:gap-2">
+                 <span className="px-2 py-0.5 md:px-2.5 md:py-1 rounded-md md:rounded-lg text-[11px] md:text-xs font-bold bg-cyan-900 text-cyan-300 border border-cyan-700">CloudHunter v5</span>
                  {result.consensus && (
-                   <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-950 text-purple-300 border border-purple-600/80 flex items-center gap-1"
+                   <span className="px-2 py-0.5 md:px-2.5 md:py-1 rounded-md md:rounded-lg text-[11px] md:text-xs font-bold bg-purple-950 text-purple-300 border border-purple-600/80 flex items-center gap-1"
                          title={`Tính thật từ ${result.consensus.models.join(', ')} — % ngày các mô hình thống nhất trạng thái`}>
-                     🎯 {result.consensus.models.length} mô hình đồng thuận {result.consensus.agreementPct}%
+                     🎯 Đồng thuận {result.consensus.agreementPct}% · {result.consensus.models.length} mô hình
                    </span>
                  )}
                  {result.dataReliability && (
-                   <span className={`px-2.5 py-1 rounded-lg text-xs font-bold border ${
+                   <span className={`px-2 py-0.5 md:px-2.5 md:py-1 rounded-md md:rounded-lg text-[11px] md:text-xs font-bold border ${
                      result.dataReliability === 'HIGH' ? 'bg-emerald-950 text-emerald-300 border-emerald-700' :
                      result.dataReliability === 'MEDIUM' ? 'bg-amber-950 text-amber-300 border-amber-700' :
                      'bg-rose-950 text-rose-300 border-rose-700'
                    }`}>
-                     Độ tin cậy dữ liệu: {viLabel('level', result.dataReliability)}
+                     Dữ liệu tin cậy: {viLabel('level', result.dataReliability)}
                    </span>
                  )}
               </div>
            </div>
 
-           <div className="mt-4 md:mt-0 flex flex-wrap gap-2 items-center">
+           <div className="w-full md:w-auto flex flex-col md:flex-row gap-2 md:items-center">
              {result.bestDays.length > 0 && (
-               <div className="bg-gradient-to-r from-emerald-900/60 to-green-900/60 border border-emerald-500/40 px-4 py-2.5 rounded-2xl shadow-lg shadow-emerald-900/20">
-                 <span className="block text-[10px] text-emerald-400 font-bold uppercase tracking-widest mb-0.5">NGÀY SĂN TỐT NHẤT</span>
-                 <div className="flex gap-2 text-white font-mono font-bold text-base">
+               <div className="bg-gradient-to-r from-emerald-900/60 to-green-900/60 border border-emerald-500/40 px-3 py-2 md:px-4 md:py-2.5 rounded-xl md:rounded-2xl flex md:block items-center justify-between gap-2">
+                 <span className="block text-[11px] md:text-[10px] text-emerald-400 font-bold uppercase tracking-wider md:mb-0.5">Ngày săn tốt nhất</span>
+                 <div className="flex flex-wrap justify-end gap-1.5 text-white font-bold text-sm md:text-base">
                    {result.bestDays.map(d => (
-                     <span key={d} className="bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">{formatDate(d)}</span>
+                     <span key={d} className="bg-emerald-950/80 px-2 py-0.5 rounded-md border border-emerald-500/30 whitespace-nowrap">{formatDate(d)}</span>
                    ))}
                  </div>
                </div>
              )}
 
              {/* Export Actions */}
-             <div className="flex gap-2">
+             <div data-testid="export-actions" className="grid grid-cols-3 gap-2 md:flex">
                <button
                  onClick={handleExportGPX}
                  title="Tải tệp GPX xem lộ trình và độ cao trên ứng dụng trekking offline (Gaia GPS, Strava)"
-                 className="min-h-11 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-cyan-500/30 hover:border-cyan-400 text-xs font-bold transition-all flex items-center gap-1.5 shadow-md"
+                 className="min-h-14 md:min-h-11 px-1 md:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-cyan-500/30 hover:border-cyan-400 text-[11px] md:text-xs font-bold transition-all flex flex-col md:flex-row items-center justify-center gap-1 md:gap-1.5 text-center leading-tight"
                >
                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-                 Tải GPX Offline
+                 Tải GPX
                </button>
                <button
                  onClick={handleExportSummary}
                  title="Tải bản tóm tắt text dự báo để đọc khi không có mạng"
-                 className="min-h-11 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 border border-purple-500/30 hover:border-purple-400 text-xs font-bold transition-all flex items-center gap-1.5 shadow-md"
+                 className="min-h-14 md:min-h-11 px-1 md:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 border border-purple-500/30 hover:border-purple-400 text-[11px] md:text-xs font-bold transition-all flex flex-col md:flex-row items-center justify-center gap-1 md:gap-1.5 text-center leading-tight"
                >
                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-                 Tóm Tắt Text
+                 Bản tóm tắt
                </button>
                <button
                  onClick={handleShareImage}
                  disabled={sharing}
                  title="Chụp thẻ tổng quan thành ảnh PNG để chia sẻ vào nhóm săn mây"
-                 className="min-h-11 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 hover:border-amber-400 text-xs font-bold transition-all flex items-center gap-1.5 shadow-md disabled:opacity-50"
+                 className="min-h-14 md:min-h-11 px-1 md:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 hover:border-amber-400 text-[11px] md:text-xs font-bold transition-all flex flex-col md:flex-row items-center justify-center gap-1 md:gap-1.5 text-center leading-tight disabled:opacity-50"
                >
                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" /></svg>
                  {sharing ? 'Đang chụp...' : 'Chia sẻ ảnh'}
@@ -684,16 +684,16 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
            </div>
         </div>
         
-        <div className="bg-slate-800/40 rounded-xl p-5 border border-slate-700/50 backdrop-blur-sm relative z-10 mb-6">
+        <div data-testid="strategy-section" className="relative z-10 border-t border-slate-700/60 pt-4 md:pt-5 md:p-5 md:mb-6 md:bg-slate-800/40 md:rounded-xl md:border md:border-slate-700/50">
            <h3 className="text-amber-400 font-bold text-xs uppercase mb-2 flex items-center tracking-wider">
              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
              CHIẾN THUẬT TỔNG QUAN
            </h3>
-           <p className="text-slate-200 leading-relaxed text-sm font-light">
+           <p className="text-slate-200 leading-relaxed text-sm">
              {result.overallStrategy}
            </p>
 
-           <div className="mt-4 pt-3 border-t border-slate-700/50 flex flex-wrap justify-between items-center text-xs text-slate-300 gap-2">
+           <div className="mt-3 pt-3 border-t border-slate-700/50 flex flex-wrap justify-between items-center text-[11px] md:text-xs text-slate-300 gap-2">
              <div className="flex flex-wrap items-center gap-2">
                <span className="text-slate-400 font-semibold">🔢 Số liệu & điểm: engine deterministic ({result.engineVersion || 'engine'})</span>
                {result.aiNarrative && result.modelUsed ? (() => {
@@ -715,13 +715,13 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                    </div>
                  );
                })() : (
-                 <span className="text-amber-300/90 bg-amber-950/40 px-2 py-0.5 rounded border border-amber-700/40">
+                 <span className="text-amber-300/90 bg-amber-950/40 px-2 py-1 rounded-md border border-amber-700/40 leading-snug">
                    ⚠️ AI không phản hồi — lời bình do engine sinh tự động (số liệu không ảnh hưởng)
                  </span>
                )}
              </div>
              {result.consensus && (
-               <span className="text-purple-300 font-mono" title="Đồng thuận tính thật từ dữ liệu từng mô hình">
+               <span className="text-purple-300/90 leading-relaxed" title="Đồng thuận tính thật từ dữ liệu từng mô hình">
                  ℹ️ {result.consensus.note}
                </span>
              )}
@@ -760,8 +760,8 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
       )}
 
       {/* Filter & View Control */}
-      <div className="flex flex-wrap justify-between items-center gap-2 px-2">
-        <h3 className="text-white font-bold text-lg flex items-center gap-2">
+      <div className="flex flex-wrap justify-between items-center gap-2 md:px-2">
+        <h3 className="text-white font-bold text-base md:text-lg flex items-baseline gap-2">
           <span>Dự báo chi tiết từng ngày</span>
           <span className="text-xs font-normal text-slate-400">({filteredForecasts.length} ngày)</span>
         </h3>
@@ -773,7 +773,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
               : 'bg-slate-800 text-slate-300 border-slate-700 hover:border-slate-500'
           }`}
         >
-          <span>⭐ Chỉ xem Ngày Đáng Đi (có biển mây · đứng trên mặt mây · mô hình đồng thuận)</span>
+          <span title="Có biển mây · đứng trên mặt mây · mô hình đồng thuận">⭐ Chỉ ngày đáng đi</span>
         </button>
       </div>
 
@@ -792,7 +792,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
           </button>
         </div>
       )}
-      <div className="grid grid-cols-1 gap-5">
+      <div className="grid grid-cols-1 gap-3 md:gap-5">
         {filteredForecasts.map((day, idx) => {
           // Dynamic calculation if user selected a custom waypoint altitude
           // — chỉ tính khi engine THẬT SỰ ước tính được mặt mây (cloud_top_m là số, không mặc định)
@@ -826,8 +826,8 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
               className={`backdrop-blur-md rounded-2xl border transition-all duration-300 hover:shadow-xl relative ${getCardStyle(day.status_code)}`}
             >
               {/* Dòng tóm tắt luôn thấy — bấm để mở chi tiết (trang từng dài 11 màn hình) */}
-              <summary className="cursor-pointer select-none list-none px-5 py-4 min-h-11 flex items-center gap-3">
-                <span className={`text-2xl font-black tracking-tighter shrink-0 ${getStatusColor(day.status_code)}`}>
+              <summary className="cursor-pointer select-none list-none pl-3 pr-1 md:px-5 py-2 md:py-4 min-h-11 flex items-center gap-2 md:gap-3">
+                <span className={`w-10 md:w-auto text-center text-2xl font-black tracking-tighter shrink-0 ${getStatusColor(day.status_code)}`}>
                   {day.status_code !== 'UNKNOWN' ? day.score : '—'}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -835,31 +835,31 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                   <span className={`block text-xs truncate ${getStatusColor(day.status_code)}`}>{day.status_text}</span>
                 </span>
                 {day.sun_times && day.status_code !== 'UNKNOWN' && (
-                  <span className="text-[11px] font-mono text-slate-400 shrink-0">🌄 {day.sun_times.sunrise}</span>
+                  <span className="text-[11px] text-slate-400 shrink-0 tabular-nums">🌄 {day.sun_times.sunrise}</span>
                 )}
                 <button
                   onClick={e => { e.preventDefault(); e.stopPropagation(); toggleBookmark(day.date); }}
                   title={isBookmarked ? "Bỏ đánh dấu ngày này" : "Đánh dấu lưu ngày này"}
                   aria-label={isBookmarked ? `Bỏ đánh dấu ngày ${day.date}` : `Đánh dấu lưu ngày ${day.date}`}
                   aria-pressed={isBookmarked}
-                  className={`shrink-0 p-2 rounded-full border transition-all ${
-                    isBookmarked ? 'bg-amber-500/20 border-amber-400 text-amber-400' : 'bg-slate-800/60 border-slate-700 text-slate-500 hover:text-amber-400'
+                  className={`shrink-0 min-h-11 min-w-11 flex items-center justify-center rounded-full border transition-all ${
+                    isBookmarked ? 'bg-amber-500/20 border-amber-400/60 text-amber-400' : 'border-transparent text-slate-500 hover:text-amber-400 md:bg-slate-800/60 md:border-slate-700'
                   }`}
                 >
                   <svg className="w-5 h-5" fill={isBookmarked ? "currentColor" : "none"} stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
                   </svg>
                 </button>
-                <span className="text-slate-500 text-xs shrink-0">chi tiết ▾</span>
+                <span className="text-slate-500 text-xs shrink-0 pr-2 md:pr-0" aria-hidden="true"><span className="hidden md:inline">chi tiết </span>▾</span>
               </summary>
 
-              <div className="px-5 pb-5">
+              <div className="px-3 pb-4 md:px-5 md:pb-5">
 
-              <div className="flex flex-col xl:flex-row gap-6">
+              <div className="flex flex-col xl:flex-row gap-4 xl:gap-6">
                 
                 {/* Left: Date & Status */}
-                <div className="flex-shrink-0 xl:w-48 border-b xl:border-b-0 xl:border-r border-white/10 pb-4 xl:pb-0 xl:pr-6">
-                  <div className="text-xl font-bold text-white mb-1">{formatDate(day.date)}</div>
+                <div className="flex-shrink-0 xl:w-48 border-b xl:border-b-0 xl:border-r border-white/10 pb-3 md:pb-4 xl:pb-0 xl:pr-6">
+                  <div className="hidden md:block text-xl font-bold text-white mb-1">{formatDate(day.date)}</div>
                   {(() => {
                     const badge = getQualityBadge(day.data_quality);
                     return badge ? (
@@ -869,22 +869,22 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                     ) : null;
                   })()}
                   {day.status_code !== 'UNKNOWN' ? (
-                    <div className={`text-4xl font-black tracking-tighter ${getStatusColor(day.status_code)}`}>
+                    <div className={`hidden md:block text-4xl font-black tracking-tighter ${getStatusColor(day.status_code)}`}>
                       {day.score}
                       <span className="text-sm font-medium text-slate-500 ml-1">/100</span>
                     </div>
                   ) : (
-                    <div className="text-2xl font-black tracking-tighter text-slate-500">—</div>
+                    <div className="hidden md:block text-2xl font-black tracking-tighter text-slate-500">—</div>
                   )}
 
-                  <div className="mt-4 flex flex-col items-start">
-                      <div className={getStatusColor(day.status_code)}>
+                  <div className="md:mt-4 grid grid-cols-[auto_1fr] md:flex md:flex-col items-center md:items-start gap-x-3">
+                      <div className={`row-span-2 ${getStatusColor(day.status_code)}`}>
                           {getStatusIcon(day.status_code)}
                       </div>
-                      <h3 className={`text-lg font-bold flex items-center gap-2 leading-tight ${getStatusColor(day.status_code)}`}>
+                      <h3 className={`text-base md:text-lg font-bold flex items-center gap-2 leading-tight ${getStatusColor(day.status_code)}`}>
                           {day.status_text}
                       </h3>
-                      <div className="mt-2 text-[10px] text-slate-500 uppercase tracking-widest font-bold border border-slate-700 rounded px-2 py-1 inline-block">
+                      <div className="mt-1 md:mt-2 justify-self-start text-[10px] text-slate-500 uppercase tracking-widest font-bold border border-slate-700 rounded px-2 py-0.5 md:py-1 inline-block">
                           {viLabel('status', day.status_code)}
                       </div>
                   </div>
@@ -902,7 +902,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                   )}
 
                   {/* Technical Grid */}
-                  <div className="grid grid-cols-2 lg:grid-cols-6 gap-2.5">
+                  <div className="grid grid-cols-2 lg:grid-cols-6 gap-2 md:gap-2.5 [&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1">
                       <div className="bg-slate-900/60 rounded-lg p-2.5 border border-slate-700/50">
                           <span className="block text-[10px] text-slate-400 uppercase font-bold mb-0.5">Đáy mây (LCL)</span>
                           <div className="font-mono font-bold text-white text-base">{day.technical_indices.LCL_base}</div>
@@ -1067,45 +1067,45 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
 
                   {/* Sun & Golden Hour Info Banner */}
                   {day.sun_times && day.status_code !== 'UNKNOWN' && day.status_code !== 'RAIN' && (
-                    <div className="bg-gradient-to-r from-amber-950/40 to-orange-950/40 rounded-xl p-3 border border-amber-500/30 flex flex-wrap justify-between items-center text-xs text-amber-200 gap-2">
+                    <div className="bg-gradient-to-r from-amber-950/40 to-orange-950/40 rounded-lg md:rounded-xl p-2.5 md:p-3 border border-amber-500/30 flex flex-wrap justify-between items-center text-xs text-amber-200 gap-2">
                       <div className="flex items-center gap-3">
                         <span>🌄 <b>Bình minh:</b> {day.sun_times.sunrise}</span>
                         <span>🌇 <b>Hoàng hôn:</b> {day.sun_times.sunset}</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="bg-amber-500/20 px-2.5 py-1 rounded-full border border-amber-500/40 text-amber-300 font-bold">
-                          ⭐ Khung giờ vàng chụp ảnh: {day.sun_times.goldenHourMorning}
+                          ⭐ Giờ vàng chụp ảnh: {day.sun_times.goldenHourMorning}
                         </span>
                       </div>
                     </div>
                   )}
 
                   {/* Weather Analysis Text */}
-                  <div className="bg-slate-800/30 rounded-lg p-4 border border-white/5 space-y-3">
+                  <div className="bg-slate-800/30 rounded-lg p-3 md:p-4 border border-white/5 space-y-3">
                       <div>
-                          <span className="text-cyan-500 text-[10px] font-bold uppercase tracking-wider block mb-1">PHÂN TÍCH HÌNH THẾ KHÍ TƯỢNG</span>
+                          <span className="text-cyan-500 text-[11px] font-bold uppercase tracking-wider block mb-1">Hình thế khí tượng</span>
                           <p className="text-slate-300 text-sm leading-relaxed">{day.weather_analysis.general}</p>
                       </div>
                       <div className="border-t border-slate-700/50 pt-2">
-                           <span className="text-purple-400 text-[10px] font-bold uppercase tracking-wider block mb-1">HÀNH VI CỦA MÂY (CLOUD BEHAVIOR)</span>
-                           <p className="text-slate-300 text-sm leading-relaxed italic">"{day.weather_analysis.cloud_behavior}"</p>
+                           <span className="text-purple-400 text-[11px] font-bold uppercase tracking-wider block mb-1">Hành vi của mây</span>
+                           <p className="text-slate-300 text-sm leading-relaxed">{day.weather_analysis.cloud_behavior}</p>
                       </div>
                   </div>
                 </div>
 
                 {/* Right: Expert Advice */}
-                <div className="xl:w-64 flex-shrink-0 flex flex-col justify-between border-t xl:border-t-0 xl:border-l border-white/10 pt-4 xl:pt-0 xl:pl-6">
+                <div className="xl:w-64 flex-shrink-0 flex flex-col justify-between border-t xl:border-t-0 xl:border-l border-white/10 pt-3 md:pt-4 xl:pt-0 xl:pl-6">
                    <div>
                       <h4 className="text-cyan-400 font-bold text-xs uppercase mb-2 flex items-center">
                           <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
                           Lời Khuyên Chuyên Gia
                       </h4>
-                      <p className="text-slate-300 text-xs leading-relaxed">
+                      <p className="text-slate-300 text-sm md:text-xs leading-relaxed">
                           {day.expert_advice}
                       </p>
                    </div>
                    
-                   <div className="mt-4 pt-3 border-t border-white/5 flex justify-between text-[10px] text-slate-400 font-mono">
+                   <div className="mt-3 md:mt-4 pt-3 border-t border-white/5 flex flex-wrap justify-between gap-x-3 gap-y-1 text-[11px] text-slate-400">
                       <span>🌡️ {day.weather_summary.temp}</span>
                       <span>💨 {day.weather_summary.wind}</span>
                    </div>
@@ -1119,16 +1119,15 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
       </div>
 
       {/* Gear & Sources */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-         <div className="bg-slate-900/80 backdrop-blur-xl border border-slate-700 rounded-2xl p-6">
-            <h3 className="text-blue-400 font-bold text-sm uppercase mb-4 flex items-center">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+         <div className="bg-slate-900/80 backdrop-blur-xl border border-slate-700 rounded-2xl p-4 md:p-6">
+            <h3 className="text-blue-400 font-bold text-sm uppercase mb-3 md:mb-4 flex items-center">
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
               Trang bị khuyến nghị cho chuyến đi
             </h3>
             <div className="flex flex-wrap gap-2">
               {result.gearChecklist.map((item, i) => (
-                <span key={i} className="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full border border-slate-600 flex items-center gap-1">
-                  <span>🎒</span>
+                <span key={i} className="text-xs bg-slate-800 text-slate-300 px-3 py-1.5 rounded-full border border-slate-600">
                   <span>{item}</span>
                 </span>
               ))}

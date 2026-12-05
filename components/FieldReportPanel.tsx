@@ -87,7 +87,7 @@ export const FieldReportPanel: React.FC<{ result: CloudAnalysis }> = ({ result }
   const predicted = result.dailyForecasts.find(x => x.date === date);
 
   return (
-    <div className="bg-slate-900/80 backdrop-blur-xl border border-slate-700 rounded-2xl p-5 sm:p-6">
+    <div className="bg-slate-900/80 backdrop-blur-xl border border-slate-700 rounded-2xl p-4 sm:p-6">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
           <h3 className="text-emerald-400 font-bold text-sm uppercase flex items-center gap-2">

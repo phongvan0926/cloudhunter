@@ -87,7 +87,7 @@ export const SatellitePanel: React.FC = () => {
       <summary className="cursor-pointer select-none px-4 py-3 min-h-11 flex items-center gap-2 text-sm font-bold text-cyan-300 hover:bg-slate-800/60 transition-colors">
         <span>🛰️</span>
         <span>Mây LÚC NÀY — vệ tinh Himawari-9 hồng ngoại (10 phút/ảnh)</span>
-        <span className="ml-auto text-slate-500 text-xs group-open:hidden">mở ▾</span>
+        <span className="ml-auto shrink-0 whitespace-nowrap text-slate-500 text-xs group-open:hidden">mở ▾</span>
       </summary>
       <div className="px-4 pb-4 space-y-3">
         <p className="text-xs text-slate-400 leading-relaxed">
