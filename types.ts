@@ -190,6 +190,7 @@ export interface CloudAnalysis {
   modelVersionReported?: string; // model Google BÁO đã chạy (response.modelVersion) — alias -latest phân giải ra bản nào
   modelFallbackNote?: string;  // giải thích trung thực vì sao phải đổi model
   aiNarrative?: boolean;   // false = AI không phản hồi, phần lời bình là văn bản do engine sinh
+  aiPending?: boolean;     // true = số liệu engine đã xong, lời bình AI đang viết (không lưu vào lịch sử)
   engineVersion?: string;
   dataAgeMinutes?: number; // tuổi dữ liệu khí tượng lúc phân tích — >90' hiện cảnh báo stale (offline/SW cache)
   dataFetchedAt?: number;      // giờ tải số liệu dự báo (ms) - g988e

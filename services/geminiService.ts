@@ -321,7 +321,14 @@ QUY TẮC SẮT (vi phạm = bản tin bị loại):
    không màu mè. Với nhiếp ảnh: khai thác chỉ số "tiềm năng cháy mây bình minh" đã cho.
 `;
 
-export const analyzeWeatherData = async (data: WeatherInput): Promise<CloudAnalysis> => {
+/**
+ * `onEngine` nhận kết quả engine NGAY khi chấm xong, trước khi chờ lời bình AI (g6da1, 06/12/2026): đo trên bản
+ * thật, dữ liệu + engine 2-3 giây nhưng AI mất 20 giây thì 22 giây người dùng mới thấy gì. Lời bình không đổi số nào.
+ */
+export const analyzeWeatherData = async (
+  data: WeatherInput,
+  onEngine?: (base: CloudAnalysis) => void,
+): Promise<CloudAnalysis> => {
   // 1) Nhận diện địa hình
   const matchedMountainEntry = findBestMatchingMountain(data.locationName);
   const mountainKey = matchedMountainEntry ? matchedMountainEntry.key : null;
@@ -418,6 +425,7 @@ export const analyzeWeatherData = async (data: WeatherInput): Promise<CloudAnaly
   };
 
   // 5) AI viết lời bình (best-effort) — thất bại thì trả kết quả engine nguyên vẹn
+  onEngine?.({ ...base, aiPending: true });
   try {
     const narrative = await generateNarrative(base, data.model);
     if (narrative) return narrative;

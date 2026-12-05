@@ -714,7 +714,11 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                      </span>
                    </div>
                  );
-               })() : (
+               })() : result.aiPending ? (
+                 <span role="status" data-testid="ai-pending" className="text-cyan-200 bg-cyan-950/50 px-2 py-1 rounded-md border border-cyan-700/40 leading-snug">
+                   ⏳ AI đang viết lời bình, xong sẽ tự thay vào - điểm và số liệu đã là bản cuối
+                 </span>
+               ) : (
                  <span className="text-amber-300/90 bg-amber-950/40 px-2 py-1 rounded-md border border-amber-700/40 leading-snug">
                    ⚠️ AI không phản hồi — lời bình do engine sinh tự động (số liệu không ảnh hưởng)
                  </span>

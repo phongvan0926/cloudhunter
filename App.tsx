@@ -49,6 +49,7 @@ function readPermalink(): WeatherInput | null {
 
 const App: React.FC = () => {
   const [analysis, setAnalysis] = useState<CloudAnalysis | null>(null);
+  const runIdRef = React.useRef(0);
   const [locationAnalysis, setLocationAnalysis] = useState<LocationAnalysis | null>(null);
   const [pendingInput, setPendingInput] = useState<WeatherInput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -78,7 +79,7 @@ const App: React.FC = () => {
 
   const handleLoadHistory = (id: string) => {
     const saved = loadRun(id);
-    if (saved) setAnalysis(saved);
+    if (saved) { runIdRef.current++; setAnalysis(saved); }
   };
 
   const handleInputSubmit = async (data: WeatherInput, autoConfirm = false) => {
@@ -102,7 +103,9 @@ const App: React.FC = () => {
       setPendingInput(confirmed);
       // Điểm chọn từ THƯ VIỆN ĐÃ XÁC THỰC (vd bấm từ bảng xếp hạng): tọa độ đã chắc chắn,
       // màn "Xác nhận địa điểm" chỉ là thuế 1 chạm → chạy thẳng phân tích
-      if (autoConfirm && locAnalysis.source === 'DB') {
+      // Tên đúng y một điểm thư viện (chọn từ "Chọn nhanh" / gợi ý) cũng chạy thẳng (g6da1);
+      // tên gõ khớp mờ vẫn phải xác nhận vì có thể nhầm chỗ.
+      if (locAnalysis.source === 'DB' && (autoConfirm || locAnalysis.name === data.locationName.trim())) {
         // PHẢI await: thiếu thì `finally` bên dưới tắt cờ đang tải ngay, màn hình đứng im 7-9 giây (g988e)
         await runAnalysis(confirmed);
         return;
@@ -132,12 +135,13 @@ const App: React.FC = () => {
     retryRef.current = () => { runAnalysis(input); };
     setIsLoading(true);
     setError(null);
-    try {
-      const { analyzeWeatherData } = await import('./services/geminiService');
-      const result = await analyzeWeatherData(input);
-      setAnalysis(result);
-      saveRun(result);
-      setHistoryList(listRuns());
+    const run = ++runIdRef.current;
+    const stale = () => run !== runIdRef.current; // đã rời trang kết quả / tra điểm khác
+    const keep = (r: CloudAnalysis) => { saveRun({ ...r, aiPending: undefined }); setHistoryList(listRuns()); };
+    // Hiện số liệu engine ngay; lời bình AI về sau thì thay vào đúng kết quả đang xem (g6da1)
+    const show = (r: CloudAnalysis) => {
+      setAnalysis(r);
+      keep(r);
       setLocationAnalysis(null); // Hide confirmation after success
       // URL phản ánh kết quả đang xem → copy thanh địa chỉ là chia sẻ được
       try {
@@ -145,7 +149,21 @@ const App: React.FC = () => {
         if (input.observerAlt) q.set('alt', String(input.observerAlt));
         window.history.replaceState(null, '', `${window.location.pathname}?${q}`);
       } catch { /* trình duyệt chặn history → bỏ qua */ }
+    };
+    let shown = false;
+    try {
+      const { analyzeWeatherData } = await import('./services/geminiService');
+      const result = await analyzeWeatherData(input, base => {
+        if (stale()) return;
+        shown = true;
+        show(base);
+        setIsLoading(false);
+      });
+      if (stale()) return;
+      if (!shown) show(result);
+      else { setAnalysis(result); keep(result); }
     } catch (err: any) {
+      if (stale()) return;
       const msg = err?.message || String(err);
       const lower = msg.toLowerCase();
       const friendly = friendlyError(msg);
@@ -174,7 +192,7 @@ const App: React.FC = () => {
       }
       console.error(err);
     } finally {
-      setIsLoading(false);
+      if (!stale()) setIsLoading(false);
     }
   };
 
@@ -189,6 +207,8 @@ const App: React.FC = () => {
   };
 
   const handleReset = () => {
+    runIdRef.current++; // lời bình về muộn không được kéo người dùng quay lại trang kết quả
+    setIsLoading(false);
     clearTimeout(autoRetryRef.current);
     retryRef.current = null;
     try { window.history.replaceState(null, '', window.location.pathname); } catch { /* bỏ qua */ }

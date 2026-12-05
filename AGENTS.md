@@ -230,7 +230,12 @@ lại ngày + điểm đã có ở dòng tóm tắt; lưới chỉ số lẻ th�
 6. UI giữ glassmorphism dark-mode; Tailwind build-time (index.css, không CDN).
    **Trang kết quả phải verdict-first**: thêm khối mới thì đặt SAU phán quyết và mặc định
    thu gọn (`<details>`); Header nhận `compact` khi đang xem kết quả (bỏ logo+chip ~400px).
-   Điểm chọn từ thư viện xác thực (source='DB') bỏ qua màn "Xác nhận địa điểm".
+   Điểm chọn từ thư viện xác thực (source='DB') bỏ qua màn "Xác nhận địa điểm": bấm từ bảng, link chia sẻ, hoặc tên
+   trong form đúng y tên thư viện (chọn nhanh/gợi ý). Tên gõ khớp mờ vẫn phải xác nhận.
+   **Số liệu trước, lời bình sau (06/12/2026, g6da1):** `analyzeWeatherData(input, onEngine)` giao kết quả engine
+   ngay (`aiPending`), App hiện luôn; lời bình AI về thì thay vào. Đo bản thật 390px: dữ liệu + engine 2-3 s, AI giả lập
+   20 s thì bản cũ 22 s mới hiện. Đừng `await` AI trước khi hiện kết quả. Lời bình về muộn sau khi đã rời trang
+   phải bị bỏ (`runIdRef`), lịch sử không lưu `aiPending`. Test `tests/ai-sau.test.ts`.
    Mặt cắt preset cho điểm thư viện lấy qua `presetForSpot` (geminiService) = cùng luật `sameSpotName` của xếp hạng;
    khớp mờ theo bí danh từng gán Pa Phách vào mặt cắt Pha Luông (đáy 1400m > chỗ đứng 1180m, 27/11/2026). Test so hai đường cho mọi điểm.
    `analyzeLocation` cũng phải qua `presetForSpot`, đỉnh trả về không thấp hơn `MOUNTAIN_DB.elevation` (02/12/2026: 8 điểm bị kẹp hạ chỗ đứng 101-713 m).
@@ -293,7 +298,7 @@ lại ngày + điểm đã có ở dòng tóm tắt; lưới chỉ số lẻ th�
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 367 test (bố cục trang kết quả trên điện thoại g52d9 + thẻ biển mây diện rộng + soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 369 test (số liệu trước lời bình AI g6da1 + bố cục trang kết quả trên điện thoại g52d9 + thẻ biển mây diện rộng + soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 
