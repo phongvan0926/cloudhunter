@@ -133,7 +133,7 @@ RH700 < 50%", tính từ `analog-hourly`/historical-forecast (gần phân tích)
 Số 05/12 dưới đây chụp lúc 13:30, sau sự việc, nên không chứng minh họ đã dự báo trước.
 
 - Bản chụp 13:30: báo `co` 14/17 điểm đọc được, `co_the` 2 (Đèo Thung Khe, Tam Đảo), `khong` 1 (Suối Thầu).
-  Fansipan 05-07h `co`, chỉ số 0,92-0,95. Tà Xùa chưa lấy được (trang hết giờ).
+  Fansipan 05-07h `co`, chỉ số 0,92-0,95. Tà Xùa lấy được ở lượt chụp 13:44: 03-06h `co` (chỉ số 0,50-0,52), 07h `co_the`, 08h `khong`.
 - Cách họ tính (đọc ngược, xem `skyradar-doi-chung.md`): chỉ số gần bằng "người đứng nhìn quang" x "có mây thấp
   dưới chân". Không thấy cổng gió, mây tan hay độ cao mặt mây như app mình. Đây là suy từ đầu ra, không phải mã của họ.
 - Bản chụp TRƯỚC sự việc các ngày cũ (36 cặp điểm-ngày có nhãn, 9 ngày, dưới mốc 20 ngày):
@@ -156,3 +156,12 @@ Trang chủ có thẻ "Biển mây diện rộng" tính luật H (mục đăng k
 tới: `services/wideSea.ts`, `components/WideSeaCard.tsx`. Không đổi điểm/trạng thái/đáng đi. Điểm chấm đã đăng ký dùng
 dữ liệu gần phân tích; dự báo xa ngày đáng tin tới đâu CHƯA đo. Bản chụp tối từ 06/12 ghi thêm trường `wideSea`
 (7 sáng) để đo việc đó.
+
+## Bổ sung 05/12 chiều: Ba Vì cũng có (phiếu gdecf)
+
+- Anh Phong gửi bài phát trực tiếp khoảng 06:48 sáng 05/12 ở Ba Vì: biển mây dày, phẳng, kín tới chân trời. Nay có nhãn người cho cả ba nơi
+  Fansipan, Tà Xùa, Ba Vì cùng một sáng, tức mây trải từ Hoàng Liên Sơn tới sát Hà Nội.
+- App (bản chụp 04/12 19:33): cả ba đều không khuyên đi (Fansipan DISSIPATING 42, Tà Xùa DISSIPATING 19, Ba Vì DISSIPATING 44, mặt mây
+  1.253 m, ΔH +43 m) = bỏ sót cả ba. Cổng bóng agy ở Ba Vì: `co` 70%.
+- Skyradar (lượt chụp 13:44, SAU sự kiện nên không tính là dự báo trước): Ba Vì 03-07h `co`, chỉ số 0,96-0,98.
+- Giả thuyết H: 05/12 nằm trong mẫu dựng luật, nhãn Ba Vì này KHÔNG được tính là bằng chứng cho H.
