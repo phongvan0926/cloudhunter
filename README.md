@@ -160,7 +160,7 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 npm install
 npm run dev      # http://localhost:3000
 npm run lint     # type-check
-npm test         # 365 test: bố cục trang kết quả trên điện thoại (g52d9) + thẻ biển mây diện rộng + soát app trên điện thoại (g988e) + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
+npm test         # 367 test: bố cục trang kết quả trên điện thoại (g52d9) + thẻ biển mây diện rộng + soát app trên điện thoại (g988e) + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
 npm run build
 
 # công cụ kiểm chứng (gọi API thật, không phải unit test)

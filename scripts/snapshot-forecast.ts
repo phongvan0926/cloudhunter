@@ -25,6 +25,7 @@ import { rankSpotsForDawn } from '../services/rankingService';
 import { vnTodayStr, addDaysStr } from '../services/weatherService';
 import { ENGINE_VERSION } from '../services/cloudScoreEngine';
 import { fetchWideSea } from '../services/wideSea';
+import { loadWideSea } from './wide-sea-load';
 
 const DATE = process.argv.filter(a => a !== '--force')[2] || addDaysStr(vnTodayStr(), 1);
 const FORCE = process.argv.includes('--force');
@@ -47,9 +48,9 @@ console.log(`   nạp ${seedValleyCache()} đáy thung lũng từ data/valley-de
 rankSpotsForDawn(DATE, m => console.log('   ' + m), { shadow: true }).then(async rows => {
   // Cờ thử nghiệm "biển mây diện rộng" (g7967): cất đúng thứ app nói theo từng lead, để sau đo được lead xa
   // có tin được không. Lỗi thì ghi lý do, KHÔNG làm hỏng bản chụp chính.
-  const wideSea = await fetchWideSea(Array.from({ length: 7 }, (_, i) => addDaysStr(DATE, i)))
-    .then(w => ({ days: w.days }))
-    .catch(e => ({ error: String(e?.message || e) }));
+  const wideSea = await loadWideSea(
+    () => fetchWideSea(Array.from({ length: 7 }, (_, i) => addDaysStr(DATE, i))).then(w => ({ days: w.days })),
+    m => console.log('   ' + m));
   mkdirSync('data/observations', { recursive: true });
   writeFileSync(path, JSON.stringify({
     date: DATE,

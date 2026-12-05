@@ -165,3 +165,19 @@ dữ liệu gần phân tích; dự báo xa ngày đáng tin tới đâu CHƯA �
   1.253 m, ΔH +43 m) = bỏ sót cả ba. Cổng bóng agy ở Ba Vì: `co` 70%.
 - Skyradar (lượt chụp 13:44, SAU sự kiện nên không tính là dự báo trước): Ba Vì 03-07h `co`, chỉ số 0,96-0,98.
 - Giả thuyết H: 05/12 nằm trong mẫu dựng luật, nhãn Ba Vì này KHÔNG được tính là bằng chứng cho H.
+
+## Bổ sung 06/12: Pha Luông cũng có, và vì sao bình minh tím (phiếu ga994)
+
+- Pha Luông sáng 05/12 có biển mây dày (bài đăng ghi rõ ngày). App bản chụp 04/12: DISSIPATING 40, mặt mây 1.665 m, không khuyên đi = bỏ sót.
+  Nay bốn nơi có nhãn người cùng sáng: Fansipan, Tà Xùa, Ba Vì, Pha Luông; app bỏ sót cả bốn.
+- Giờ tính bằng astronomy-engine: Pha Luông mặt trời ở -6° lúc 05:59, mọc 06:24; Ba Vì 05:57 và 06:21; trăng khuyết sáng 16%.
+- Số đo trên cao sáng 05/12 lúc 06h (Open-Meteo, ECMWF/GFS/ICON, hai điểm): độ ẩm 250-300 hPa chỉ 4-18%; RH700 22-50% (các sáng 01-04/12: 66-92%);
+  mây tầng cao ECMWF 21-43%, GFS 95-100%, ICON 20-45%. Vệ tinh Ba Vì và Pha Luông: vài khung 04:30-06:30 thấy đỉnh mây 4-15 km với độ phát xạ
+  thấp (0-0,3), tức mây rất mỏng; bộ chấm vẫn xếp BLOCKED_ABOVE dù người đứng đó thấy trời đẹp.
+- Giải thích màu tím (kiến thức quang học khí quyển, KHÔNG phải điều đo được sáng đó): khi mặt trời còn dưới chân trời vài độ, ánh sáng đi quãng
+  dài trong khí quyển nên còn lại chủ yếu đỏ, chiếu lên lớp mây ti mỏng và tầng cao; trộn với xanh của nền trời (tán xạ Rayleigh, ozone hút bớt cam
+  vàng) thành tím hồng. Mây biển bên dưới chưa có nắng, chỉ nhận ánh trời nên cũng ngả tím. Mặt trời lên thì chuyển cam vàng. Máy ảnh điện thoại và
+  chỉnh màu có thể làm tím đậm hơn mắt thường. Chưa kiểm bụi mịn/khói/sol khí tầng cao hôm đó.
+- Chưa dùng được để dự báo: sáng 04/12 tầng cao cũng khô (RH 250 hPa 13-33%) mà không có ghi nhận gì để so.
+- Bản chụp tối 05/12 không lưu được cờ `wideSea` (429 theo phút vì gọi ngay sau bảng xếp hạng). Không chụp bù; từ tối 06/12 cờ gọi sau khi nghỉ 75 s
+  (`scripts/wide-sea-load.ts`).

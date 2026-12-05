@@ -208,7 +208,8 @@ khi 429 theo phút, có nút "Thử lại"; câu `throw` giữ nguyên cho scrip
 **Thẻ "Biển mây diện rộng" (thử nghiệm) + màn hình đầu gọn (05/12/2026, phiếu g7967).** `services/wideSea.ts` = luật H đăng ký trước
 (4 ô núi, 02-06h, mây thấp >= 45% và RH700 < 50%, `ecmwf_ifs025`, 1 lượt gọi); `components/WideSeaCard.tsx` hiện 7 sáng tới. CHƯA kiểm chứng:
 luôn giữ nhãn "Thử nghiệm", sáng xa hơn `WIDE_SEA_FAR_DAYS` vẽ nét đứt và để dòng riêng, thiếu một ô/giờ là NO_DATA. KHÔNG vào điểm/trạng thái/đáng đi
-(test chặn engine/ranking đọc cờ), không đổi ngưỡng trước khi chấm 15/02/2027. Bản chụp tối ghi thêm `wideSea` (lỗi thì ghi `error`, không hỏng bản chụp).
+(test chặn engine/ranking đọc cờ), không đổi ngưỡng trước khi chấm 15/02/2027. Bản chụp tối ghi thêm `wideSea` (lỗi thì ghi `error`, không hỏng bản chụp;
+gọi qua `scripts/wide-sea-load.ts`: nghỉ 75 s cho qua hạn mức phút, thử 2 lượt, vì tối 05/12 gọi liền sau bảng xếp hạng bị 429).
 Luật bố cục trang chủ (đo ở 390px, trước 1.847px sau ~1.150px): đầu trang một hàng; một nút chính "Đêm nay" + ba nút phụ một hàng; phần ít dùng
 nằm trong `<details>` (form: độ cao đứng + mô hình AI). Thêm tính năng mới thì đừng thêm nút lớn full-width nữa.
 Luật bố cục trang KẾT QUẢ ở điện thoại (05/12/2026, phiếu g52d9; đo Chromium 390px, Đỉnh Pha Luông: trang 5.584px -> 4.832px, chữ cách mép 64px -> 32px):
@@ -292,7 +293,7 @@ lại ngày + điểm đã có ở dòng tóm tắt; lưới chỉ số lẻ th�
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 365 test (bố cục trang kết quả trên điện thoại g52d9 + thẻ biển mây diện rộng + soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 367 test (bố cục trang kết quả trên điện thoại g52d9 + thẻ biển mây diện rộng + soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 

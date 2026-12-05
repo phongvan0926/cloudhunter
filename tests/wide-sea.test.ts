@@ -1,3 +1,4 @@
+import { loadWideSea } from '../scripts/wide-sea-load';
 /** Thẻ thử nghiệm "biển mây diện rộng" (g7967): luật H đúng như đăng ký trước, thiếu số thì nói thiếu. */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import fs from 'fs';
@@ -67,4 +68,17 @@ it('chỉ là hiển thị: engine và bảng xếp hạng không đọc cờ n�
   for (const f of ['services/cloudScoreEngine.ts', 'services/rankingService.ts', 'services/geminiService.ts']) {
     expect(fs.readFileSync(f, 'utf8')).not.toMatch(/wideSea/i);
   }
+});
+
+describe('lấy cờ cho bản chụp tối (ga994)', () => {
+  it('429 theo phút: nghỉ trước khi gọi rồi thử lại, được thì giữ số', async () => {
+    const waits: number[] = []; let n = 0;
+    const r = await loadWideSea(async () => { if (++n === 1) throw new Error('Minutely API request limit exceeded'); return { days: [] }; }, () => {}, async ms => { waits.push(ms); });
+    expect(r).toEqual({ days: [] });
+    expect(waits).toEqual([75_000, 120_000]);
+  });
+  it('hỏng hết lượt thì trả lý do, không ném làm hỏng bản chụp chính', async () => {
+    const r = await loadWideSea(async () => { throw new Error('hỏng'); }, () => {}, async () => {});
+    expect((r as { error: string }).error).toContain('hỏng');
+  });
 });
