@@ -75,6 +75,7 @@ Mục lục: đọc đúng tệp khi làm việc tương ứng. Không viết `@
 - `docs/vong-kiem-chung-va-facebook.md` - đọc khi chạy calibrate, nhập nhãn Facebook, hay hỏi nguồn sự thật nào đáng tin hơn (thứ bậc nguồn, nhãn FB từng ngày).
 - `docs/engine-2-7-den-2-8.md` - đọc khi đụng luật đáng đi, bộ dò mây đội đỉnh, hoặc workflow vòng kiểm chứng GitHub Actions và lịch cron.
 - `docs/ca-thuc-dia-thang-10.md` - đọc khi xét ca thực địa tháng 10, ngày diện rộng (giả thuyết A/B), mức điểm >= 65, kết quả đợt `estimateCloudTop` 30/10.
+- `docs/bien-may-dien-rong-2026-12-05.md` - đọc khi nói tới ngày biển mây diện rộng, thẻ trang chủ, luật H, hay câu hỏi 'sao Skyradar đoán đúng hôm 05/12'.
 - `docs/kiem-chung-ngoai-mau-va-ve-tinh.md` - đọc khi so vệ tinh với người đi, nghi mẫu âm tính, lỗi PWA tự reload, hay số đo đầu tiên của luật đáng đi.
 - `docs/engine-2-8-x-va-diem-needsreview.md` - đọc khi động tới biên ΔH, `observerInCloud`, gió tại chỗ đứng, hindcast, hay thêm/sửa điểm trong thư viện (30/11/2026: thêm 6 điểm từ bài FB sau khi anh xác minh, bỏ 2 điểm không rõ chỗ đứng; 03/12/2026: thêm MU_LA theo plus code anh gửi).
 - `docs/rang-buoc-vat-ly.md` - đọc TRƯỚC khi sửa vật lý engine (nghịch nhiệt, mực áp suất, estimateCloudTop, BLH, gió theo zone, mùa, ensemble).
@@ -204,6 +205,13 @@ không cất bảng đó vào bộ đệm 30 phút/lịch sử. (3) `services/er
 khi 429 theo phút, có nút "Thử lại"; câu `throw` giữ nguyên cho script đọc. (4) Ô "Chọn nhanh" thêm nhóm điểm thư viện thiếu preset.
 (5) `services/viLabels.ts` đổi mã tiếng Anh ra tiếng Việt khi hiển thị (kể cả chữ "nghịch nhiệt ..." trong lời chiến thuật của engine). Test `tests/ui-fixes.test.ts`.
 
+**Thẻ "Biển mây diện rộng" (thử nghiệm) + màn hình đầu gọn (05/12/2026, phiếu g7967).** `services/wideSea.ts` = luật H đăng ký trước
+(4 ô núi, 02-06h, mây thấp >= 45% và RH700 < 50%, `ecmwf_ifs025`, 1 lượt gọi); `components/WideSeaCard.tsx` hiện 7 sáng tới. CHƯA kiểm chứng:
+luôn giữ nhãn "Thử nghiệm", sáng xa hơn `WIDE_SEA_FAR_DAYS` vẽ nét đứt và để dòng riêng, thiếu một ô/giờ là NO_DATA. KHÔNG vào điểm/trạng thái/đáng đi
+(test chặn engine/ranking đọc cờ), không đổi ngưỡng trước khi chấm 15/02/2027. Bản chụp tối ghi thêm `wideSea` (lỗi thì ghi `error`, không hỏng bản chụp).
+Luật bố cục trang chủ (đo ở 390px, trước 1.847px sau ~1.150px): đầu trang một hàng; một nút chính "Đêm nay" + ba nút phụ một hàng; phần ít dùng
+nằm trong `<details>` (form: độ cao đứng + mô hình AI). Thêm tính năng mới thì đừng thêm nút lớn full-width nữa.
+
 ## 🛠️ Quy tắc dev
 
 1. **Mọi call AI qua `executeWithFallback`** — không gọi `ai.models.generateContent` trực tiếp.
@@ -279,7 +287,7 @@ khi 429 theo phút, có nút "Thử lại"; câu `throw` giữ nguyên cho scrip
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 354 test (soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 362 test (thẻ biển mây diện rộng + soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 

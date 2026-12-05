@@ -174,3 +174,8 @@ POST /api/assess (gzip)   <- { weather: 4 mô hình (ecmwf_ifs025, jma, icon, gf
 6. Cờ "đi bộ đường dài" cho điểm thư viện (dữ liệu nhỏ, cần nguồn).
 7. Báo rõ "dự báo tải lúc HH:MM" khi mất mạng (kiểm PWA mình trước).
 8. Khối "mây luồn" riêng: đổi engine, phải qua Luật cổng; chỉ ghi phương án.
+
+## Job đối chứng hỏng sau 28/11, sửa 05/12 (phiếu g7967)
+Lỗi trong log Actions: `Page.goto: Timeout 90000ms` vì chờ `networkidle` (trang không lúc nào im mạng). Nay chờ `domcontentloaded`
++ hàm tải của trang, và mỗi điểm hết giờ được thử lại đúng một lần (điểm đầu hay hụt). Khoảng 29/11 - 04/12 không có bản chụp, không chụp bù.
+Bản `2026-12-05T1330.json` chụp tay ở máy nhà SAU rạng sáng 05/12: chỉ dùng được cho ngày 06/12 trở đi (luật chọn bản chụp tự lo).

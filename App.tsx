@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Header } from './components/Header';
+import { WideSeaCard } from './components/WideSeaCard';
 import { InputForm } from './components/InputForm';
 import { LocationConfirm } from './components/LocationConfirm';
 import { ApiKeyModal } from './components/ApiKeyModal';
@@ -243,19 +244,42 @@ const App: React.FC = () => {
               />
             ) : (
               <div className="animate-fade-in-up">
-                {/* Giá trị tức thì, không cần nhập gì — đặt TRƯỚC form (audit vòng 2) */}
-                <div className="max-w-xl mx-auto mb-4">
+                <WideSeaCard />
+                {/* Một nút chính + ba nút phụ cùng hàng (g7967); bảng chỉ mở khi bấm */}
+                <div className="max-w-xl mx-auto mb-3 space-y-2">
                   <button
                     onClick={() => setShowTonight(v => !v)}
-                    className={`w-full min-h-11 py-3.5 rounded-2xl font-bold text-sm transition-all border flex justify-center items-center gap-2 shadow-lg ${
+                    aria-expanded={showTonight}
+                    className={`w-full min-h-14 px-3 rounded-2xl font-bold text-base transition-all border flex justify-center items-center gap-2 ${
                       showTonight
                         ? 'bg-amber-500/20 text-amber-300 border-amber-500/50'
                         : 'bg-gradient-to-r from-amber-600/90 to-orange-600/90 text-white border-amber-400/50 hover:from-amber-500 hover:to-orange-500'
                     }`}
                   >
                     <span>🌄</span>
-                    <span>{showTonight ? 'Ẩn bảng xếp hạng' : 'Đêm nay đi đâu săn mây? — xếp hạng toàn bộ điểm cho rạng sáng tới'}</span>
+                    <span>{showTonight ? 'Ẩn bảng xếp hạng' : 'Đêm nay đi đâu săn mây?'}</span>
                   </button>
+                  <div className="grid grid-cols-3 gap-2">
+                    {([
+                      ['📅', '7 ngày tới', 'Cuối tuần đi đâu: 7 ngày tới các điểm miền Bắc', showWeek, setShowWeek],
+                      ['🛵', 'Cung đường', 'Cung đường tới điểm săn mây: mưa, sương, gió, lạnh dọc đường', showRoute, setShowRoute],
+                      ['📸', 'Bản chụp', 'Bản chụp dự báo hằng ngày: xem lại 14 ngày qua', showSnaps, setShowSnaps],
+                    ] as const).map(([icon, label, full, on, set]) => (
+                      <button
+                        key={label}
+                        onClick={() => set(v => !v)}
+                        aria-expanded={on}
+                        aria-label={full}
+                        title={full}
+                        className={`min-h-14 rounded-2xl border text-xs font-bold flex flex-col justify-center items-center gap-0.5 transition-all ${
+                          on ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/60' : 'bg-slate-900/80 text-slate-200 border-slate-700 hover:border-slate-500'
+                        }`}
+                      >
+                        <span className="text-lg leading-none" aria-hidden="true">{icon}</span>
+                        <span>{label}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
                 {showTonight && (
                   <TonightRanking
@@ -273,19 +297,6 @@ const App: React.FC = () => {
                   />
                 )}
 
-                <div className="max-w-xl mx-auto mb-4">
-                  <button
-                    onClick={() => setShowWeek(v => !v)}
-                    className={`w-full min-h-11 py-3.5 rounded-2xl font-bold text-sm transition-all border flex justify-center items-center gap-2 shadow-lg ${
-                      showWeek
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
-                        : 'bg-gradient-to-r from-emerald-700/90 to-teal-700/90 text-white border-emerald-400/50 hover:from-emerald-600 hover:to-teal-600'
-                    }`}
-                  >
-                    <span>📅</span>
-                    <span>{showWeek ? 'Ẩn bảng 7 ngày' : 'Cuối tuần đi đâu? - 7 ngày tới các điểm miền Bắc'}</span>
-                  </button>
-                </div>
                 {showWeek && (
                   <WeekRanking
                     today={vnTodayStr()}
@@ -303,20 +314,6 @@ const App: React.FC = () => {
                   />
                 )}
 
-                <div className="max-w-xl mx-auto mb-4">
-                  <button
-                    onClick={() => setShowRoute(v => !v)}
-                    aria-expanded={showRoute}
-                    className={`w-full min-h-11 py-3.5 rounded-2xl font-bold text-sm transition-all border flex justify-center items-center gap-2 shadow-lg ${
-                      showRoute
-                        ? 'bg-orange-500/20 text-orange-300 border-orange-500/50'
-                        : 'bg-gradient-to-r from-orange-700/90 to-rose-700/90 text-white border-orange-400/50 hover:from-orange-600 hover:to-rose-600'
-                    }`}
-                  >
-                    <span>🛵</span>
-                    <span>{showRoute ? 'Ẩn cung đường' : 'Cung đường tới điểm săn mây - mưa, sương, gió, lạnh dọc đường'}</span>
-                  </button>
-                </div>
                 {showRoute && (
                   <React.Suspense fallback={<p className="text-center text-cyan-300 text-sm py-4">Đang mở cung đường...</p>}>
                     <RouteWeather
@@ -334,22 +331,9 @@ const App: React.FC = () => {
                   </React.Suspense>
                 )}
 
-                <div className="max-w-xl mx-auto mb-4">
-                  <button
-                    onClick={() => setShowSnaps(v => !v)}
-                    className={`w-full min-h-11 py-3.5 rounded-2xl font-bold text-sm transition-all border flex justify-center items-center gap-2 shadow-lg ${
-                      showSnaps
-                        ? 'bg-sky-500/20 text-sky-300 border-sky-500/50'
-                        : 'bg-gradient-to-r from-sky-700/90 to-indigo-700/90 text-white border-sky-400/50 hover:from-sky-600 hover:to-indigo-600'
-                    }`}
-                  >
-                    <span>📸</span>
-                    <span>{showSnaps ? 'Ẩn bản chụp hằng ngày' : 'Bản chụp dự báo hằng ngày - xem lại 14 ngày qua'}</span>
-                  </button>
-                </div>
                 {showSnaps && <SnapshotHistory />}
 
-                <div className="mt-4">
+                <div className="mt-3">
                   <InputForm onSubmit={handleInputSubmit} isLoading={isLoading} />
                 </div>
 
@@ -395,8 +379,9 @@ const App: React.FC = () => {
           )}
         </main>
         
-        <footer className="mt-16 text-center text-slate-500 text-sm">
+        <footer className="mt-10 text-center text-slate-500 text-sm">
           <p>© 2026 CloudHunter AI. Dữ liệu mang tính chất tham khảo. Luôn kiểm tra thời tiết thực tế.</p>
+          <p className="mt-1 text-xs">Điểm số do engine tính từ 6 mô hình (ECMWF, GFS, ICON, JMA, UKMO, AIFS); AI Gemini chỉ viết lời bình.</p>
           {/* Ghi công + kênh liên hệ tối thiểu theo điều khoản FOSSGIS/OSM (phiếu gcc29 vòng 3; email liên hệ ghi 19/11, phiếu g35fa) */}
           <p className="mt-2 flex flex-wrap justify-center gap-x-3" data-testid="footer-credits">
             <span>Bản đồ, tìm đường: © <a className="min-h-11 inline-flex items-center underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors</span>

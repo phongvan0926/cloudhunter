@@ -6,40 +6,24 @@ import { getStoredApiKey } from '../services/modelDiscoveryService';
 export const Header: React.FC<{ onOpenApiKey: () => void; compact?: boolean }> = ({ onOpenApiKey, compact }) => {
   const activeKey = getStoredApiKey();
 
-  // compact = đang xem kết quả: bỏ logo lớn + chip giới thiệu (~400px) để phán quyết
-  // nằm ngay màn hình đầu thay vì dưới nếp gấp
+  // Một hàng (g7967): ở 390px phần đầu cũ chiếm ~390px, đẩy dự báo xuống dưới nếp gấp
   return (
-    <header className={`px-4 relative ${compact ? 'pt-4 pb-2' : 'pt-12 pb-8 text-center'}`}>
-      <div className="flex justify-end max-w-5xl mx-auto mb-2">
-        <button
-          onClick={onOpenApiKey}
-          aria-label="Cấu hình Gemini API Key"
-          className={`min-h-11 px-4 py-2 rounded-full text-xs font-bold transition-all border flex items-center gap-1.5 shadow-md ${
-            activeKey 
-              ? 'bg-slate-900/80 text-cyan-400 border-cyan-500/40 hover:border-cyan-400' 
-              : 'bg-rose-950/80 text-rose-300 border-rose-500/50 animate-pulse'
-          }`}
-        >
-          <span>🔑</span>
-          <span>{activeKey ? 'Đã Cấu Hình Key Gemini' : '⚠️ Nhập API Key'}</span>
-        </button>
-      </div>
-
-      {!compact && (
-        <>
-          <h1 className="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 tracking-tighter mb-4 filter drop-shadow-lg">
-            CloudHunter AI v5
-          </h1>
-          <p className="text-slate-400 text-lg max-w-xl mx-auto">
-            Chuyên gia khí tượng lai & dẫn đường cho những kẻ mộng mơ săn mây Tây Bắc.
-          </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            <span className="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-cyan-500 border border-slate-700">Engine deterministic — số không bịa</span>
-            <span className="px-3 py-1 bg-purple-900/40 rounded-full text-xs font-mono text-purple-400 border border-purple-700/50">6 mô hình: ECMWF · GFS · ICON · JMA · UKMO 10km · AIFS (AI)</span>
-            <span className="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-cyan-500 border border-slate-700">🤖 AI Gemini viết lời bình</span>
-          </div>
-        </>
-      )}
+    <header className={`relative max-w-xl mx-auto flex items-center justify-between gap-2 ${compact ? 'py-2 max-w-5xl' : 'py-3'}`}>
+      <h1 className="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 tracking-tight">
+        CloudHunter AI
+      </h1>
+      <button
+        onClick={onOpenApiKey}
+        aria-label="Cấu hình Gemini API Key"
+        className={`min-h-11 min-w-11 px-3 rounded-full text-xs font-bold transition-all border flex items-center justify-center gap-1.5 ${
+          activeKey
+            ? 'bg-slate-900/80 text-cyan-400 border-slate-700 hover:border-cyan-400'
+            : 'bg-rose-950/80 text-rose-300 border-rose-500/50'
+        }`}
+      >
+        <span>🔑</span>
+        <span>{activeKey ? 'Key ✓' : 'Nhập API Key'}</span>
+      </button>
     </header>
   );
 };

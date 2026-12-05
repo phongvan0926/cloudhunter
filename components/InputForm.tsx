@@ -159,25 +159,23 @@ export const InputForm: React.FC<InputFormProps> = ({ onSubmit, isLoading }) => 
   }, []);
 
   return (
-    <div className="bg-slate-800/50 backdrop-blur-md p-6 rounded-2xl border border-slate-700 shadow-xl max-w-xl mx-auto">
-      <h2 className="text-xl font-bold text-cyan-400 mb-6 flex items-center">
-        <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div className="bg-slate-800/50 backdrop-blur-md p-4 rounded-2xl border border-slate-700 shadow-xl max-w-xl mx-auto">
+      <h2 className="text-base font-bold text-cyan-400 mb-3 flex items-center">
+        <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
-        Phân tích theo Lịch trình
+        Xem một điểm cụ thể
       </h2>
       
-      <div className="space-y-6">
+      <div className="space-y-3">
         
         {/* Location Selection Area */}
         <div className="space-y-3">
-            <label className="block text-slate-400 text-sm">Địa điểm săn mây (Location)</label>
-            
-            {/* 1. Quick Select Dropdown (Helper) */}
+                        {/* 1. Quick Select Dropdown (Helper) */}
             <div className="relative">
                 <select
                     onChange={handlePresetChange}
-                    className="w-full bg-slate-900/50 border border-slate-700 rounded-t-lg p-3 text-sm text-cyan-500 font-medium focus:ring-1 focus:ring-cyan-500 outline-none appearance-none cursor-pointer hover:bg-slate-800 transition-colors"
+                    className="w-full bg-slate-900/50 border border-slate-700 rounded-t-lg p-3 min-h-11 text-sm text-cyan-500 font-medium focus:ring-1 focus:ring-cyan-500 outline-none appearance-none cursor-pointer hover:bg-slate-800 transition-colors"
                     defaultValue=""
                 >
                     <option value="" disabled>✨ Chọn nhanh điểm nổi tiếng (Gợi ý)...</option>
@@ -211,10 +209,10 @@ export const InputForm: React.FC<InputFormProps> = ({ onSubmit, isLoading }) => 
                     aria-label="Địa điểm săn mây"
                     value={formData.locationName}
                     onChange={handleChange}
-                    placeholder="Hoặc nhập địa điểm bất kỳ (VD: Đồi Đa Phú, Đà Lạt...)"
-                    className="w-full bg-slate-900 border border-slate-600 border-t-0 rounded-b-lg p-4 text-slate-100 text-lg placeholder-slate-600 focus:ring-2 focus:ring-cyan-500 outline-none transition-all"
+                    placeholder="Hoặc gõ tên nơi khác..."
+                    className="w-full bg-slate-900 border border-slate-600 border-t-0 rounded-b-lg p-3 pr-11 text-slate-100 text-base placeholder-slate-600 focus:ring-2 focus:ring-cyan-500 outline-none transition-all"
                  />
-                 <div className="absolute right-3 top-4 text-slate-500">
+                 <div className="absolute right-3 top-3 text-slate-500">
                     {isSearching ? (
                       <svg className="animate-spin w-6 h-6 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
@@ -253,15 +251,13 @@ export const InputForm: React.FC<InputFormProps> = ({ onSubmit, isLoading }) => 
                  )}
             </div>
             
-            <p className="text-xs text-slate-500 italic">
-               * Nếu nhập thủ công, AI sẽ tự động tìm kiếm thông tin địa hình và độ cao của địa điểm đó.
-            </p>
+
         </div>
 
         {/* Date Range Input */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="block text-slate-400 text-sm mb-2">Từ ngày (Start)</label>
+            <label className="block text-slate-400 text-xs mb-1">Từ ngày</label>
             <input 
               type="date" 
               name="startDate"
@@ -271,7 +267,7 @@ export const InputForm: React.FC<InputFormProps> = ({ onSubmit, isLoading }) => 
             />
           </div>
           <div>
-            <label className="block text-slate-400 text-sm mb-2">Đến ngày (End)</label>
+            <label className="block text-slate-400 text-xs mb-1">Đến ngày</label>
             <input 
               type="date" 
               name="endDate"
@@ -283,6 +279,13 @@ export const InputForm: React.FC<InputFormProps> = ({ onSubmit, isLoading }) => 
           </div>
         </div>
 
+        {/* Ít khi phải đổi: thu lại. ModelSelector vẫn được dựng nên mặc định vẫn tự chọn. */}
+        <details data-testid="form-advanced" className="rounded-lg border border-slate-700 bg-slate-900/40">
+          <summary className="min-h-11 px-3 flex items-center justify-between gap-2 cursor-pointer text-sm text-slate-300">
+            <span>⚙️ Tuỳ chỉnh</span>
+            <span className="text-xs text-slate-400">đứng ở <span className="text-cyan-400 font-mono">{formData.observerAlt?.toLocaleString()}m</span> · mô hình AI</span>
+          </summary>
+          <div className="space-y-3 p-3 pt-1">
         {/* AI Model Selection */}
         {/* Dynamic AI Model Selector (R1-R5) */}
         <div>
@@ -314,13 +317,15 @@ export const InputForm: React.FC<InputFormProps> = ({ onSubmit, isLoading }) => 
             <span>2500m+ (Đỉnh)</span>
           </div>
         </div>
+          </div>
+        </details>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-3">
         <button 
           onClick={() => onSubmit(formData)}
           disabled={isLoading || !isFormValid}
-          className={`w-full py-4 rounded-xl font-bold text-lg tracking-wide transition-all shadow-lg flex justify-center items-center
+          className={`w-full py-3 rounded-xl font-bold text-base tracking-wide transition-all shadow-lg flex justify-center items-center
             ${isLoading || !isFormValid
               ? 'bg-slate-700 text-slate-400 cursor-not-allowed' 
               : 'bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-cyan-900/20'

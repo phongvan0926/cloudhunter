@@ -52,23 +52,30 @@ def main() -> int:
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
         pg = b.new_page(viewport={'width': 1280, 'height': 900}, user_agent=UA)
-        pg.goto('https://skyradar.vn/', wait_until='networkidle', timeout=90000)
+        # KHÔNG chờ 'networkidle': từ cuối 11/2026 trang không lúc nào im mạng, job hết 90 s rồi đỏ (05/12).
+        pg.goto('https://skyradar.vn/', wait_until='domcontentloaded', timeout=90000)
+        pg.wait_for_timeout(8000)
         # Màn chào/đồng ý đổi theo phiên bản trang (19/11 sáng có "Dong y"+"Start", 10h đã không còn):
         # bấm nếu có, rồi kiểm cái thật sự cần là hàm tải dự báo của trang.
         for txt in ('Dong y', 'Đồng ý', 'Start', 'Keep exploring', 'Tiếp tục khám phá'):
             loc = pg.get_by_text(txt, exact=True)
             if loc.count() and loc.first.is_visible():
                 loc.first.click(); pg.wait_for_timeout(500)
-        pg.wait_for_function("()=>typeof window.fetchWeatherData==='function'", timeout=30000)
+        pg.wait_for_function("()=>typeof window.fetchWeatherData==='function'", timeout=60000)
         for i, (k, (la, lo)) in enumerate(pts.items()):
             if i:
                 time.sleep(GAP_S)
-            pg.evaluate('()=>{window.currentSelectedHours=[]}')
-            pg.evaluate(f"window.fetchWeatherData('{la}','{lo}','{k}')")
-            try:
-                pg.wait_for_function("()=>(window.currentSelectedHours||[]).some(h=>h.sanMay&&h.sanMay.verdict)", timeout=45000)
-            except Exception as e:
-                print('LỖI: hết giờ chờ', k, type(e).__name__, file=sys.stderr)  # đọc hụt thì kêu, không ghi []
+            # Điểm đầu hay hết giờ (trang còn đang khởi động): thử lại đúng một lần rồi mới bỏ.
+            for lan in (1, 2):
+                pg.evaluate('()=>{window.currentSelectedHours=[]}')
+                pg.evaluate(f"window.fetchWeatherData('{la}','{lo}','{k}')")
+                try:
+                    pg.wait_for_function("()=>(window.currentSelectedHours||[]).some(h=>h.sanMay&&h.sanMay.verdict)", timeout=45000)
+                    break
+                except Exception as e:
+                    print('LỖI: hết giờ chờ', k, f'lần {lan}', type(e).__name__, file=sys.stderr)  # đọc hụt thì kêu, không ghi []
+                    time.sleep(GAP_S)
+            else:
                 continue
             pg.wait_for_timeout(3000)
             hs = pg.evaluate("()=>(window.currentSelectedHours||[]).filter(h=>h.sanMay&&h.sanMay.verdict).map(h=>({t:h.time,sm:h.sanMay}))")

@@ -17,6 +17,11 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 
 ## 🌟 Điểm khác biệt v5
 
+- ☁️ **Biển mây diện rộng (THỬ NGHIỆM, 05/12/2026)**: thẻ đầu trang chủ báo trong 7 sáng tới sáng nào giống kiểu ngày 05/12
+  (mây thấp phủ nhiều vùng núi miền Bắc, tầng 3 km khô nên dễ có nắng). Luật chưa kiểm chứng, chấm trên ngày mới tới 15/02/2027,
+  không đổi điểm số. Phân tích: `docs/bien-may-dien-rong-2026-12-05.md`.
+- 📱 **Màn hình đầu gọn cho điện thoại**: đầu trang một hàng, một nút "Đêm nay đi đâu săn mây?" và ba nút phụ cùng hàng,
+  phần ít dùng (độ cao đứng, mô hình AI) nằm trong "Tuỳ chỉnh".
 - 🏔️ **Vật lý 2 điểm đúng bản chất**: dữ liệu lấy riêng cho **đáy thung lũng** (nơi biển mây
   hình thành — tự ước tính từ DEM hoặc mặt cắt đã xác thực) và **vị trí bạn đứng** (chỉ để
   tính ΔH so với mặt mây). Nghịch nhiệt so với suy giảm chuẩn 6.5°C/km — không còn "đỉnh
@@ -153,7 +158,7 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 npm install
 npm run dev      # http://localhost:3000
 npm run lint     # type-check
-npm test         # 354 test: soát app trên điện thoại (g988e) + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
+npm test         # 362 test: thẻ biển mây diện rộng + soát app trên điện thoại (g988e) + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
 npm run build
 
 # công cụ kiểm chứng (gọi API thật, không phải unit test)
