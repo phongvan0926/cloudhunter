@@ -307,6 +307,18 @@ function main() {
   // Cho phân tích ngoài (scripts/capped-fog-study.py): sự thật theo ngày, cùng định nghĩa trên.
   // Cho phân tích ngoài: từng dòng (điểm-ngày) đã ghép sự thật, kể cả trạng thái engine.
   if (process.env.DUMP_ROWS) writeFileSync(process.env.DUMP_ROWS, JSON.stringify(allRows.map(({ perModel, ...r }) => r)));
+  // Cho thẻ "Biển mây diện rộng" (07/12/2026, g4788): mỗi điểm, trong các NGÀY DIỆN RỘNG THẬT (cùng định nghĩa ở trên),
+  // có biển mây bao nhiêu ngày. Chỉ ĐẾM, không đổi luật/ngưỡng. Điểm đo bằng vệ tinh nên chủ yếu điểm >= 2400 m.
+  if (process.env.DUMP_WIDE_SPOTS) {
+    const wideTrue = new Set(wideRows.filter(w => w.truth === true).map(w => w.d));
+    const by: Record<string, { name: string; alt: number; sea: number; n: number }> = {};
+    for (const r of frozen.filter(r => wideTrue.has(r.date))) {
+      const e = (by[r.key] ??= { name: r.name, alt: r.observerAlt, sea: 0, n: 0 });
+      e.n++; if (r.truth === 'SEA') e.sea++;
+    }
+    writeFileSync(process.env.DUMP_WIDE_SPOTS, JSON.stringify({ version: 'wide-spots-v1', wideDays: wideTrue.size,
+      dateRange: [...wideTrue].sort().filter((_, i, a) => i === 0 || i === a.length - 1), spots: by }, null, 1));
+  }
   if (process.env.DUMP_WIDE_DAYS) writeFileSync(process.env.DUMP_WIDE_DAYS, JSON.stringify(wideRows.map(({ d, seen, sea, truth }) => ({ d, seen, sea, truth }))));
   const score = (pick: (w: typeof wideRows[0]) => boolean | null, set: typeof wideRows) => {
     let tp = 0, fp = 0, fn = 0, tn = 0;

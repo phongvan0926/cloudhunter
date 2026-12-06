@@ -72,3 +72,21 @@ export async function fetchWideSea(dates: string[]): Promise<WideSeaForecast> {
     clearTimeout(timer);
   }
 }
+
+/** Điểm nào hay có biển mây vào ngày diện rộng THẬT (g4788, 07/12/2026). Chỉ đếm từ bản chụp + vệ tinh, không phải dự báo. */
+export interface WideSpot { key: string; name: string; alt: number; sea: number; n: number }
+export interface WideSpotsFile { wideDays: number; dateRange: [string, string]; spots: Record<string, Omit<WideSpot, 'key'>> }
+export const WIDE_SPOTS_MIN_N = 8;
+export function topWideSpots(f: WideSpotsFile, limit = 8): WideSpot[] {
+  return Object.entries(f.spots).map(([key, v]) => ({ key, ...v }))
+    .filter(x => x.n >= WIDE_SPOTS_MIN_N)
+    .sort((a, b) => b.sea / b.n - a.sea / a.n || b.n - a.n).slice(0, limit);
+}
+let spotsCache: Promise<WideSpotsFile | null> | null = null;
+export function loadWideSpots(base = (import.meta as any).env?.BASE_URL || '/'): Promise<WideSpotsFile | null> {
+  if (!spotsCache) {
+    spotsCache = fetch(`${base}wide-sea-spots.json`).then(r => (r.ok ? r.json() : null)).catch(() => null)
+      .then(d => { if (!d) spotsCache = null; return d; });
+  }
+  return spotsCache;
+}

@@ -17,7 +17,7 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 
 ## 🌟 Điểm khác biệt v5
 
-- ☁️ **Biển mây diện rộng (THỬ NGHIỆM, 05/12/2026)**: thẻ đầu trang chủ báo trong 7 sáng tới sáng nào giống kiểu ngày 05/12
+- ☁️ **Biển mây diện rộng (THỬ NGHIỆM, 05/12/2026)**: thẻ đầu trang chủ báo trong 7 sáng tới sáng nào giống kiểu ngày 05/12 Từ 07/12 bấm vào thẻ (khi có tín hiệu) hiện thêm danh sách điểm hay có biển mây nhất vào ngày diện rộng (`public/wide-sea-spots.json`).
   (mây thấp phủ nhiều vùng núi miền Bắc, tầng 3 km khô nên dễ có nắng). Luật chưa kiểm chứng, chấm trên ngày mới tới 15/02/2027,
   không đổi điểm số. Phân tích: `docs/bien-may-dien-rong-2026-12-05.md`.
 - 📱 **Màn hình đầu gọn cho điện thoại**: đầu trang một hàng, một nút "Đêm nay đi đâu săn mây?" và ba nút phụ cùng hàng,

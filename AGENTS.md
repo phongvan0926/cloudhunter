@@ -210,6 +210,7 @@ khi 429 theo phút, có nút "Thử lại"; câu `throw` giữ nguyên cho scrip
 luôn giữ nhãn "Thử nghiệm", sáng xa hơn `WIDE_SEA_FAR_DAYS` vẽ nét đứt và để dòng riêng, thiếu một ô/giờ là NO_DATA. KHÔNG vào điểm/trạng thái/đáng đi
 (test chặn engine/ranking đọc cờ), không đổi ngưỡng trước khi chấm 15/02/2027. Bản chụp tối ghi thêm `wideSea` (lỗi thì ghi `error`, không hỏng bản chụp;
 gọi qua `scripts/wide-sea-load.ts`: nghỉ 75 s cho qua hạn mức phút, thử 2 lượt, vì tối 05/12 gọi liền sau bảng xếp hạng bị 429).
+Nâng cấp thẻ (07/12/2026, g4788; anh xác nhận 06/12 đúng là ngày diện rộng - H ON cả hindcast 05/12 và 06/12, bản chụp tối 05/12 mất cờ vì 429; Long Cốc, Hang Kia cùng có biển mây): bấm vào thẻ khi có tín hiệu thì hiện "điểm nào hay có biển mây nhất ngày diện rộng" từ `public/wide-sea-spots.json` (sinh bằng `DUMP_WIDE_SPOTS=public/wide-sea-spots.json npx vite-node scripts/calibrate.ts`, chỉ ĐẾM trên ngày diện rộng thật, n >= 8; điểm đo bằng vệ tinh nên toàn điểm cao). KHÔNG đổi luật H/ngưỡng; chấm vẫn 15/02/2027. Chạy lại lệnh trên khi có thêm ngày.
 Luật bố cục trang chủ (đo ở 390px, trước 1.847px sau ~1.150px): đầu trang một hàng; một nút chính "Đêm nay" + ba nút phụ một hàng; phần ít dùng
 nằm trong `<details>` (form: độ cao đứng + mô hình AI). Thêm tính năng mới thì đừng thêm nút lớn full-width nữa.
 Luật bố cục trang KẾT QUẢ ở điện thoại (05/12/2026, phiếu g52d9; đo Chromium 390px, Đỉnh Pha Luông: trang 5.584px -> 4.832px, chữ cách mép 64px -> 32px):

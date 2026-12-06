@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { fetchWideSea, WIDE_SEA, WIDE_SEA_FAR_DAYS, type WideSeaDay, type WideSeaForecast } from '../services/wideSea';
+import { fetchWideSea, loadWideSpots, topWideSpots, WIDE_SEA, WIDE_SEA_FAR_DAYS, type WideSeaDay, type WideSeaForecast, type WideSpotsFile } from '../services/wideSea';
 import { friendlyError } from '../services/errorText';
 import { ageText, OLD_AFTER_MS } from '../services/freshness';
 import { addDaysStr, vnTodayStr } from '../services/weatherService';
@@ -14,6 +14,7 @@ export const WideSeaCard: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
+  const [spots, setSpots] = useState<WideSpotsFile | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -24,6 +25,8 @@ export const WideSeaCard: React.FC = () => {
       .catch(e => { if (alive) setError(friendlyError(String(e?.message ?? e))?.text ?? 'Chưa tải được dự báo biển mây diện rộng.'); });
     return () => { alive = false; };
   }, [attempt]);
+
+  useEffect(() => { if (data?.days.some(d => d.state === 'ON')) loadWideSpots().then(setSpots); }, [data]);
 
   const today = vnTodayStr();
   const farFrom = addDaysStr(today, WIDE_SEA_FAR_DAYS + 1);
@@ -79,6 +82,17 @@ export const WideSeaCard: React.FC = () => {
                 : `mây thấp ${picked.low}% (cần từ ${WIDE_SEA.lowMin}%), độ ẩm tầng 3 km ${picked.rh700}% (cần dưới ${WIDE_SEA.rh700Max}%).`}
               {picked.date >= farFrom && ' Còn xa ngày, dự báo hay đổi.'}
             </p>
+          )}
+          {near.length > 0 && spots && (
+            <div data-testid="wide-sea-spots" className="mt-2 text-xs text-slate-300">
+              <p className="font-bold text-cyan-200">Ngày diện rộng, điểm nào hay có biển mây nhất</p>
+              <ul className="mt-1 grid grid-cols-1 gap-0.5">
+                {topWideSpots(spots).map(x => (
+                  <li key={x.key} className="flex justify-between gap-2"><span>{x.name} <span className="text-slate-500">({x.alt} m)</span></span><span className="font-mono">{x.sea}/{x.n} ngày</span></li>
+                ))}
+              </ul>
+              <p className="mt-1 text-slate-400">Đếm trên {spots.wideDays} ngày diện rộng thật ({dm(spots.dateRange[0])} đến {dm(spots.dateRange[1])}), điểm đo bằng vệ tinh nên toàn điểm cao. Điểm thấp, dễ đi như Hang Kia hay Long Cốc chưa đủ số liệu để xếp. Chỉ là thống kê quá khứ, mở bảng xếp hạng để xem dự báo từng điểm.</p>
+            </div>
           )}
           <details className="mt-1 text-xs text-slate-400">
             <summary className="min-h-11 flex items-center cursor-pointer">Cách đọc và độ tin cậy</summary>

@@ -82,3 +82,13 @@ describe('lấy cờ cho bản chụp tối (ga994)', () => {
     expect((r as { error: string }).error).toContain('hỏng');
   });
 });
+
+describe('điểm hay có biển mây ngày diện rộng (g4788)', () => {
+  it('xếp theo tỉ lệ, bỏ điểm quá ít ngày', async () => {
+    const { topWideSpots } = await import('../services/wideSea');
+    const f: any = { wideDays: 9, dateRange: ['2026-09-06', '2026-12-06'], spots: {
+      A: { name: 'A', alt: 2000, sea: 5, n: 10 }, B: { name: 'B', alt: 2000, sea: 9, n: 10 },
+      C: { name: 'C', alt: 2000, sea: 3, n: 3 } } };
+    expect(topWideSpots(f).map(x => x.key)).toEqual(['B', 'A']);
+  });
+});
