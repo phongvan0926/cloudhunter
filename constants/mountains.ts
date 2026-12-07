@@ -507,4 +507,18 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "A_CLOUD_TRAP",
     aliases: ['mù là', 'mu la', 'bình minh mù là', 'săn mây mù là', 'hồng thái', 'hong thai', 'săn mây hồng thái']
   },
+  // 07/12/2026 (phiếu ga8aa): hai chỗ đứng anh Phong gửi plus code sau khi báo có biển mây sáng 07/12.
+  // Mã đầy đủ khôi phục quanh tâm xã (OSM/Photon), ô liền kề lệch >= 95km; đảo ngược toạ độ ra đúng xã. Độ cao = đúng DEM.
+  CHIENG_KHUONG: {
+    name: "Chiềng Khương (Sơn La)",
+    lat: 20.90476, lon: 103.93420, elevation: 648,   // nguồn: plus code WW3M+WM4 anh Phong gửi 07/12/2026 (gần bản Tiên Sơn, QL4G); DEM 648m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['chiềng khương', 'chieng khuong', 'săn mây chiềng khương']
+  },
+  DEO_CON: {
+    name: "Đèo Cón (Thu Cúc, Phú Thọ)",
+    lat: 21.28106, lon: 104.87169, elevation: 377,   // nguồn: plus code 7VJC+CM anh Phong gửi 07/12/2026 (trên QL32B); DEM 377m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['đèo cón', 'deo con', 'săn mây đèo cón', 'lang mây đèo cón', 'thu cúc']
+  },
 };

@@ -314,3 +314,8 @@ Anh Phong chốt (câu q5f70): điểm máy không chắc thì gắn `needsRevie
   Tên "Mù Là" không thấy trong OSM/tìm web; làng OSM gần nhất Nà Kiếm, Khâu Pồng (~1km).
 - Nhãn `2026-12-02-mu-la` BELOW/THICK/DAWN. Không có bản chụp cặp (điểm chưa có trong thư viện hôm đó), không chụp bù.
 
+
+### 📍 07/12/2026 (phiếu ga8aa): thêm CHIENG_KHUONG và DEO_CON
+- Anh Phong gửi plus code `WW3M+WM4` (Chiềng Khương, Sơn La) và `7VJC+CM` (Thu Cúc, Phú Thọ = Đèo Cón). Khôi phục quanh tâm xã:
+  `7PG5WW3M+WM4` = 20.90476, 103.93420 (QL4G, gần bản Tiên Sơn, DEM 648m); `7PH67VJC+CM` = 21.28106, 104.87169 (QL32B, DEM 377m).
+- Nhãn `2026-12-07-chieng-khuong`, `2026-12-07-deo-con` BELOW/THIN. Không có bản chụp cặp, không chụp bù.
