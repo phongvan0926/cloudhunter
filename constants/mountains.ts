@@ -521,4 +521,12 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "A_CLOUD_TRAP",
     aliases: ['đèo cón', 'deo con', 'săn mây đèo cón', 'lang mây đèo cón', 'thu cúc']
   },
+  // 08/12/2026 (phiếu gf04c): plus code anh Phong gửi kèm bài săn mây "Đèo Tằng Quái Mường Ảng". Mã đầy đủ khôi phục
+  // quanh thị trấn Mường Ảng (OSM/Photon, lệch 4km; ô liền kề >= 99km); đảo ngược ra QL279 đúng xã. Độ cao = đúng DEM.
+  DEO_TANG_QUAI: {
+    name: "Đèo Tằng Quái (Mường Ảng, Điện Biên)",
+    lat: 21.52396, lon: 103.18264, elevation: 913,   // nguồn: plus code G5FM+H3J anh Phong gửi 08/12/2026 (trên QL279); DEM 913m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['tằng quái', 'tang quai', 'đèo tằng quái', 'deo tang quai', 'săn mây tằng quái', 'mường ảng', 'muong ang']
+  },
 };

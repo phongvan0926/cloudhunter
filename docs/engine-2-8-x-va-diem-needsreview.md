@@ -319,3 +319,7 @@ Anh Phong chốt (câu q5f70): điểm máy không chắc thì gắn `needsRevie
 - Anh Phong gửi plus code `WW3M+WM4` (Chiềng Khương, Sơn La) và `7VJC+CM` (Thu Cúc, Phú Thọ = Đèo Cón). Khôi phục quanh tâm xã:
   `7PG5WW3M+WM4` = 20.90476, 103.93420 (QL4G, gần bản Tiên Sơn, DEM 648m); `7PH67VJC+CM` = 21.28106, 104.87169 (QL32B, DEM 377m).
 - Nhãn `2026-12-07-chieng-khuong`, `2026-12-07-deo-con` BELOW/THIN. Không có bản chụp cặp, không chụp bù.
+
+### 📍 08/12/2026 (phiếu gf04c): thêm DEO_TANG_QUAI
+- Anh Phong gửi plus code `G5FM+H3J` kèm bài "Đèo Tằng Quái Mường Ảng". `7PH5G5FM+H3J` = 21.52396, 103.18264 (QL279, DEM 913m).
+- Nhãn `2026-12-08-deo-tang-quai` BELOW/THICK. Không có bản chụp cặp, không chụp bù.
