@@ -331,3 +331,6 @@ Anh Phong chốt (câu q5f70): điểm máy không chắc thì gắn `needsRevie
 ### 📍 09/12/2026 (phiếu gb3d3): thêm PU_XEO
 - Anh Phong gửi plus code `W8F7+P7` (Pù Xèo, Thường Xuân). `7PF7W8F7+P7` = 19.924312, 105.313187 (DEM 685m), cách thị trấn Thường Xuân ~6 km; ô 7PG7 lệch 1 độ nên loại.
 - Nhãn `2026-12-09-pu-xeo` BELOW/THIN (gán spotKey). Không có bản chụp cặp, không chụp bù.
+
+### 09/12/2026 - thêm MUONG_TUONG_DUC_NHAN (phiếu g156f)
+Plus code `XWWJ+X62` (Đức Nhàn, Phú Thọ) anh Phong gửi kèm bài FB "Biển mây Mường Tuổng ngày 9/12". Mã đầy đủ `7PH6XWWJ+X62` (scripts/pluscode.ts): 20,997388 N 104,930516 E, cách xã Đức Nhàn (Photon 21,039 N 104,906 E) ~5 km; ô `7PH7` lệch đúng 1 độ vĩ nên loại. Độ cao = đúng DEM 752 m. Tên "Mường Tuổng" lấy từ bài đăng, chưa đối chiếu địa danh độc lập. Báo cáo người đi 09/12 (THICK) ghi trong `field-reports.json`; điểm vào bản chụp từ tối 09/12, không chụp bù.
