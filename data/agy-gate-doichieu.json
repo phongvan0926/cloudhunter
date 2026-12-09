@@ -1,43 +1,43 @@
 {
  "moiNhat": {
-  "ngay": "2026-12-08",
+  "ngay": "2026-12-09",
   "engine": "engine-2.8.3",
   "hanhDong": "khoa",
   "duDieuKienCham": true,
   "vt": {
-   "n": 420,
-   "ngay": 16,
+   "n": 439,
+   "ngay": 17,
    "baoDung": 6,
    "botSot": 53,
-   "baoNham": 49,
-   "dungKhong": 312
+   "baoNham": 55,
+   "dungKhong": 325
   },
   "field": {
-   "n": 49,
-   "ngay": 16,
-   "baoDung": 6,
-   "botSot": 36,
+   "n": 53,
+   "ngay": 17,
+   "baoDung": 9,
+   "botSot": 37,
    "baoNham": 0,
    "dungKhong": 7
   },
   "nguoiDi": {
-   "n": 38,
-   "ngay": 11,
-   "baoDung": 6,
+   "n": 41,
+   "ngay": 12,
+   "baoDung": 9,
    "botSot": 30,
    "baoNham": 0,
    "dungKhong": 2
   },
   "congG": {
-   "lossFA_vt": 22.4,
+   "lossFA_vt": 20,
    "lossTP_vt": 16.7,
    "lossFA_field": null,
-   "lossTP_field": 16.7,
+   "lossTP_field": 11.1,
    "thieuDuLieuCong_vt": 0,
-   "p5LossFA": 7.9,
-   "p5Hieu": -52.4,
+   "p5LossFA": 6.5,
+   "p5Hieu": -44.3,
    "K": {
-    "K1": "CHUA_DU",
+    "K1": "TRUOT",
     "K2": "TRUOT",
     "K3": "CHUA_DU",
     "K4": "TRUOT",
@@ -812,6 +812,54 @@
     "p5Hieu": -52.4,
     "K": {
      "K1": "CHUA_DU",
+     "K2": "TRUOT",
+     "K3": "CHUA_DU",
+     "K4": "TRUOT",
+     "K5": "TRUOT",
+     "K6": "CHUA_DU"
+    },
+    "ketLuan": "KHONG_GIU"
+   }
+  },
+  {
+   "ngay": "2026-12-09",
+   "engine": "engine-2.8.3",
+   "hanhDong": "khoa",
+   "duDieuKienCham": true,
+   "vt": {
+    "n": 439,
+    "ngay": 17,
+    "baoDung": 6,
+    "botSot": 53,
+    "baoNham": 55,
+    "dungKhong": 325
+   },
+   "field": {
+    "n": 53,
+    "ngay": 17,
+    "baoDung": 9,
+    "botSot": 37,
+    "baoNham": 0,
+    "dungKhong": 7
+   },
+   "nguoiDi": {
+    "n": 41,
+    "ngay": 12,
+    "baoDung": 9,
+    "botSot": 30,
+    "baoNham": 0,
+    "dungKhong": 2
+   },
+   "congG": {
+    "lossFA_vt": 20,
+    "lossTP_vt": 16.7,
+    "lossFA_field": null,
+    "lossTP_field": 11.1,
+    "thieuDuLieuCong_vt": 0,
+    "p5LossFA": 6.5,
+    "p5Hieu": -44.3,
+    "K": {
+     "K1": "TRUOT",
      "K2": "TRUOT",
      "K3": "CHUA_DU",
      "K4": "TRUOT",
