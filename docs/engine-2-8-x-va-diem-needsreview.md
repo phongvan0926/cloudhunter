@@ -334,3 +334,6 @@ Anh Phong chốt (câu q5f70): điểm máy không chắc thì gắn `needsRevie
 
 ### 09/12/2026 - thêm MUONG_TUONG_DUC_NHAN (phiếu g156f)
 Plus code `XWWJ+X62` (Đức Nhàn, Phú Thọ) anh Phong gửi kèm bài FB "Biển mây Mường Tuổng ngày 9/12". Mã đầy đủ `7PH6XWWJ+X62` (scripts/pluscode.ts): 20,997388 N 104,930516 E, cách xã Đức Nhàn (Photon 21,039 N 104,906 E) ~5 km; ô `7PH7` lệch đúng 1 độ vĩ nên loại. Độ cao = đúng DEM 752 m. Tên "Mường Tuổng" lấy từ bài đăng, chưa đối chiếu địa danh độc lập. Báo cáo người đi 09/12 (THICK) ghi trong `field-reports.json`; điểm vào bản chụp từ tối 09/12, không chụp bù.
+
+### 09/12/2026 - thêm SONG_MA_PHONG_SAI (phiếu g8d30)
+Toạ độ DMS `21°04'10"N 103°47'05"E` (= 21,069444 N 103,784722 E) anh Phong gửi kèm bài FB "Sông Mã nhưng lại rất Tà Xùa" (đường bản Phòng Sài, xã Sông Mã, lên xã Phiêng Cằm). Độ cao = đúng DEM 792 m. Photon/Nominatim/Overpass không trả lời lúc kiểm nên địa danh CHƯA đối chiếu độc lập; toạ độ chỉ dựa anh đưa. Báo cáo 09/12 (THICK) trong `field-reports.json`; điểm vào bản chụp từ tối 09/12, không chụp bù.

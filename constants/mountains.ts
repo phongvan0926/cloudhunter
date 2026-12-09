@@ -555,4 +555,13 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "A_CLOUD_TRAP",
     aliases: ['mường tuổng', 'muong tuong', 'mường tuống', 'đức nhàn', 'duc nhan', 'săn mây mường tuổng']
   },
+  // 09/12/2026 (phiếu g8d30): toạ độ 21°04'10"N 103°47'05"E anh Phong gửi kèm bài FB "Tin Tức Sông Mã" ("Sông Mã nhưng lại rất Tà Xùa",
+  // săn mây 6h30-9h, đường bản Phòng Sài xã Sông Mã lên xã Phiêng Cằm). Toạ độ do anh đưa trực tiếp (không giải plus code); nằm quanh khu
+  // trung tâm huyện Sông Mã nhưng Photon/Nominatim/Overpass không trả lời nên CHƯA đối chiếu địa danh độc lập. Độ cao = đúng DEM.
+  SONG_MA_PHONG_SAI: {
+    name: "Đường Phòng Sài - Phiêng Cằm (Sông Mã, Sơn La)",
+    lat: 21.069444, lon: 103.784722, elevation: 792,   // nguồn: toạ độ DMS anh Phong gửi 09/12/2026; DEM 792m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['phòng sài', 'phong sai', 'bản phòng sài', 'phiêng cằm', 'phieng cam', 'sông mã', 'song ma', 'sông mã tà xùa', 'săn mây sông mã']
+  },
 };
