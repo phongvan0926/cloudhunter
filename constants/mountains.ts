@@ -548,7 +548,7 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
   },
   // 09/12/2026 (phiếu g156f): plus code anh Phong gửi kèm bài FB "Biển mây Mường Tuổng ngày 9/12" (xã Đức Nhàn, Phú Thọ).
   // Mã đầy đủ 7PH6XWWJ+X62 (scripts/pluscode.ts, tham chiếu xã Đức Nhàn theo Photon 21,039 N 104,906 E, cách ~5 km; ô 7PH7 lệch đúng 1 độ vĩ nên loại).
-  // Độ cao = đúng DEM. Tên "Mường Tuổng" lấy từ bài đăng, chưa có nguồn địa danh độc lập.
+  // Độ cao = đúng DEM. Phiếu g7ad8 (09/12): anh gửi toạ độ DMS 20°59'50"N 104°55'49"E (cách điểm này 30 m) kèm bài trang 'Mường Tuổng' ghi "Thôn Mường Tuổng, xã Đức Nhàn, Phú Thọ" - xác nhận độc lập tên thôn và xã.
   MUONG_TUONG_DUC_NHAN: {
     name: "Mường Tuổng (Đức Nhàn, Phú Thọ)",
     lat: 20.997388, lon: 104.930516, elevation: 752,   // nguồn: plus code XWWJ+X62 anh Phong gửi 09/12/2026; DEM 752m
