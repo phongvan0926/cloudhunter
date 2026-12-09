@@ -323,3 +323,7 @@ Anh Phong chốt (câu q5f70): điểm máy không chắc thì gắn `needsRevie
 ### 📍 08/12/2026 (phiếu gf04c): thêm DEO_TANG_QUAI
 - Anh Phong gửi plus code `G5FM+H3J` kèm bài "Đèo Tằng Quái Mường Ảng". `7PH5G5FM+H3J` = 21.52396, 103.18264 (QL279, DEM 913m).
 - Nhãn `2026-12-08-deo-tang-quai` BELOW/THICK. Không có bản chụp cặp, không chụp bù.
+
+### 📍 09/12/2026 (phiếu gb1fd): thêm BAN_SUNG_CAO_SON
+- Anh Phong gửi plus code `R49V+WWG` (Cao Sơn, Hoà Bình) kèm bài "Biển mây ở Bản Sưng". `7PG7R49V+WWG` = 20.819813, 105.144828 (DEM 526m, đáy DEM5 116m - có thể là mặt hồ Hoà Bình nên ΔH tính theo đáy này cần xem lại khi chấm).
+- Chưa đối chiếu xã độc lập (Nominatim/Photon không tra được); ô liền kề cách >= 1 độ nên không nhầm ô. Nhãn `2026-12-09-ban-sung` BELOW/THICK. Không có bản chụp cặp, không chụp bù.

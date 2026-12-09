@@ -529,4 +529,13 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "A_CLOUD_TRAP",
     aliases: ['tằng quái', 'tang quai', 'đèo tằng quái', 'deo tang quai', 'săn mây tằng quái', 'mường ảng', 'muong ang']
   },
+  // 09/12/2026 (phiếu gb1fd): plus code anh Phong gửi kèm bài FB "Biển mây ở Bản Sưng" (Bản Sưng Heritage Village, Cao Sơn, Đà Bắc).
+  // Mã đầy đủ 7PG7R49V+WWG (scripts/pluscode.ts, tham chiếu vùng Đà Bắc, ô liền kề >= 1 độ); Photon/Nominatim không tra được xã, nên
+  // vị trí xã chưa đối chiếu độc lập - chỉ dựa plus code. Độ cao = đúng DEM.
+  BAN_SUNG_CAO_SON: {
+    name: "Bản Sưng (Cao Sơn, Đà Bắc, Hòa Bình)",
+    lat: 20.819813, lon: 105.144828, elevation: 526,   // nguồn: plus code R49V+WWG anh Phong gửi 09/12/2026; DEM 526m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['bản sưng', 'ban sung', 'bản sưng heritage', 'ban sung heritage', 'đà bắc', 'da bac', 'hang đạo tiên', 'hang dao tien']
+  },
 };
