@@ -327,3 +327,7 @@ Anh Phong chốt (câu q5f70): điểm máy không chắc thì gắn `needsRevie
 ### 📍 09/12/2026 (phiếu gb1fd): thêm BAN_SUNG_CAO_SON
 - Anh Phong gửi plus code `R49V+WWG` (Cao Sơn, Hoà Bình) kèm bài "Biển mây ở Bản Sưng". `7PG7R49V+WWG` = 20.819813, 105.144828 (DEM 526m, đáy DEM5 116m - có thể là mặt hồ Hoà Bình nên ΔH tính theo đáy này cần xem lại khi chấm).
 - Chưa đối chiếu xã độc lập (Nominatim/Photon không tra được); ô liền kề cách >= 1 độ nên không nhầm ô. Nhãn `2026-12-09-ban-sung` BELOW/THICK. Không có bản chụp cặp, không chụp bù.
+
+### 📍 09/12/2026 (phiếu gb3d3): thêm PU_XEO
+- Anh Phong gửi plus code `W8F7+P7` (Pù Xèo, Thường Xuân). `7PF7W8F7+P7` = 19.924312, 105.313187 (DEM 685m), cách thị trấn Thường Xuân ~6 km; ô 7PG7 lệch 1 độ nên loại.
+- Nhãn `2026-12-09-pu-xeo` BELOW/THIN (gán spotKey). Không có bản chụp cặp, không chụp bù.

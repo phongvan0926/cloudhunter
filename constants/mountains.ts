@@ -538,4 +538,12 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "A_CLOUD_TRAP",
     aliases: ['bản sưng', 'ban sung', 'bản sưng heritage', 'ban sung heritage', 'đà bắc', 'da bac', 'hang đạo tiên', 'hang dao tien']
   },
+  // 09/12/2026 (phiếu gb3d3): plus code anh Phong gửi cho Pù Xèo, Thường Xuân, Thanh Hoá.
+  // Mã đầy đủ 7PF7W8F7+P7 (scripts/pluscode.ts): cách TT Thường Xuân (Photon 19,9036 N 105,3465 E) ~6 km; ô 7PG7 lệch đúng 1 độ vĩ nên loại. Độ cao = đúng DEM.
+  PU_XEO: {
+    name: "Pù Xèo (Thường Xuân, Thanh Hoá)",
+    lat: 19.924312, lon: 105.313187, elevation: 685,   // nguồn: plus code W8F7+P7 anh Phong gửi 09/12/2026; DEM 685m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['pù xèo', 'pu xeo', 'pù xeo', 'pu xèo']
+  },
 };
