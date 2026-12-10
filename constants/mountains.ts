@@ -564,4 +564,14 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "A_CLOUD_TRAP",
     aliases: ['phòng sài', 'phong sai', 'bản phòng sài', 'phiêng cằm', 'phieng cam', 'sông mã', 'song ma', 'sông mã tà xùa', 'săn mây sông mã']
   },
+  // 10/12/2026 (phiếu g7d86): plus code QG74+P68 "Xín Mần, Hà Giang" anh Phong gửi kèm bài FB của Nguyễn Thế Sơn (check-in "Cửa Khẩu Mốc 5 Xín Mần Hà Giang",
+  // "Hôm qua lúc 08:29" tức 09/12, video biển mây). Giải mã: 7PJ6QG74+P68 = 22.764288,104.505578 (scripts/pluscode.ts, tham chiếu vùng Xín Mần;
+  // ô lân cận lệch 1° bị loại), DEM 1.721m. Cách SUOI_THAU 11,5 km nên là điểm riêng. Photon không trả lời nên CHƯA đối chiếu địa danh độc lập
+  // ngoài check-in trong bài. Độ cao = đúng DEM.
+  MOC_5_XIN_MAN: {
+    name: "Cửa khẩu Mốc 5 (Xín Mần, Hà Giang)",
+    lat: 22.764288, lon: 104.505578, elevation: 1721,   // nguồn: plus code QG74+P68 anh Phong gửi 10/12/2026; DEM 1721m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['mốc 5', 'moc 5', 'cửa khẩu mốc 5', 'cua khau moc 5', 'mốc 5 xín mần', 'moc 5 xin man', 'biển mây xín mần']
+  },
 };

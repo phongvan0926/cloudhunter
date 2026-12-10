@@ -339,3 +339,6 @@ Plus code `XWWJ+X62` (Đức Nhàn, Phú Thọ) anh Phong gửi kèm bài FB "Bi
 Toạ độ DMS `21°04'10"N 103°47'05"E` (= 21,069444 N 103,784722 E) anh Phong gửi kèm bài FB "Sông Mã nhưng lại rất Tà Xùa" (đường bản Phòng Sài, xã Sông Mã, lên xã Phiêng Cằm). Độ cao = đúng DEM 792 m. Photon/Nominatim/Overpass không trả lời lúc kiểm nên địa danh CHƯA đối chiếu độc lập; toạ độ chỉ dựa anh đưa. Báo cáo 09/12 (THICK) trong `field-reports.json`; điểm vào bản chụp từ tối 09/12, không chụp bù.
 
 Bổ sung 09/12/2026 (phiếu g7ad8) cho MUONG_TUONG_DUC_NHAN: anh gửi thêm toạ độ DMS `20°59'50"N 104°55'49"E` (20,997222 N 104,930278 E, DEM 752 m), cách điểm đã thêm 30 m, kèm bài trang "Mường Tuổng" ghi "Thôn Mường Tuổng, xã Đức Nhàn, Phú Thọ": tên thôn và xã được xác nhận độc lập, không thêm điểm mới, không sửa toạ độ.
+
+### 10/12/2026 - thêm MOC_5_XIN_MAN (phiếu g7d86)
+Plus code `QG74+P68` (Xín Mần, Hà Giang) anh Phong gửi kèm bài FB check-in "Cửa Khẩu Mốc 5 Xín Mần Hà Giang" (đăng "Hôm qua lúc 08:29" = 09/12). `7PJ6QG74+P68` = 22,764288 N 104,505578 E, DEM 1.721 m; ô lân cận lệch 1° bị loại. Cách SUOI_THAU 11,5 km, CHIEU_LAU_THI 15 km nên là điểm riêng. Photon không trả lời, chưa đối chiếu địa danh độc lập ngoài check-in. Nhãn `2026-12-09-moc-5-xin-man` BELOW/THICK, không có cặp chấm, không chụp bù.
