@@ -917,6 +917,30 @@
   ]
  },
  {
+  "id": "2026-12-11-FANSIPAN-fbd",
+  "spotKey": "FANSIPAN",
+  "locationName": "Fansipan (Nóc nhà Đông Dương)",
+  "date": "2026-12-11",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "timeOfDay": "DAWN",
+  "observedAt": "07:50",
+  "confidence": 0.88,
+  "firstPostAt": "2026-12-11T09:00:49+07:00",
+  "evidence": [
+   {
+    "postedAt": "2026-12-11T09:00:49+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "07:50",
+    "text": "Thời tiết FSP ngày 11/12/2026 hiện tại: Đỉnh Fansipan có biển mây, nắng nhiệt độ 7 độ",
+    "caps": []
+   }
+  ]
+ },
+ {
   "id": "2026-11-27-KEO_LOM-fbd",
   "spotKey": "KEO_LOM",
   "locationName": "Kéo Lồm - Phiêng Pằn (Mai Sơn)",
@@ -1862,9 +1886,9 @@
   "locationName": "Tà Xùa (Sống lưng Khủng Long)",
   "date": "2026-12-10",
   "source": "FB_DISCOVER",
-  "seaLevel": "BELOW",
+  "seaLevel": "UNKNOWN",
   "thickness": "THIN",
-  "confidence": 0.5,
+  "confidence": 0.3,
   "needsReview": true,
   "firstPostAt": "2026-12-10T06:23:28+07:00",
   "evidence": [
@@ -1874,6 +1898,63 @@
     "dateEvidence": "CHU_HOM_NAY",
     "match": "GAN",
     "text": "Biển mây trên đỉnh gió tà xùa 10/12",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postedAt": "2026-12-10T12:16:45+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Biển mây Tà xùa sáng hôm nay . Nhân phẩm tuyệt đối lun ạ",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postedAt": "2026-12-10T19:51:33+07:00",
+    "seaLevel": "NONE",
+    "dateEvidence": "KHONG",
+    "match": "GAN",
+    "text": "Tà Xùa đi canh mây tan, sao người miền Bắc có thể sống 1 nơi đẹp thế này",
+    "caps": [
+     "không có bằng chứng ngày",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-11-TA_XUA_SON_LA-fbd",
+  "spotKey": "TA_XUA_SON_LA",
+  "locationName": "Tà Xùa (Sống lưng Khủng Long)",
+  "date": "2026-12-11",
+  "source": "FB_DISCOVER",
+  "seaLevel": "ABOVE",
+  "confidence": 0.5,
+  "needsReview": true,
+  "firstPostAt": "2026-12-11T06:28:19+07:00",
+  "evidence": [
+   {
+    "postedAt": "2026-12-11T06:28:19+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "tối hôm qua đẹp thế mà sáng nay đang lặn ngụp trong đại dương mây mù",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postedAt": "2026-12-11T15:07:35+07:00",
+    "seaLevel": "NONE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Tà Xùa Farm ngay lúc này 14h40 trời quang hơn rồi ạ",
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
