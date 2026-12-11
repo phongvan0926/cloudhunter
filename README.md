@@ -56,7 +56,7 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
   mùa đốt nương làm mặt trời mọc xỉn màu dù mây đẹp).
 - 🔗 **Link chia sẻ kết quả**: URL tự mang `?spot=&from=&to=&alt=` — gửi cho bạn đồng hành
   là họ mở đúng dự báo đó, không cần mô tả thao tác.
-- 📍 **Phân giải địa danh nhiều tầng có nhãn nguồn**: thư viện **75 điểm đã xác thực (10/12/2026 thêm Cửa khẩu Mốc 5 - Xín Mần, Hà Giang - theo plus code; 09/12/2026 thêm Pù Xèo - Thường Xuân, Thanh Hoá - và Bản Sưng - Cao Sơn, Đà Bắc, Hoà Bình - theo plus code; 08/12/2026 thêm đèo Tằng Quái - Mường Ảng, Điện Biên - theo plus code; 07/12/2026 thêm Chiềng Khương và Đèo Cón theo plus code; 03/12/2026 thêm Mù Là - xã Hồng Thái, Tuyên Quang - theo plus code anh Phong gửi) phủ
+- 📍 **Phân giải địa danh nhiều tầng có nhãn nguồn**: thư viện **76 điểm đã xác thực (11/12/2026 thêm Tiến Tạp Hoá - Chăn Nưa, Sìn Hồ, Lai Châu - theo plus code; 10/12/2026 thêm Cửa khẩu Mốc 5 - Xín Mần, Hà Giang - theo plus code; 09/12/2026 thêm Pù Xèo - Thường Xuân, Thanh Hoá - và Bản Sưng - Cao Sơn, Đà Bắc, Hoà Bình - theo plus code; 08/12/2026 thêm đèo Tằng Quái - Mường Ảng, Điện Biên - theo plus code; 07/12/2026 thêm Chiềng Khương và Đèo Cón theo plus code; 03/12/2026 thêm Mù Là - xã Hồng Thái, Tuyên Quang - theo plus code anh Phong gửi) phủ
   toàn quốc** (Tây Bắc + Hà Giang/Cao Bằng/Quảng Ninh + Bạch Mã, Bà Đen, Măng Đen, cụm
   Đà Lạt, và các điểm "ẩn" như Phình Hồ, Kéo Lồm, Chiềng Công, Đồn Đèn...) →
   Nominatim/Open-Meteo geocoding (tọa độ thật) → AI ước tính (cảnh báo rõ).

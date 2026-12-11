@@ -574,4 +574,14 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "A_CLOUD_TRAP",
     aliases: ['mốc 5', 'moc 5', 'cửa khẩu mốc 5', 'cua khau moc 5', 'mốc 5 xín mần', 'moc 5 xin man', 'biển mây xín mần']
   },
+  // 11/12/2026 (phiếu g5a0b): anh Phong báo sáng nay có biển mây dày tại "762P+5XC Tiến Tạp Hoá, Chăn Nưa - Sìn Hồ, Tủa Sín Chải, Lai Châu".
+  // Giải mã: 7PJ5762P+5XC = 22.250438, 103.237391 (scripts/pluscode.ts, tham chiếu vùng Sìn Hồ 22.30/103.30; ô lân cận lệch 1° bị loại), DEM 1.549m.
+  // Cách SIN_HO 4,8 km nên là điểm riêng. Overpass/Nominatim không trả lời nên CHƯA đối chiếu địa danh độc lập ngoài địa chỉ anh gửi
+  // (toạ độ nằm trong huyện Sìn Hồ, khớp vùng tham chiếu). Độ cao = đúng DEM.
+  TIEN_TAP_HOA_SIN_HO: {
+    name: "Tiến Tạp Hoá (Chăn Nưa, Sìn Hồ, Lai Châu)",
+    lat: 22.250438, lon: 103.237391, elevation: 1549,   // nguồn: plus code 762P+5XC anh Phong gửi 11/12/2026; DEM 1549m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['tiến tạp hoá', 'tien tap hoa', 'tiến tạp hóa', 'tạp hoá tiến', 'chăn nưa', 'chan nua', 'tủa sín chải', 'tua sin chai', 'chăn nưa sìn hồ', 'chan nua sin ho']
+  },
 };
