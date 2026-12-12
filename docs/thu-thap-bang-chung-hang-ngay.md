@@ -60,3 +60,9 @@ Lau Camping Phình Hồ, Mí Pó là reel) đã nằm trong danh sách nhưng kh
   calibrate in riêng (đáng đi trên riêng nguồn này + độ khớp với người đi/FB_AUTO và với vệ tinh), không trộn vào số chính.
   Luật thăng hạng chốt trước (`scripts/fb-discover.ts` DISCOVER_PROMOTE, NHAT-KY 30/11): >= 15 cặp trùng, khớp >= 85%, >= 5 ngày.
 - Địa danh có biển mây ngoài thư viện gom ở `dia-danh-moi.json` của bộ thu (gợi ý thêm điểm, phải xác minh theo luật 8).
+
+## Thu nhãn ÂM (12/12/2026, phiếu g78e5, anh Phong nhờ)
+Vấn đề: mọi truy vấn khám phá đều chứa "biển mây" nên gần như chỉ ra ngày CÓ biển mây; chưa có mẫu ngày mù trùm/âm u như chiều 12/12 ở Tam Đảo (bài VQG Tam Đảo: "không mưa, sương mù dày đặc").
+Sửa ở bộ thu (ngoài repo, `cloudhunter-mxh/kham_pha.py`, bản cũ `.bak-20261212`): thêm 4 truy vấn cố định (20 truy vấn, trần bài 36 -> 44): "không có biển mây", "sương mù dày đặc" + vùng,
+"săn mây thất bại"/"mây mù không thấy gì", "thời tiết hôm nay" + mưa/sương mù/âm u. Bộ gắn nhãn đã có `seaLevel` NONE (không mây dưới chân) và AT_EYE (trong mây), nên không đổi luật nhãn/cổng.
+Chưa đo: số bài âm thật mà 4 truy vấn này gom được (chạy lần đầu 20:30 tối 12/12; xem `kham-pha/2026-12-12/ung-vien.json`). Bài âm vẫn đi qua cổng chứng cứ ngày như bài dương; nguồn vẫn là BÓNG FB_DISCOVER, không vào số chính.
