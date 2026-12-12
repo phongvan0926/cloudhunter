@@ -345,3 +345,6 @@ Plus code `QG74+P68` (Xín Mần, Hà Giang) anh Phong gửi kèm bài FB check-
 
 ### 11/12/2026 - thêm TIEN_TAP_HOA_SIN_HO (phiếu g5a0b)
 Plus code `762P+5XC` (Tiến Tạp Hoá, Chăn Nưa - Sìn Hồ, Tủa Sín Chải, Lai Châu) anh Phong gửi kèm tin 'sáng nay có biển mây dày'. `7PJ5762P+5XC` = 22,250438 N 103,237391 E (scripts/pluscode.ts, tham chiếu Sìn Hồ 22,30/103,30; ô lân cận lệch 1° bị loại), DEM 1.549 m, đáy thung lũng DEM 519 m. Cách SIN_HO 4,8 km nên là điểm riêng. Overpass/Nominatim không trả lời nên chưa đối chiếu địa danh độc lập ngoài địa chỉ anh gửi. Báo cáo 11/12 BELOW/THICK (DAWN theo quy ước, chưa ảnh); điểm vào bản chụp từ tối 11/12 nên không có cặp chấm, không chụp bù.
+
+### 12/12/2026 - thêm XOM_CHU_CAO_PHONG (phiếu g7110)
+Plus code `MCH3+5XR` (Xóm Chu, Cao Phong, Phú Thọ; bài FB Mừng Retreat) anh Phong gửi. `7PG7MCH3+5XR` = 20,677987 N 105,404891 E (scripts/pluscode.ts, tham chiếu Cao Phong 20,69/105,40), DEM 805 m. Cách VONG_LAC ~1 km, thấp hơn 175 m nên là điểm riêng. Chưa đối chiếu địa danh độc lập. Báo cáo 12/12 MIXED/THICK (đoán từ video); điểm vào bản chụp từ tối 12/12, không chụp bù.

@@ -491,6 +491,16 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "A_CLOUD_TRAP",
     aliases: ['vọng lạc', 'vong lac', 'đỉnh vọng lạc', 'hợp phong', 'xóm mừng']
   },
+  // 12/12/2026 (phiếu g7110): anh Phong gửi plus code MCH3+5XR "Xóm Chu, Cao Phong, Phú Thọ" kèm bài FB Mừng Retreat
+  // ("mây kéo từ sáng, 10h vẫn dày chưa tan"). Giải mã: 7PG7MCH3+5XR = 20.677987, 105.404891 (scripts/pluscode.ts, tham chiếu
+  // Cao Phong 20.69/105.40), DEM 805m. Cách VONG_LAC ~1 km nhưng thấp hơn 175m nên là điểm riêng. CHƯA đối chiếu địa danh độc lập
+  // (chỉ có địa chỉ anh gửi, toạ độ nằm trong vùng Cao Phong). Độ cao = đúng DEM.
+  XOM_CHU_CAO_PHONG: {
+    name: "Xóm Chu (Cao Phong, Phú Thọ)",
+    lat: 20.677987, lon: 105.404891, elevation: 805,   // nguồn: plus code MCH3+5XR anh Phong gửi 12/12/2026; DEM 805m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['xóm chu', 'xom chu', 'mừng retreat', 'mung retreat', 'xóm chu cao phong', 'xom chu cao phong']
+  },
   LAU_PHINH_HO: {
     name: "Lau Camping (Phình Hồ)",
     lat: 21.58661, lon: 104.15670, elevation: 1477,   // nguồn: Google Maps "Lau Ecolodge Phình Hồ" H5P4+JMW (anh Phong gửi đúng mã này 30/11/2026, #qe6f2), DEM 1477m; KHÁC điểm PHINH_HO (Trạm Tấu) cách ~40km
