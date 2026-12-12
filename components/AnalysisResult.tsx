@@ -1,3 +1,4 @@
+import { quickGlance } from '../services/quickGlance';
 import React, { useEffect, useMemo, useState } from 'react';
 import { freshnessLine } from '../services/freshness';
 import { viLabel } from '../services/viLabels';
@@ -903,6 +904,15 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
                       <span>📍</span>
                       <span>{dynamicBoundaryNote.text}</span>
                     </div>
+                  )}
+
+                  {/* Nhìn nhanh (gd21a): chỉ hiển thị, sau phán quyết */}
+                  {day.status_code !== 'UNKNOWN' && (
+                    <ul data-testid="quick-glance" aria-label="Nhìn nhanh rạng sáng" className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
+                      {quickGlance(day.technical_indices, day.ensemble?.probRain).map(g => (
+                        <li key={g.key}><span className="text-slate-400">{g.label}: </span><span className="font-mono font-bold text-white">{g.value}</span></li>
+                      ))}
+                    </ul>
                   )}
 
                   {/* Technical Grid */}
