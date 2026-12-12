@@ -703,3 +703,16 @@ Biết trước khi đăng ký (chỉ ĐẾM, chưa chạy mô hình): 159 nhãn
 10. **Đề xuất bật:** K1-K6 đạt ở các lần đánh giá liên tiếp kéo dài >= 7 ngày (một lần trượt thì chuỗi về 0). Đạt cũng CHỈ là đủ điều kiện ĐỀ XUẤT: không có cờ tự bật. Đưa vào kết quả thật là sửa lớn: Luật cổng (agent khí tượng độc lập phản biện, anh duyệt, đổi `ENGINE_VERSION`, README/AGENTS). Không đổi tiêu chí, ngưỡng, lambda, tau, đặc trưng theo kết quả.
 11. **Lỗi đo:** không đọc được kho nhãn/bản chụp, hoặc 0 dòng ghép được thì thoát mã 1, không ghi kết luận. Hôm nay chưa có bản chụp ngày mai thì chỉ cảnh báo (không phải lỗi), vẫn cập nhật bảng.
 Ngoài phạm vi: không đụng điểm/trạng thái/đáng đi/thứ hạng, không đổi `FB_MIN_CONFIDENCE`, không chụp bù, không gọi mạng, không LLM.
+
+### 12/12/2026 - Phiếu g61ca (từ g1df0): GIẢ THUYẾT "ẨM SÁNG" + dữ liệu cho `learner-v2`. ĐĂNG KÝ TRƯỚC, CHƯA CÓ MỘT CON SỐ NÀO ĐỂ NHÌN. Engine KHÔNG đổi
+
+Nguồn ý tưởng: một người săn mây ở Pù Xèo (tệp `tep-gui/20261211-122906-...`): độ ẩm cao giữ lâu theo giờ thì mây lâu tan. Ngưỡng 73%/88%, điểm sương 18-22°C của họ là số mùa hè một điểm, KHÔNG dùng. Anh duyệt làm bước 1 + 2 (g61ca); bước 3 (dòng "nhìn nhanh") để sau.
+
+Vấn đề có số: Fansipan bị bỏ sót 6 lần liên tiếp (02, 03, 04, 09, 10, 11/12), app đều báo DISSIPATING, ΔH +818..+966, người/FB thấy BELOW. Chưa có đặc trưng nào trong bản chụp nói "ẩm sáng còn cao thì mây chưa tan".
+
+1. **Dữ liệu (làm ngay):** bản chụp ghi thêm cột `rhMorn` = trung vị qua các mô hình xếp hạng của % ẩm tương đối 2 m ở ĐÁY THUNG LŨNG, trung bình giờ 07-09h VN ngày được chấm (`aggregateDayModel` -> `rh2m_valley_morning`, biến đã được tải sẵn, 0 lượt gọi thêm). Thiếu mô hình/số thì `null`, không gán 0. CHỈ GHI: không vào điểm/trạng thái/đáng đi/thứ hạng (test `tests/rh-morn.test.ts`). Có từ bản chụp 13/12/2026; KHÔNG vá/chụp bù bản cũ.
+2. **Giả thuyết HM (chấm NGOÀI MẪU, MỘT lần):** trong các dòng điểm-ngày có `status = DISSIPATING` và có nhãn (người đi + FB tin >= 0,6, luật `calibrate`: BELOW/AT_EYE = CÓ), tỉ lệ CÓ khi `rhMorn >= 75` cao hơn khi `rhMorn < 75`. Ngưỡng 75 chốt bây giờ (không nhìn dữ liệu; gần mức 77% lúc 9h20 người đó kể, nhưng đó là ngưỡng đăng ký của ta, không phải của họ), không dò lại.
+3. **Đủ điều kiện chấm:** >= 12 dòng DISSIPATING có nhãn VÀ có `rhMorn`, mỗi nhánh (>= 75 / < 75) >= 4 dòng; hoặc 15/02/2027 (cùng ngày chấm luật H). Dưới mức đó chỉ in đếm. Chấm một lần: hiệu tỉ lệ CÓ (>= 75 trừ < 75) > 0 và bootstrap theo NGÀY (2.000 lần, hạt 20261212) có >= 90% lần > 0. Không đạt thì BÁC, không thử ngưỡng khác (muốn thử ngưỡng khác phải đăng ký giả thuyết mới).
+4. **`learner-v2` (chưa viết mã):** = `learner-v1` + đặc trưng x6 = `rhMorn`/100. Chỉ viết khi có >= 30 dòng nhãn có `rhMorn` (không điền trống dòng cũ), vẫn là BÓNG, không có cờ tự bật; đổi đặc trưng của v1 thì không được, v2 chạy song song với v1 để so cùng dòng. Tiêu chí K1-K6 và luật bật giữ như v1.
+5. **Không làm:** không đổi engine, không đổi `worthGoing`/ngưỡng DISSIPATING, không dùng điểm sương, không dùng số của người kể, không dùng ngày cũ để chọn ngưỡng.
+Rủi ro đã biết: HM chỉ có sức khi `rhMorn` khác nhau giữa các dòng DISSIPATING; nếu mô hình dự báo ẩm luôn ~85-95% ở vùng núi sương thì phép đo vô nghĩa (ghi nhận, vẫn chấm đúng luật trên).

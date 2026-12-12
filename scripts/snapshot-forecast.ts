@@ -61,6 +61,7 @@ rankSpotsForDawn(DATE, m => console.log('   ' + m), { shadow: true }).then(async
       key: r.key, name: r.name, score: r.score, status: r.status,
       agreement: r.agreement, observerAlt: r.elevation, valleyElevation: r.valleyElev,
       cloudTop: r.cloudTop, deltaH: r.deltaH, worthGoing: r.worthGoing, worthGoingBase: r.worthGoingBase, capWatch: r.capWatch,
+      rhMorn: r.rhMorn,   // g61ca: % ẩm 07-09h đáy thung lũng (trung vị mô hình), dữ liệu cho giả thuyết RH sáng; từ bản chụp 13/12/2026
       perModel: r.perModel,
       agyGate: r.agyGate,   // cột BÓNG (gd355): chưa tham gia gì, chấm sau theo NHAT-KY-HIEU-CHINH.md
     })),

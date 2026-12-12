@@ -47,6 +47,7 @@ export interface SpotRank {
   worthGoing: boolean;       // engine-2.8: xem isWorthGoing — KHÔNG suy từ score. Cờ cổng agy bật (g2448): đã qua cổng
   worthGoingBase?: boolean;  // quyết định CloudHunter TRƯỚC cổng agy (chỉ có khi cờ bật; để chấm tiếp)
   agyGate?: AgyGateColumn;   // cột BÓNG phiếu gd355: chỉ ghi vào bản chụp, KHÔNG ảnh hưởng điểm/đáng đi/thứ hạng
+  rhMorn?: number | null;    // g61ca: trung vị (các mô hình) % ẩm 2m đáy thung lũng 07-09h; CHỈ ghi bản chụp, không vào điểm/trạng thái/đáng đi
   capWatch?: CapWatch;       // cờ theo dõi 'giống 14/11' - không ảnh hưởng điểm; optional vì cache cũ
   /**
    * Kết quả TỪNG mô hình, để về sau chấm được mô hình nào đúng trên các ngày đã kiểm chứng.
@@ -60,6 +61,14 @@ export interface SpotRank {
 /** Bảng nào dựng từ bản đã lưu trong máy (service worker trả khi mạng mất/chậm) -> giờ tải của bản đó. */
 const SAVED_COPY = new WeakMap<object, number>();
 export function savedCopyAt(result: object): number | null { return SAVED_COPY.get(result) ?? null; }
+
+/** Trung vị % ẩm 07-09h qua các mô hình có số; không mô hình nào có thì null (không gán 0). */
+export function medianRh(aggs: Record<string, { rh2m_valley_morning?: number }>): number | null {
+  const v = Object.values(aggs).map(a => a.rh2m_valley_morning).filter((x): x is number => typeof x === 'number' && Number.isFinite(x)).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const m = v.length >> 1;
+  return Math.round(v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2);
+}
 
 const BULK_TIMEOUT_MS = 60_000; // gói xếp hạng cả thư viện nặng hơn tra một điểm
 async function fetchJson(url: string): Promise<any> {
@@ -292,6 +301,7 @@ export async function rankSpotsForDawn(
       worthGoing: gatedWorth(baseWorth, gate, gateOn),
       worthGoingBase: gateOn ? baseWorth : undefined,
       capWatch: capWatchOf(aggs),
+      rhMorn: medianRh(aggs),
       agyGate: gate,
       perModel: per.map(x => ({ model: x.model, score: x.score, status: x.status, cloudTop: x.cloudTop })),
     });

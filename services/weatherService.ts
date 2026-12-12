@@ -69,6 +69,7 @@ export interface DayModelData {
   wind925_night: number;      // km/h trung bình đêm trong thung lũng
   precip_night: number;       // mm tổng đêm
   rh2m_valley_night: number;  // % ẩm sát đất thung lũng ban đêm
+  rh2m_valley_morning?: number; // % ẩm sát đất thung lũng TRUNG BÌNH 07-09h (g61ca 12/12/2026): chỉ để GHI bản chụp, engine KHÔNG đọc
   // engine-2.0: profile tầng thật + biến chẩn đoán (optional — model nào không có thì bỏ qua)
   levels?: LevelSample[];     // profile 06h các mực áp suất model này có dữ liệu
   blh_night_min?: number;     // m — boundary layer height tối thiểu ban đêm (GFS mới có)
@@ -426,6 +427,7 @@ export function aggregateDayModel(
   const wind925Dawn = pick(valley, 'wind_speed_925hPa', model, dawnIdxV);
   const wind925Night = pick(valley, 'wind_speed_925hPa', model, nightIdxV);
   const rh2mNight = pick(valley, 'relative_humidity_2m', model, nightIdxV);
+  const rh2mMorning = pick(valley, 'relative_humidity_2m', model, hourIndices(valley.time, dateStr, 7, 9));
   // Thiếu HẲN mây / mưa / gió thì mô hình đó không có dữ liệu ngày này: gán 0 là bịa "trời quang, khô, lặng gió"
   // (kiểm toán 02/12/2026, N10). Đo cùng ngày trên 6 mô hình x 14 điểm: 0 ca thiếu hẳn khi còn nhiệt độ.
   if ([cloudLow, cloudMid, cloudHighDawn, cloudHighNight, precipDawn, precipNight, wind850, wind925Dawn, wind925Night]
@@ -478,6 +480,7 @@ export function aggregateDayModel(
     wind925_night: +avg(wind925Night).toFixed(1),
     precip_night: +sum(precipNight).toFixed(1),
     rh2m_valley_night: rh2mNight.length ? Math.round(avg(rh2mNight)) : NaN,
+    rh2m_valley_morning: rh2mMorning.length ? Math.round(avg(rh2mMorning)) : NaN,
     levels,
     blh_night_min: blhNight.length ? Math.round(Math.min(...blhNight)) : NaN,
     freezing_level: freezing.length ? Math.round(avg(freezing)) : NaN,
