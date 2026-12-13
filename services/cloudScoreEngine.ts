@@ -749,7 +749,7 @@ export function scoreOneModel(
   model: WeatherModelId, m: DayModelData, ctx: DayContext, dateStr: string,
   // Chỉ dùng cho script đo: truyền Infinity để chấm lại bằng luật TRƯỚC engine-2.8.4 trên
   // cùng một mẻ dữ liệu (hai lần fetch không so được — Open-Meteo viết đè quá khứ).
-  opts?: { observerFogMaxDeltaH?: number; observerFogRelaxLowCloud?: number; observerBelowMax?: number; cloudTop?: CloudTopOpts; windDecouple?: boolean }
+  opts?: { observerFogMaxDeltaH?: number; observerFogRelaxLowCloud?: number; observerBelowMax?: number; cloudTop?: CloudTopOpts; windDecouple?: boolean; windAtCloudTop?: boolean }
 ): ModelDayScore {
   const reasons: string[] = [];
   const inv = computeInversion(m, ctx.valleyElevation);
@@ -790,11 +790,18 @@ export function scoreOneModel(
   // Phần còn dùng thật: CẢNH BÁO "gió trên nắp, biển mây tan sớm" - không đổi điểm/trạng thái/đáng đi.
   const decInfo = decoupledCloudWind(m, ctx.valleyElevation, top);
   const dec = opts?.windDecouple ? decInfo : null;
+  // Giả thuyết H-ĐC (đăng ký trước 13/12/2026, NHAT-KY-HIEU-CHINH.md), chỉ bật trong script đo: đỉnh cao đứng trên
+  // mặt mây thì gió xé mây đo ở MẶT MÂY, không phải ở đỉnh.
+  const atTop = !!opts?.windAtCloudTop && useObsWind && top !== null && top < ctx.observerAlt;
+  const windTop = atTop && top! > h850w
+    ? +(m.wind850_dawn_max + (top! - h850w) / (h700w - h850w) * (m.wind700_dawn_max! - m.wind850_dawn_max)).toFixed(1)
+    : seaCapped ? m.wind925_dawn_max : m.wind850_dawn_max;
   const windLevel = dec ? `trong lớp mây (đáy thung lũng → mặt mây ${top}m, Ri khối ${dec.ri === Infinity ? '∞' : dec.ri.toFixed(2)})`
+    : atTop ? `tại mặt mây ${top}m`
     : useObsWind ? `nội suy 850↔700hPa về ${ctx.observerAlt}m`
     : seaCapped ? '925hPa (trong lớp mây)' : '850hPa';
   const wind = assessWind(
-    dec ? dec.wind : useObsWind ? +windAtObs.toFixed(1) : (seaCapped ? m.wind925_dawn_max : m.wind850_dawn_max),
+    dec ? dec.wind : atTop ? windTop : useObsWind ? +windAtObs.toFixed(1) : (seaCapped ? m.wind925_dawn_max : m.wind850_dawn_max),
     ctx.zone);
   const spread = m.t_valley_dawn - m.td_valley_dawn;
   // Ẩm "lớp biển mây" phải đo Ở CHÍNH LỚP MÂY — xem seaLayerRH.

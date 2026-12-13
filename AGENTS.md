@@ -163,6 +163,8 @@ Giả thuyết M "mưa cả ngày hôm trước => sáng sau biển mây diện 
 
 Đợt "cổng gió tách tầng" (28/11/2026, phiếu gb6fe, VIỆC 3 ý 2): luật H (gió trong lớp mây thay gió 850 khi lớp mặt mây -> 850 có Ri khối >= 0,25) ĐÃ BỊ BÁC sau phản biện dù qua 3 tiêu chí hình thức: lợi chính danh 1 ca người đi, 25 ca vệ tinh nhầm thêm, Ri khối lớp dày quá dễ dãi, lỡ gộp cả việc bỏ nhánh gió đỉnh cao. Còn lại: `decoupledCloudWind` sinh dòng cảnh báo "gió 850 trên nắp, có thể tan sớm, lên trước 8h" (không đổi điểm/trạng thái/đáng đi); cờ `windDecouple` (mặc định tắt) + `scripts/ab-winddecouple.ts` chỉ để đo. Biến thể H' (NHAT-KY 28/11) chỉ được chấm trên nhãn MỚI.
 
+Đợt "gió đỉnh cao đo ở lớp mây" H-ĐC (13/12/2026, phiếu gb1c8): đỉnh >= 2.200 m đứng trên mặt mây thì lấy gió ở mặt mây. BÁC trong mẫu (bắt thêm 8 ca người/FB, nhưng báo nhầm vệ tinh +48%, trần đăng ký 10%). Cờ `windAtCloudTop` mặc định tắt, chỉ để đo (`scripts/ab-windtop.ts`); chấm ngoài mẫu một lần 15/02/2027. Đừng bật trước ngày đó.
+
 Đợt "dự báo tại điểm thung lũng" (19/11/2026, ý b skyradar): luật "điểm DEM thấp nhất trong 20 km" ĐÃ BỊ BÁC (báo nhầm 419 -> 612,
 bootstrap ngày [-241, -143]); đừng thử lại cùng luật chọn điểm. Đợt sau nếu làm thì theo đề xuất phản biện trong `NHAT-KY-HIEU-CHINH.md`
 (vùng nhìn thấy, cùng lưu vực, 3-8 km, khác ô mô hình, kiểm cơ chế đầu vào trước). Công cụ: `scripts/replay-valley.ts`, `scripts/ab-valley.ts`.
