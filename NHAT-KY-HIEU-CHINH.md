@@ -716,3 +716,9 @@ Vấn đề có số: Fansipan bị bỏ sót 6 lần liên tiếp (02, 03, 04, 
 4. **`learner-v2` (chưa viết mã):** = `learner-v1` + đặc trưng x6 = `rhMorn`/100. Chỉ viết khi có >= 30 dòng nhãn có `rhMorn` (không điền trống dòng cũ), vẫn là BÓNG, không có cờ tự bật; đổi đặc trưng của v1 thì không được, v2 chạy song song với v1 để so cùng dòng. Tiêu chí K1-K6 và luật bật giữ như v1.
 5. **Không làm:** không đổi engine, không đổi `worthGoing`/ngưỡng DISSIPATING, không dùng điểm sương, không dùng số của người kể, không dùng ngày cũ để chọn ngưỡng.
 Rủi ro đã biết: HM chỉ có sức khi `rhMorn` khác nhau giữa các dòng DISSIPATING; nếu mô hình dự báo ẩm luôn ~85-95% ở vùng núi sương thì phép đo vô nghĩa (ghi nhận, vẫn chấm đúng luật trên).
+
+## 13/12/2026 - Chẩn đoán bỏ sót Chiêu Lầu Thi 13/12 (phiếu g604a). Engine không đổi.
+- Chạy lại (dữ liệu Open-Meteo tải tối 13/12, không phải đúng mẻ bản chụp): cả 3 mô hình DISSIPATING chỉ vì -28 điểm gió. Gió 925 hPa 3-4 km/h, 850 hPa (~1.500 m) 5-8 km/h, 700 hPa (~3.110 m) 53-74 km/h; nhánh đỉnh >= 2.200 m nội suy 850-700 về 2.402 m ra 32-45 km/h > ngưỡng phá 28. Không có khoản này thì 79-81 điểm. Mặt mây mô hình 1.165-2.163 m (vệ tinh 2.074 m), đều dưới đỉnh.
+- Lỗi cơ chế: gió ở cao độ NGƯỜI ĐỨNG đang quyết định biển mây BÊN DƯỚI có tan không.
+- H' (28/11) giữ nguyên nhánh gió đỉnh cao nên KHÔNG chữa được ca này. Cần giả thuyết riêng cho nhánh đỉnh cao, đăng ký trước khi chấm, đưa vào mẻ 15/12.
+- Đếm thô (chưa theo đủ luật calibrate), nhóm DISSIPATING + chỗ đứng >= 2.200 m + ΔH > 250: người đi/FB rạng sáng 22 có / 11 không (16 ca có là Fansipan; mẫu người/FB thiên về ca dương). Vệ tinh >= 2.400 m: 124 có / 456 không, trong đó 241 bị mây cao che. Bỏ thẳng khoản phạt sẽ tăng mạnh báo nhầm theo vệ tinh.
