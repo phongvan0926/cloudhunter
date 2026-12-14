@@ -608,6 +608,44 @@
   ]
  },
  {
+  "id": "2026-12-13-BEST_VIEW_SAPA-fbd",
+  "spotKey": "BEST_VIEW_SAPA",
+  "locationName": "Best View Sa Pa (nhìn xuống thung lũng Mường Hoa)",
+  "date": "2026-12-13",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.5,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-13T20:57:51+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-13T20:57:51+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "Mây lại về trong đêm dự sớm mai 14/12 lại siêu biển mây đỗ tận cửa",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-13T20:58:48+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "Mây lại về trong đêm,dự sớm mai 14/12 lại siêu biển mây đỗ tận cửa",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-14-BINH_LIEU-fbd",
   "spotKey": "BINH_LIEU",
   "locationName": "Bình Liêu - Cao Xiêm (Sống lưng khủng long)",
@@ -760,6 +798,31 @@
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-13-DEO_MA_PI_LENG-fbd",
+  "spotKey": "DEO_MA_PI_LENG",
+  "locationName": "Đèo Mã Pí Lèng (Mèo Vạc)",
+  "date": "2026-12-13",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.4,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-13T16:39:47+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-13T16:39:47+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "Hôm nay săn mây thành công rực rỡ luôn mọi người ơi... tại Đỉnh Đèo Mã Pí Lèng",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
     ]
    }
   ]
@@ -1423,9 +1486,10 @@
   "locationName": "Lau Camping (Phình Hồ)",
   "date": "2026-12-13",
   "source": "FB_DISCOVER",
-  "seaLevel": "ABOVE",
+  "seaLevel": "UNKNOWN",
   "thickness": "THICK",
-  "confidence": 0.65,
+  "confidence": 0.5,
+  "needsReview": true,
   "sellerOnly": true,
   "firstPostAt": "2026-12-13T08:52:00+07:00",
   "evidence": [
@@ -1438,6 +1502,18 @@
     "text": "Cập nhật thời tiết ngày 13/12 Mây mù chưa có biển Mây đẹp như dự báo",
     "caps": [
      "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-13T17:18:44+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "Hoàng hôn ở Lau chiều nay 13/12",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
    }
   ]
@@ -1603,6 +1679,55 @@
   ]
  },
  {
+  "id": "2026-12-12-MI_PO-fbd",
+  "spotKey": "MI_PO",
+  "locationName": "Coffee Mí Pó (thôn Há Súng, Mèo Vạc)",
+  "date": "2026-12-12",
+  "source": "FB_DISCOVER",
+  "seaLevel": "ABOVE",
+  "confidence": 0.2,
+  "needsReview": true,
+  "firstPostAt": "2026-12-12T11:22:31+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-12T11:22:31+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Hà Giang hôm nay sương khói mờ nhân ảnh... Sương trắng xoá, check-in không thấy người",
+    "caps": [
+     "ngày ghi trong chữ"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-13-MI_PO-fbd",
+  "spotKey": "MI_PO",
+  "locationName": "Coffee Mí Pó (thôn Há Súng, Mèo Vạc)",
+  "date": "2026-12-13",
+  "source": "FB_DISCOVER",
+  "seaLevel": "NONE",
+  "confidence": 0.5,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-13T10:12:37+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-13T10:12:37+07:00",
+    "seaLevel": "NONE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "cập nhật thời tiết 13/12",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-11-23-NGAI_THAU_THUONG-fbd",
   "spotKey": "NGAI_THAU_THUONG",
   "locationName": "Ngải Thầu Thượng (Y Tý)",
@@ -1728,6 +1853,31 @@
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-13-PHINH_HO-fbd",
+  "spotKey": "PHINH_HO",
+  "locationName": "Phình Hồ (Trạm Tấu)",
+  "date": "2026-12-13",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.35,
+  "needsReview": true,
+  "firstPostAt": "2026-12-13T08:45:07+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-13T08:45:07+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "GAN",
+    "text": "Biển mây tại xã Phình hồ vẫn phải gọi là cực phẩm các bạn ạ",
+    "caps": [
+     "không có bằng chứng ngày"
     ]
    }
   ]
@@ -2220,6 +2370,31 @@
     "text": "Suối Giàng, bản vùng cao ở trên biển mây. #suoigiang — tại Suối Giàng - Đỉnh núi mờ sương",
     "caps": [
      "không có bằng chứng ngày"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-13-SUOI_GIANG-fbd",
+  "spotKey": "SUOI_GIANG",
+  "locationName": "Suối Giàng (Văn Chấn)",
+  "date": "2026-12-13",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THIN",
+  "confidence": 0.6,
+  "needsReview": true,
+  "firstPostAt": "2026-12-13T22:02:28+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-13T22:02:28+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "khoảnh khắc chiều nay vẫn khiến mình phải thốt lên: WOW! #SuoiGiang",
+    "caps": [
+     "ngày ghi trong chữ"
     ]
    }
   ]
@@ -2780,6 +2955,45 @@
     "dateEvidence": "KHONG",
     "match": "GAN",
     "text": "Ngỡ lên Tà xùa gặp BIỂN MÂY mà gặp HỒ MÂY - rụng TIM nuôn",
+    "caps": [
+     "không có bằng chứng ngày",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-14-TA_XUA_SON_LA-fbd",
+  "spotKey": "TA_XUA_SON_LA",
+  "locationName": "Tà Xùa (Sống lưng Khủng Long)",
+  "date": "2026-12-14",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THIN",
+  "confidence": 0.5,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-14T06:48:01+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-14T06:48:01+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "ngay bây giờ có biển mây ... 4:00 ngày 14/12 hị hị. Vẫn còn sao băng",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-14T10:47:38+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "GAN",
+    "text": "14/2 Tà Xùa lại có thác Mây siêu phẩm, đã 3 ngày liên tiếp có biển mây rồi",
     "caps": [
      "không có bằng chứng ngày",
      "có dấu hiệu bán hàng, không dấu giờ/live"
