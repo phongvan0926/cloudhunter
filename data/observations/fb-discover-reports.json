@@ -576,12 +576,23 @@
   "date": "2026-12-12",
   "source": "FB_DISCOVER",
   "seaLevel": "BELOW",
-  "thickness": "THIN",
-  "confidence": 0.4,
+  "thickness": "THICK",
+  "confidence": 0.65,
   "needsReview": true,
   "sellerOnly": true,
-  "firstPostAt": "2026-12-12T22:41:31+07:00",
+  "firstPostAt": "2026-12-12T08:29:37+07:00",
   "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-12T08:29:37+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "ĐẲNG CẤP BIỂN MÂY HÔM NAY GỌI TÊN “ BEST VIEW”",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
    {
     "postType": "TAI_CHO_TRONG_NGAY",
     "postedAt": "2026-12-12T22:41:31+07:00",
@@ -592,6 +603,32 @@
     "caps": [
      "không có bằng chứng ngày",
      "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-14-BINH_LIEU-fbd",
+  "spotKey": "BINH_LIEU",
+  "locationName": "Bình Liêu - Cao Xiêm (Sống lưng khủng long)",
+  "date": "2026-12-14",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THIN",
+  "confidence": 0.6,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-14T09:48:43+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-14T09:48:43+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Sáng nay, Cao Sơn lại được bao phủ bởi biển mây trắng bồng bềnh",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
     ]
    }
   ]
@@ -1330,6 +1367,31 @@
   ]
  },
  {
+  "id": "2026-12-13-LANG_NHI-fbd",
+  "spotKey": "LANG_NHI",
+  "locationName": "Làng Nhì (Trạm Tấu)",
+  "date": "2026-12-13",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.6,
+  "needsReview": true,
+  "firstPostAt": "2026-12-13T09:01:43+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-13T09:01:43+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Làng nhì đang có mây cả nhà nhé",
+    "caps": [
+     "ngày chỉ theo chữ"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-11-30-LAU_PHINH_HO-fbd",
   "spotKey": "LAU_PHINH_HO",
   "locationName": "Lau Camping (Phình Hồ)",
@@ -1351,6 +1413,31 @@
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-13-LAU_PHINH_HO-fbd",
+  "spotKey": "LAU_PHINH_HO",
+  "locationName": "Lau Camping (Phình Hồ)",
+  "date": "2026-12-13",
+  "source": "FB_DISCOVER",
+  "seaLevel": "ABOVE",
+  "thickness": "THICK",
+  "confidence": 0.65,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-13T08:52:00+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-13T08:52:00+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "Cập nhật thời tiết ngày 13/12 Mây mù chưa có biển Mây đẹp như dự báo",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
     ]
    }
   ]
@@ -1738,6 +1825,34 @@
   ]
  },
  {
+  "id": "2026-12-14-SAN_MAY_O_QUY_HO-fbd",
+  "spotKey": "SAN_MAY_O_QUY_HO",
+  "locationName": "Điểm săn mây Ô Quý Hồ (Sa Pa)",
+  "date": "2026-12-14",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THIN",
+  "timeOfDay": "DAWN",
+  "observedAt": "06:40",
+  "confidence": 0.75,
+  "needsReview": true,
+  "firstPostAt": "2026-12-14T06:56:59+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-14T06:56:59+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "stamp": "06:40",
+    "text": "Cập nhật Biển Mây Ô Quý Hồ sáng 6h40 -14/12/2026",
+    "caps": [
+     "ngày ghi trong chữ"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-11-22-SAPA_HAM_RONG-fbd",
   "spotKey": "SAPA_HAM_RONG",
   "locationName": "Thị trấn Sapa (Hàm Rồng)",
@@ -2015,7 +2130,7 @@
   "source": "FB_DISCOVER",
   "seaLevel": "BELOW",
   "thickness": "THIN",
-  "confidence": 0.4,
+  "confidence": 0.45,
   "needsReview": true,
   "sellerOnly": true,
   "firstPostAt": "2026-12-12T07:10:07+07:00",
@@ -2030,6 +2145,17 @@
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-12T08:50:14+07:00",
+    "seaLevel": "AT_EYE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Biển mây trên Panorama View ngày 12/12/2026",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
     ]
    },
    {

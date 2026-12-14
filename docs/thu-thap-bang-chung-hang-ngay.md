@@ -70,3 +70,12 @@ Chưa đo: số bài âm thật mà 4 truy vấn này gom được (chạy lần
 ## Cổng v2 và mở rộng (14/12/2026, phiếu gf580, anh Phong duyệt)
 Đo trước: 617 bài khám phá chỉ ra 7 nhãn đủ tin; 350 bài bán hàng/tổng hợp bị loại dù có bài ghi rõ ngày. Nay bài loại đó được dùng khi ghi rõ ngày (code đọc, không tin LLM),
 thêm 7 truy vấn (6 nơi + homestay/tour có ngày), trần mở 52 bài/đêm, và nhãn khám phá đủ tin cũng kích phiếu nhập. Luật đăng ký: NHAT-KY-HIEU-CHINH.md 14/12. Vẫn là nguồn BÓNG.
+
+## Trang công khai đọc không đăng nhập (14/12/2026, gdf1f)
+
+Anh Phong duyệt mở rộng nguồn, nhịp chậm. Bộ thu (ngoài repo) đọc thêm 15 trang công khai quanh miền Bắc (và Măng Đen),
+không dùng nick nào: 6 trang mỗi đêm, 9 trang luân phiên, cách nhau 25-40 giây, chỉ lấy bài 3 ngày gần nhất có chữ mây/sương.
+Bài đi chung cổng gắn nhãn và cùng nguồn bóng FB_DISCOVER, không đổi luật thăng hạng. Lượt đầu: 10 trang đọc được 83 bài,
+9 bài mới có mây; nhóm Facebook đòi đăng nhập (3/3) nên bỏ khỏi danh sách, không tìm cách vượt.
+Giới hạn: nhiều trang là nơi kinh doanh, chỉ đăng ngày đẹp, nên nhãn nghiêng về phía CÓ mây; không đăng không phải bằng chứng là không mây.
+Chưa có trang dùng được cho Pha Luông, Pù Luông, Phia Oắc/Cao Bằng, Sìn Hồ.
