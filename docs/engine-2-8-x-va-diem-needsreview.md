@@ -348,3 +348,6 @@ Plus code `762P+5XC` (Tiến Tạp Hoá, Chăn Nưa - Sìn Hồ, Tủa Sín Ch�
 
 ### 12/12/2026 - thêm XOM_CHU_CAO_PHONG (phiếu g7110)
 Plus code `MCH3+5XR` (Xóm Chu, Cao Phong, Phú Thọ; bài FB Mừng Retreat) anh Phong gửi. `7PG7MCH3+5XR` = 20,677987 N 105,404891 E (scripts/pluscode.ts, tham chiếu Cao Phong 20,69/105,40), DEM 805 m. Cách VONG_LAC ~1 km, thấp hơn 175 m nên là điểm riêng. Chưa đối chiếu địa danh độc lập. Báo cáo 12/12 MIXED/THICK (đoán từ video); điểm vào bản chụp từ tối 12/12, không chụp bù.
+
+### 14/12/2026 - thêm SAN_MAY_O_QUY_HO (phiếu g661a)
+Plus code `9Q6R+97` (Sa Pa) anh Phong gửi cho điểm "biển mây Ô Quý Hồ" trong video FB quay bình minh 14/12. `7PJ59Q6R+97` = 22,360938 N 103,790688 E (scripts/pluscode.ts, tham chiếu Sa Pa 22,336/103,843), cách DEO_O_QUY_HO ~1,8 km. Mốc tại chỗ ghi 2.168 m nhưng DEM 1.785 m (các ô quanh 1.706-1.816 m), lệch 383 m: dùng DEM theo luật điểm ngắm; nếu có số đo độ cao thật thì sửa. Báo cáo 14/12 BELOW/THICK/DAWN; điểm vào bản chụp từ tối 14/12, không chụp bù.

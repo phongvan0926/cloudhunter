@@ -237,6 +237,16 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "B_WIND_TUNNEL",
     aliases: ['o quy ho', 'cong troi', 'deo o quy ho', 'ô quy hồ', 'cổng trời', 'o quy ho pass']
   },
+  // 14/12/2026 (phiếu g661a): anh Phong gửi plus code 9Q6R+97 (Sa Pa, Lào Cai) cho điểm săn mây "biển mây Ô Quý Hồ" trong
+  // video FB quay sáng 14/12. 7PJ59Q6R+97 = 22.360938, 103.790688 (scripts/pluscode.ts, tham chiếu Sa Pa 22.336/103.843),
+  // cách đèo ~1,8 km nên là điểm riêng. Biển tại chỗ ghi 2168 m nhưng DEM 1785 m (quanh đó 1706-1816 m): dùng DEM theo luật,
+  // không dùng số quảng cáo. Zone theo đèo Ô Quy Hồ.
+  SAN_MAY_O_QUY_HO: {
+    name: "Điểm săn mây Ô Quý Hồ (Sa Pa)",
+    lat: 22.360938, lon: 103.790688, elevation: 1785,   // nguồn: plus code 9Q6R+97 anh Phong gửi 14/12/2026; DEM 1785m
+    zone: "B_WIND_TUNNEL",
+    aliases: ['biển mây ô quý hồ', 'bien may o quy ho', 'săn mây ô quý hồ', 'san may o quy ho']
+  },
   SI_THAU_CHAI: {
     name: "Sì Thâu Chải",
     lat: 22.3616, lon: 103.6017, elevation: 1460,   // nguồn: OSM bản "Sì Thâu Chải" — độ cao lấy đúng DEM
