@@ -109,11 +109,13 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     aliases: ['ky quan san', 'bach moc luong tu', 'bach moc', 'sang ma sao', 'bạch mộc', 'kqs', 'bach moc lao cai']
   },
   // 14/12/2026 (phiếu ge71a): Ky Quan San là đỉnh chính, đường leo đi qua đỉnh Núi Muối ở lưng chừng. Anh Phong: đứng ở Núi
-  // Muối xem được biển mây là đã đủ, không cần lên đỉnh. Nguồn số đo công bố cho Núi Muối vênh nhau (2100/2800/2840) nên lấy DEM.
+  // Muối xem được biển mây là đã đủ, không cần lên đỉnh. Nguồn số đo công bố cho Núi Muối vênh nhau (2100/2800/2840);
+  // anh Phong chốt 2100 m (phiếu g7d19). Node OSM nằm chỗ DEM 2809 m nên toạ độ còn sai: gắn needsReview tới khi có plus code.
   NUI_MUOI: {
     name: "Núi Muối (đường lên Ky Quan San)",
-    lat: 22.502705, lon: 103.597825, elevation: 2809,   // nguồn: OSM node "Núi Muối" (natural=peak); DEM 2809m
+    lat: 22.502705, lon: 103.597825, elevation: 2100,   // độ cao: anh Phong; toạ độ: OSM node "Núi Muối" (CHƯA khớp, DEM 2809m)
     zone: "A_CLOUD_TRAP",
+    needsReview: 'toạ độ trên bản đồ chưa khớp độ cao 2.100 m của Núi Muối, đang chờ vị trí chính xác',
     aliases: ['núi muối', 'nui muoi', 'đỉnh muối', 'dinh muoi', 'muối']
   },
   NHIU_CO_SAN: {

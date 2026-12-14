@@ -357,3 +357,6 @@ Plus code `72GR+W8` (Mường Bo, Lào Cai) anh Phong gửi kèm bài FB "Biển
 
 ### 14/12/2026 - thêm NUI_MUOI (phiếu ge71a)
 Anh Phong: Ky Quan San là đỉnh chính, muốn lên phải qua đỉnh Núi Muối ở lưng chừng; đứng ở Núi Muối xem được biển mây là đã đủ. Toạ độ = node OSM "Núi Muối" (natural=peak) 22,502705 N 103,597825 E, cách đỉnh chính khoảng 1,2 km; DEM 2809 m. Số đo công bố vênh nhau (2100 m là khu lán, 2800-2840 m cho đỉnh) nên lấy DEM. Bí danh 'muối' chuyển từ KY_QUAN_SAN sang đây. Nhãn biển mây bình minh 14/12 (gf54e) chuyển sang điểm này vì chỗ chụp là Núi Muối; điểm mới nên không có bản chụp 14/12 để chấm, không chụp bù.
+
+### 14/12/2026 - NUI_MUOI cao 2100 m (phiếu g7d19)
+Anh Phong chốt Núi Muối cao 2100 m, thay số DEM 2809 m đã lấy ở ge71a. Node OSM đang dùng nằm ở chỗ DEM 2809 m, lệch hơn 700 m, nên toạ độ không phải chỗ đứng đó: gắn `needsReview` (loại khỏi bảng xếp hạng, hiện cảnh báo khi phân tích) tới khi có plus code. Không đoán toạ độ trên đường mòn. Đáy thung lũng 1602 m đo quanh toạ độ cũ, đo lại khi sửa toạ độ.
