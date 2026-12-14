@@ -252,6 +252,8 @@ function main() {
     const a = discoverAgreement(disc, rows.filter(r => r.truthSrc === 'người đi' || r.truthSrc === 'facebook'));
     console.log(`    khớp có/không với người đi + FB_AUTO: ${a.agree}/${a.pairs.length} (${pct(a.rate)}), ${a.days} ngày độc lập`
       + `  ⇒ ${a.ready ? 'ĐỦ điều kiện ĐỀ XUẤT trộn (anh duyệt)' : `chưa đủ (cần ≥ ${DISCOVER_PROMOTE.MIN_PAIRS} cặp, ≥ ${DISCOVER_PROMOTE.MIN_AGREE * 100}%, ≥ ${DISCOVER_PROMOTE.MIN_DAYS} ngày)`}`);
+    const bh = a.pairs.filter(p => p.seller);
+    console.log(`      trong đó nhãn chỉ từ bài bán hàng/tổng hợp: khớp ${bh.filter(p => p.agree).length}/${bh.length}`);
     for (const x of a.pairs.filter(x => !x.agree)) console.log(`      ✗ ${x.date} ${x.key}: khám phá ${x.discover}, tin cậy ${x.truth}`);
     const s = discoverAgreement(disc, allRows.filter(r => r.truthSrc === 'vệ tinh'));
     console.log(`    khớp với vệ tinh (chỉ tham khảo, vệ tinh mù sương thung lũng): ${s.agree}/${s.pairs.length} (${pct(s.rate)})`);

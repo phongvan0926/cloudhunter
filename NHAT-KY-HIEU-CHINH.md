@@ -731,3 +731,14 @@ Tiêu chí (phải đạt cả 5): (1) bỏ sót người đi+FB không tăng; (
 
 ### 13/12/2026 - ĐĂNG KÝ TRƯỚC chấm H-ĐC ngoài mẫu (phiếu gb1c8)
 Cùng luật, không sửa. Chỉ ngày >= 14/12/2026, chấm MỘT lần ngày 15/02/2027 bằng `scripts/ab-windtop.ts` (lọc ngày). Tiêu chí mới, chọn sau khi xem kết quả trên nên CHỈ có giá trị cho dữ liệu chưa thấy: (1) bỏ sót người+FB không tăng; (2) người+FB bắt thêm >= 5 và >= 2 lần số nhầm thêm; (3) vệ tinh: tỉ lệ có biển mây trong các ca lật cao hơn nền cùng tập >= 10 điểm %; (4) balanced accuracy vệ tinh không giảm. Đạt thì phản biện độc lập rồi mới sửa engine.
+
+### 14/12/2026 - Phiếu gf580: CỔNG NHÃN KHÁM PHÁ v2 (bài bán phòng/tour, tổng hợp tin CÓ GHI NGÀY). ĐĂNG KÝ TRƯỚC KHI CHẠY CỔNG MỚI
+
+Anh Phong: môi giới bán phòng/tour đăng ảnh biển mây mà ghi rõ "hôm nay" hay ngày cụ thể thì vẫn là thông tin có ích, đừng bỏ.
+Đo trước (chỉ đếm bài, không xem app đúng sai): 617 bài khám phá -> 7 nhãn đủ tin; 350 bài BAN_HANG/TONG_HOP bị loại thẳng; 106 bài tin thấp/cần xem (81 do khớp GAN).
+
+Luật v2 (chi tiết `cloudhunter-mxh/README.md`): BAN_HANG/TONG_HOP được dùng khi ảnh có dấu giờ/live (trần 0,75), hoặc code đọc được ĐÚNG MỘT ngày từ câu nguyên văn trong bài
+có chữ mây/sương (trần 0,65); không dự báo/câu hỏi/"sẽ"/%; ngày ghi không sau ngày đăng và không sớm hơn quá 30 ngày; câu "sáng nay" dài >= 60 ký tự lặp nguyên văn ở ngày khác chỉ tính lần đầu.
+Khớp GAN vẫn "cần người xem" (chỗ đứng khác cao độ). Nguồn vẫn là BÓNG FB_DISCOVER: không đổi engine, điểm, đáng đi, sự thật của H/HM/N/H-ĐC, hay luật thăng hạng 30/11.
+Thêm: nhãn chỉ từ bài bán hàng/tổng hợp mang `sellerOnly`; bài loại này thiên về "có mây", nên khi xét thăng hạng phải in riêng số khớp của chúng.
+Nhãn từ 14/12 có thể do v2 sinh (kể cả bài cũ gắn lại): so tỉ lệ trước/sau mốc này thì nhớ cổng đã đổi.

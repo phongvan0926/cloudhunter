@@ -29,9 +29,11 @@ export function toDiscoverRecord(r: any) {
     ...(dawn ? { timeOfDay: 'DAWN', observedAt: first } : {}),
     confidence: r.do_tin,
     needsReview: r.can_nguoi_xem || undefined,
+    // Chỉ toàn bài bán phòng/tour/tổng hợp tin (cổng v2 14/12): thiên về "có mây", phải tách khi chấm thăng hạng.
+    sellerOnly: r.chi_ban_hang || undefined,
     firstPostAt: r.gio_bai_som_nhat,
     evidence: (r.bang_chung || []).map((b: any) => ({
-      postedAt: b.gio_dang, seaLevel: b.seaLevel, dateEvidence: b.bang_chung_ngay, match: b.khop,
+      postType: b.loai_bai, postedAt: b.gio_dang, seaLevel: b.seaLevel, dateEvidence: b.bang_chung_ngay, match: b.khop,
       stamp: b.gio_tren_anh ?? undefined, text: b.trich, caps: b.tran,
     })),
   };

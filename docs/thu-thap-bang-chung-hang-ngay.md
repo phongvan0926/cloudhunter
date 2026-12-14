@@ -66,3 +66,7 @@ Vấn đề: mọi truy vấn khám phá đều chứa "biển mây" nên gần 
 Sửa ở bộ thu (ngoài repo, `cloudhunter-mxh/kham_pha.py`, bản cũ `.bak-20261212`): thêm 4 truy vấn cố định (20 truy vấn, trần bài 36 -> 44): "không có biển mây", "sương mù dày đặc" + vùng,
 "săn mây thất bại"/"mây mù không thấy gì", "thời tiết hôm nay" + mưa/sương mù/âm u. Bộ gắn nhãn đã có `seaLevel` NONE (không mây dưới chân) và AT_EYE (trong mây), nên không đổi luật nhãn/cổng.
 Chưa đo: số bài âm thật mà 4 truy vấn này gom được (chạy lần đầu 20:30 tối 12/12; xem `kham-pha/2026-12-12/ung-vien.json`). Bài âm vẫn đi qua cổng chứng cứ ngày như bài dương; nguồn vẫn là BÓNG FB_DISCOVER, không vào số chính.
+
+## Cổng v2 và mở rộng (14/12/2026, phiếu gf580, anh Phong duyệt)
+Đo trước: 617 bài khám phá chỉ ra 7 nhãn đủ tin; 350 bài bán hàng/tổng hợp bị loại dù có bài ghi rõ ngày. Nay bài loại đó được dùng khi ghi rõ ngày (code đọc, không tin LLM),
+thêm 7 truy vấn (6 nơi + homestay/tour có ngày), trần mở 52 bài/đêm, và nhãn khám phá đủ tin cũng kích phiếu nhập. Luật đăng ký: NHAT-KY-HIEU-CHINH.md 14/12. Vẫn là nguồn BÓNG.
