@@ -351,3 +351,6 @@ Plus code `MCH3+5XR` (Xóm Chu, Cao Phong, Phú Thọ; bài FB Mừng Retreat) a
 
 ### 14/12/2026 - thêm SAN_MAY_O_QUY_HO (phiếu g661a)
 Plus code `9Q6R+97` (Sa Pa) anh Phong gửi cho điểm "biển mây Ô Quý Hồ" trong video FB quay bình minh 14/12. `7PJ59Q6R+97` = 22,360938 N 103,790688 E (scripts/pluscode.ts, tham chiếu Sa Pa 22,336/103,843), cách DEO_O_QUY_HO ~1,8 km. Mốc tại chỗ ghi 2.168 m nhưng DEM 1.785 m (các ô quanh 1.706-1.816 m), lệch 383 m: dùng DEM theo luật điểm ngắm; nếu có số đo độ cao thật thì sửa. Báo cáo 14/12 BELOW/THICK/DAWN; điểm vào bản chụp từ tối 14/12, không chụp bù.
+
+### 14/12/2026 - thêm VAY_RONG_XANH (phiếu g718b)
+Plus code `72GR+W8` (Mường Bo, Lào Cai) anh Phong gửi kèm bài FB "Biển mây Núi Vảy Rồng Xanh, Suối Thầu - Mường Bo". `7PJ672GR+W8` = 22,277312 N 104,040813 E (scripts/pluscode.ts, tham chiếu 22,30/104,00), DEM 936 m. Chưa đối chiếu địa danh độc lập. Bài không ghi ngày quay nên chưa nhập nhãn sự thật.

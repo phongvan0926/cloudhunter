@@ -247,6 +247,16 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "B_WIND_TUNNEL",
     aliases: ['biển mây ô quý hồ', 'bien may o quy ho', 'săn mây ô quý hồ', 'san may o quy ho']
   },
+  // 14/12/2026 (phiếu g718b): anh Phong gửi plus code 72GR+W8 (Mường Bo, Lào Cai) kèm bài FB "Biển mây Núi Vảy Rồng Xanh,
+  // Suối Thầu - Mường Bo". 7PJ672GR+W8 = 22.277312, 104.040813 (scripts/pluscode.ts, tham chiếu 22.30/104.00), DEM 936m
+  // (sườn núi, trong 2 km cao nhất ~1190m). Chưa đối chiếu địa danh độc lập. KHÁC SUOI_THAU (Xín Mần) nên không đặt bí danh
+  // 'suối thầu' ở đây.
+  VAY_RONG_XANH: {
+    name: "Núi Vảy Rồng Xanh (Mường Bo, Sa Pa)",
+    lat: 22.277312, lon: 104.040813, elevation: 936,   // nguồn: plus code 72GR+W8 anh Phong gửi 14/12/2026; DEM 936m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['vảy rồng xanh', 'vay rong xanh', 'núi vảy rồng xanh', 'nui vay rong xanh', 'mường bo', 'muong bo']
+  },
   SI_THAU_CHAI: {
     name: "Sì Thâu Chải",
     lat: 22.3616, lon: 103.6017, elevation: 1460,   // nguồn: OSM bản "Sì Thâu Chải" — độ cao lấy đúng DEM
