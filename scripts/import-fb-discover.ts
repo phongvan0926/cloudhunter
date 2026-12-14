@@ -34,7 +34,7 @@ export function toDiscoverRecord(r: any) {
     firstPostAt: r.gio_bai_som_nhat,
     evidence: (r.bang_chung || []).map((b: any) => ({
       postType: b.loai_bai, postedAt: b.gio_dang, seaLevel: b.seaLevel, dateEvidence: b.bang_chung_ngay, match: b.khop,
-      stamp: b.gio_tren_anh ?? undefined, text: b.trich, caps: b.tran,
+      stamp: b.gio_tren_anh ?? undefined, text: b.loai_bai === 'BAN_HANG' ? undefined /* quảng cáo hay kèm tên cơ sở; kho công khai */ : b.trich, caps: b.tran,
     })),
   };
 }
