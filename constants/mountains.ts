@@ -106,7 +106,15 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     name: "Ky Quan San (Bạch Mộc Lương Tử)",
     lat: 22.5050, lon: 103.5850, elevation: 3046,
     zone: "A_CLOUD_TRAP",
-    aliases: ['ky quan san', 'bach moc luong tu', 'bach moc', 'sang ma sao', 'bạch mộc', 'muối', 'kqs', 'bach moc lao cai']
+    aliases: ['ky quan san', 'bach moc luong tu', 'bach moc', 'sang ma sao', 'bạch mộc', 'kqs', 'bach moc lao cai']
+  },
+  // 14/12/2026 (phiếu ge71a): Ky Quan San là đỉnh chính, đường leo đi qua đỉnh Núi Muối ở lưng chừng. Anh Phong: đứng ở Núi
+  // Muối xem được biển mây là đã đủ, không cần lên đỉnh. Nguồn số đo công bố cho Núi Muối vênh nhau (2100/2800/2840) nên lấy DEM.
+  NUI_MUOI: {
+    name: "Núi Muối (đường lên Ky Quan San)",
+    lat: 22.502705, lon: 103.597825, elevation: 2809,   // nguồn: OSM node "Núi Muối" (natural=peak); DEM 2809m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['núi muối', 'nui muoi', 'đỉnh muối', 'dinh muoi', 'muối']
   },
   NHIU_CO_SAN: {
     name: "Nhìu Cồ San (Sừng Trâu)",

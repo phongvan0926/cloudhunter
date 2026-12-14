@@ -354,3 +354,6 @@ Plus code `9Q6R+97` (Sa Pa) anh Phong gửi cho điểm "biển mây Ô Quý H�
 
 ### 14/12/2026 - thêm VAY_RONG_XANH (phiếu g718b)
 Plus code `72GR+W8` (Mường Bo, Lào Cai) anh Phong gửi kèm bài FB "Biển mây Núi Vảy Rồng Xanh, Suối Thầu - Mường Bo". `7PJ672GR+W8` = 22,277312 N 104,040813 E (scripts/pluscode.ts, tham chiếu 22,30/104,00), DEM 936 m. Chưa đối chiếu địa danh độc lập. Bài không ghi ngày quay nên chưa nhập nhãn sự thật.
+
+### 14/12/2026 - thêm NUI_MUOI (phiếu ge71a)
+Anh Phong: Ky Quan San là đỉnh chính, muốn lên phải qua đỉnh Núi Muối ở lưng chừng; đứng ở Núi Muối xem được biển mây là đã đủ. Toạ độ = node OSM "Núi Muối" (natural=peak) 22,502705 N 103,597825 E, cách đỉnh chính khoảng 1,2 km; DEM 2809 m. Số đo công bố vênh nhau (2100 m là khu lán, 2800-2840 m cho đỉnh) nên lấy DEM. Bí danh 'muối' chuyển từ KY_QUAN_SAN sang đây. Nhãn biển mây bình minh 14/12 (gf54e) chuyển sang điểm này vì chỗ chụp là Núi Muối; điểm mới nên không có bản chụp 14/12 để chấm, không chụp bù.
