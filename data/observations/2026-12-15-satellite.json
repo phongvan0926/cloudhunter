@@ -1,0 +1,4002 @@
+[
+  {
+    "key": "LAO_THAN",
+    "name": "Lảo Thẩn (Y Tý)",
+    "date": "2026-12-15",
+    "verdict": "SEA_CONFIRMED",
+    "observerAlt": 2860,
+    "valleyElevation": 1800,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 3738,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4748,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2440,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2721,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:00",
+        "top_m": 3738,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8241,
+        "emiss": 0.94
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 7775,
+        "emiss": 0.93
+      },
+      {
+        "vn": "07:30",
+        "top_m": 7120,
+        "emiss": 0.94
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "PU_LUONG",
+    "name": "Pù Luông",
+    "date": "2026-12-15",
+    "verdict": "SEA_MARGINAL",
+    "observerAlt": 1700,
+    "valleyElevation": 400,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 1962,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 1715,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:00",
+        "top_m": 1886,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2038,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 2043,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:30",
+        "top_m": null,
+        "emiss": -999.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 1809,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "BACH_MA",
+    "name": "Bạch Mã (Vọng Hải Đài)",
+    "date": "2026-12-15",
+    "verdict": "SEA_MARGINAL",
+    "observerAlt": 1448,
+    "valleyElevation": 211,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 1546,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:30",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "06:00",
+        "top_m": 1429,
+        "emiss": -999.0
+      },
+      {
+        "vn": "06:30",
+        "top_m": 1664,
+        "emiss": 0.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 2037,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "PA_PHACH",
+    "name": "Đỉnh Pa Phách (Mộc Châu, Sơn La)",
+    "date": "2026-12-15",
+    "verdict": "FOGGED_IN",
+    "observerAlt": 1180,
+    "valleyElevation": 475,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 2452,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 2452,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2808,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2212,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:00",
+        "top_m": 2518,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:30",
+        "top_m": 2192,
+        "emiss": 0.66
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "PHA_LUONG",
+    "name": "Đỉnh Pha Luông",
+    "date": "2026-12-15",
+    "verdict": "FOGGED_IN",
+    "observerAlt": 1880,
+    "valleyElevation": 1400,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 2355,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 2326,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2340,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2361,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:00",
+        "top_m": 2355,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:30",
+        "top_m": 2406,
+        "emiss": 0.66
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "HANG_KIA_PA_CO",
+    "name": "Hang Kia - Pà Cò (Thung Mài)",
+    "date": "2026-12-15",
+    "verdict": "FOGGED_IN",
+    "observerAlt": 1483,
+    "valleyElevation": 800,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 2734,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 2222,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2953,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2666,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:00",
+        "top_m": 3427,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:30",
+        "top_m": 2734,
+        "emiss": 0.66
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 3060,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "PUSILUNG",
+    "name": "Pusilung (Biên giới)",
+    "date": "2026-12-15",
+    "verdict": "FOGGED_IN",
+    "observerAlt": 3083,
+    "valleyElevation": 1561,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 3856,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4089,
+        "emiss": 0.64
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2886,
+        "emiss": 0.64
+      },
+      {
+        "vn": "05:30",
+        "top_m": 3856,
+        "emiss": 0.64
+      },
+      {
+        "vn": "06:00",
+        "top_m": 3455,
+        "emiss": 0.64
+      },
+      {
+        "vn": "06:30",
+        "top_m": 4164,
+        "emiss": 0.64
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 3535,
+        "emiss": 0.64
+      },
+      {
+        "vn": "07:30",
+        "top_m": 3922,
+        "emiss": 0.64
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "LUNG_VAN",
+    "name": "Lũng Vân (Nóc nhà xứ Mường)",
+    "date": "2026-12-15",
+    "verdict": "FOGGED_IN",
+    "observerAlt": 1202,
+    "valleyElevation": 715,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 2216,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 1657,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:00",
+        "top_m": 1777,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2652,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 2216,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:30",
+        "top_m": 3394,
+        "emiss": 0.67
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 2776,
+        "emiss": -999.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 1787,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "TAM_DAO",
+    "name": "Tam Đảo",
+    "date": "2026-12-15",
+    "verdict": "FOGGED_IN",
+    "observerAlt": 970,
+    "valleyElevation": 200,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 2054,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 1995,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2002,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2221,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 2107,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:30",
+        "top_m": null,
+        "emiss": -999.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 10215,
+        "emiss": 0.4
+      },
+      {
+        "vn": "07:30",
+        "top_m": 2580,
+        "emiss": 0.46
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "BA_VI",
+    "name": "Đỉnh Ba Vì (Đỉnh Vua)",
+    "date": "2026-12-15",
+    "verdict": "FOGGED_IN",
+    "observerAlt": 1296,
+    "valleyElevation": 100,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 2024,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 1759,
+        "emiss": -999.0
+      },
+      {
+        "vn": "05:00",
+        "top_m": 1738,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2024,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 2538,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:30",
+        "top_m": 3377,
+        "emiss": 0.67
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": -999.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 2453,
+        "emiss": -999.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "MAU_SON",
+    "name": "Mẫu Sơn (Lạng Sơn)",
+    "date": "2026-12-15",
+    "verdict": "FOGGED_IN",
+    "observerAlt": 1155,
+    "valleyElevation": 300,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 2125,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 2332,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2044,
+        "emiss": -999.0
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2182,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 2069,
+        "emiss": -999.0
+      },
+      {
+        "vn": "06:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": null,
+        "emiss": -999.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "BINH_LIEU",
+    "name": "Bình Liêu - Cao Xiêm (Sống lưng khủng long)",
+    "date": "2026-12-15",
+    "verdict": "FOGGED_IN",
+    "observerAlt": 1429,
+    "valleyElevation": 367,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 2638,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 2635,
+        "emiss": 0.68
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2642,
+        "emiss": 0.68
+      },
+      {
+        "vn": "05:30",
+        "top_m": 3068,
+        "emiss": 0.68
+      },
+      {
+        "vn": "06:00",
+        "top_m": 2320,
+        "emiss": 0.68
+      },
+      {
+        "vn": "06:30",
+        "top_m": null,
+        "emiss": -999.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": null,
+        "emiss": -999.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "TA_NANG",
+    "name": "Tà Năng - Phan Dũng",
+    "date": "2026-12-15",
+    "verdict": "FOGGED_IN",
+    "observerAlt": 1100,
+    "valleyElevation": 924,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 2590,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 2539,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2591,
+        "emiss": 0.71
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2590,
+        "emiss": 0.71
+      },
+      {
+        "vn": "06:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "06:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 3008,
+        "emiss": 0.71
+      },
+      {
+        "vn": "07:30",
+        "top_m": 4540,
+        "emiss": 0.41
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "PU_XEO",
+    "name": "Pù Xèo (Thường Xuân, Thanh Hoá)",
+    "date": "2026-12-15",
+    "verdict": "FOGGED_IN",
+    "observerAlt": 685,
+    "valleyElevation": 80,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 1759,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 1652,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:00",
+        "top_m": 1867,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:30",
+        "top_m": 1895,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 1553,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 1559,
+        "emiss": -999.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "MANG_DEN",
+    "name": "Măng Đen",
+    "date": "2026-12-15",
+    "verdict": "CLEAR",
+    "observerAlt": 1200,
+    "valleyElevation": 1031,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": null,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:30",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "06:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "06:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "CAU_DAT",
+    "name": "Đồi chè Cầu Đất (Đà Lạt)",
+    "date": "2026-12-15",
+    "verdict": "CLEAR",
+    "observerAlt": 1500,
+    "valleyElevation": 1350,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": null,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:30",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "06:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "06:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5509,
+        "emiss": 0.31
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "LANG_BIANG",
+    "name": "Núi Lang Biang",
+    "date": "2026-12-15",
+    "verdict": "CLEAR",
+    "observerAlt": 2167,
+    "valleyElevation": 1467,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": null,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:30",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "06:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "06:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "LINH_QUY_PHAP_AN",
+    "name": "Linh Quy Pháp Ấn (Bảo Lộc)",
+    "date": "2026-12-15",
+    "verdict": "CLEAR",
+    "observerAlt": 850,
+    "valleyElevation": 729,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": null,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:30",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "06:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "06:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "TA_XUA_SON_LA",
+    "name": "Tà Xùa (Sống lưng Khủng Long)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1800,
+    "valleyElevation": 700,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 4809,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4809,
+        "emiss": 0.79
+      },
+      {
+        "vn": "05:00",
+        "top_m": 4768,
+        "emiss": 0.79
+      },
+      {
+        "vn": "05:30",
+        "top_m": 4474,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:00",
+        "top_m": 7703,
+        "emiss": 0.94
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8087,
+        "emiss": 1.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 7959,
+        "emiss": 0.99
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5043,
+        "emiss": 0.66
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "SIN_HO",
+    "name": "Sìn Hồ (điểm ngắm ven đường, Lai Châu)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1503,
+    "valleyElevation": 392,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 5636,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 2541,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3033,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 5636,
+        "emiss": 0.77
+      },
+      {
+        "vn": "06:00",
+        "top_m": 6280,
+        "emiss": 0.58
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7928,
+        "emiss": 0.96
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6196,
+        "emiss": 0.95
+      },
+      {
+        "vn": "07:30",
+        "top_m": 3602,
+        "emiss": 0.65
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "XIM_VANG",
+    "name": "Xím Vàng",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1250,
+    "valleyElevation": 1000,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 7948,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4561,
+        "emiss": 0.78
+      },
+      {
+        "vn": "05:00",
+        "top_m": 8719,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8202,
+        "emiss": 0.71
+      },
+      {
+        "vn": "06:00",
+        "top_m": 7501,
+        "emiss": 0.9
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7948,
+        "emiss": 1.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 7505,
+        "emiss": 0.98
+      },
+      {
+        "vn": "07:30",
+        "top_m": 3988,
+        "emiss": 0.66
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "KIM_BON",
+    "name": "Đỉnh Kim Bon (Đồi gió và cỏ)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1100,
+    "valleyElevation": 120,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 4683,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4683,
+        "emiss": 0.79
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3796,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:30",
+        "top_m": 4217,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:00",
+        "top_m": 7594,
+        "emiss": 1.0
+      },
+      {
+        "vn": "06:30",
+        "top_m": 5301,
+        "emiss": 0.56
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 7249,
+        "emiss": 1.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 4600,
+        "emiss": 0.55
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "FANSIPAN",
+    "name": "Fansipan (Nóc nhà Đông Dương)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 3143,
+    "valleyElevation": 1900,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 5562,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4361,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3961,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 6041,
+        "emiss": 0.64
+      },
+      {
+        "vn": "06:00",
+        "top_m": 5562,
+        "emiss": 0.61
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7099,
+        "emiss": 0.93
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6252,
+        "emiss": 0.78
+      },
+      {
+        "vn": "07:30",
+        "top_m": 4226,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "KY_QUAN_SAN",
+    "name": "Ky Quan San (Bạch Mộc Lương Tử)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 3046,
+    "valleyElevation": 900,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 3709,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3709,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3476,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 3686,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:00",
+        "top_m": 6334,
+        "emiss": 0.81
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7139,
+        "emiss": 0.78
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 7859,
+        "emiss": 0.95
+      },
+      {
+        "vn": "07:30",
+        "top_m": 6315,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "NUI_MUOI",
+    "name": "Núi Muối (đường lên Ky Quan San)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2100,
+    "valleyElevation": 1602,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 3709,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3709,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3476,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 3686,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:00",
+        "top_m": 6334,
+        "emiss": 0.81
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7139,
+        "emiss": 0.78
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 7859,
+        "emiss": 0.95
+      },
+      {
+        "vn": "07:30",
+        "top_m": 6315,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "NHIU_CO_SAN",
+    "name": "Nhìu Cồ San (Sừng Trâu)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2965,
+    "valleyElevation": 1000,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 3410,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3410,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2805,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 3407,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:00",
+        "top_m": 5721,
+        "emiss": 0.78
+      },
+      {
+        "vn": "06:30",
+        "top_m": 6059,
+        "emiss": 0.78
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 8348,
+        "emiss": 0.65
+      },
+      {
+        "vn": "07:30",
+        "top_m": 6693,
+        "emiss": 0.8
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "NGU_CHI_SON",
+    "name": "Ngũ Chỉ Sơn",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2858,
+    "valleyElevation": 1200,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 3903,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3830,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3836,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 7198,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 3903,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7115,
+        "emiss": 0.8
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6108,
+        "emiss": 0.71
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5158,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "SAPA_HAM_RONG",
+    "name": "Thị trấn Sapa (Hàm Rồng)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1600,
+    "valleyElevation": 1200,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 6650,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 5938,
+        "emiss": 0.62
+      },
+      {
+        "vn": "05:00",
+        "top_m": 5786,
+        "emiss": 0.55
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8773,
+        "emiss": 0.9
+      },
+      {
+        "vn": "06:00",
+        "top_m": 6650,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:30",
+        "top_m": 6872,
+        "emiss": 0.8
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6373,
+        "emiss": 0.78
+      },
+      {
+        "vn": "07:30",
+        "top_m": 4665,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "NGAI_THAU_THUONG",
+    "name": "Ngải Thầu Thượng (Y Tý)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2190,
+    "valleyElevation": 1500,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 4001,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 5187,
+        "emiss": 0.78
+      },
+      {
+        "vn": "05:00",
+        "top_m": 4001,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 3899,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:00",
+        "top_m": 3821,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7350,
+        "emiss": 0.88
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 5755,
+        "emiss": 0.63
+      },
+      {
+        "vn": "07:30",
+        "top_m": 7021,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "CU_NHU_SAN",
+    "name": "Đỉnh Cú Nhù San",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2662,
+    "valleyElevation": 1200,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 3493,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3493,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2723,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 3438,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:00",
+        "top_m": 5048,
+        "emiss": 0.7
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7258,
+        "emiss": 0.78
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 7500,
+        "emiss": 0.65
+      },
+      {
+        "vn": "07:30",
+        "top_m": 7118,
+        "emiss": 0.75
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "NAM_KANG_HO_TAO",
+    "name": "Nam Kang Ho Tao",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2881,
+    "valleyElevation": 1702,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 6614,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 5675,
+        "emiss": 0.64
+      },
+      {
+        "vn": "05:00",
+        "top_m": 7425,
+        "emiss": 0.92
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8591,
+        "emiss": 1.0
+      },
+      {
+        "vn": "06:00",
+        "top_m": 6148,
+        "emiss": 0.68
+      },
+      {
+        "vn": "06:30",
+        "top_m": 6614,
+        "emiss": 0.92
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 5589,
+        "emiss": 0.74
+      },
+      {
+        "vn": "07:30",
+        "top_m": 4960,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "BAN_HANG_DA",
+    "name": "Bản Hang Đá (Sapa)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1600,
+    "valleyElevation": 1300,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 7092,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 5839,
+        "emiss": 0.63
+      },
+      {
+        "vn": "05:00",
+        "top_m": 6624,
+        "emiss": 0.59
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8807,
+        "emiss": 0.96
+      },
+      {
+        "vn": "06:00",
+        "top_m": 7092,
+        "emiss": 0.78
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7135,
+        "emiss": 0.91
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6358,
+        "emiss": 0.78
+      },
+      {
+        "vn": "07:30",
+        "top_m": 4614,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "BEST_VIEW_SAPA",
+    "name": "Best View Sa Pa (nhìn xuống thung lũng Mường Hoa)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1469,
+    "valleyElevation": 1161,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 6552,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 5636,
+        "emiss": 0.63
+      },
+      {
+        "vn": "05:00",
+        "top_m": 6552,
+        "emiss": 0.62
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8771,
+        "emiss": 0.89
+      },
+      {
+        "vn": "06:00",
+        "top_m": 6017,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:30",
+        "top_m": 6872,
+        "emiss": 0.8
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6324,
+        "emiss": 0.78
+      },
+      {
+        "vn": "07:30",
+        "top_m": 4557,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "DOI_BO_SAPA",
+    "name": "Đồi Bò Sa Pa",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2213,
+    "valleyElevation": 1357,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 4832,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4774,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3915,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8933,
+        "emiss": 0.91
+      },
+      {
+        "vn": "06:00",
+        "top_m": 4832,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:30",
+        "top_m": 6872,
+        "emiss": 0.8
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6376,
+        "emiss": 0.78
+      },
+      {
+        "vn": "07:30",
+        "top_m": 4884,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "PHU_SA_PHIN",
+    "name": "Phu Sa Phìn (Trạm Tấu - Yên Bái)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2865,
+    "valleyElevation": 1735,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 8056,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3707,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 8941,
+        "emiss": 0.62
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8396,
+        "emiss": 1.0
+      },
+      {
+        "vn": "06:00",
+        "top_m": 7665,
+        "emiss": 0.96
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8056,
+        "emiss": 1.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 7444,
+        "emiss": 0.98
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5545,
+        "emiss": 0.55
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "TA_CHI_NHU",
+    "name": "Tà Chì Nhù (Đồi hoa tím)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2979,
+    "valleyElevation": 1200,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 8574,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 6424,
+        "emiss": 0.57
+      },
+      {
+        "vn": "05:00",
+        "top_m": 8348,
+        "emiss": 0.78
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8700,
+        "emiss": 0.96
+      },
+      {
+        "vn": "06:00",
+        "top_m": 8574,
+        "emiss": 0.96
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8685,
+        "emiss": 1.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 8885,
+        "emiss": 0.43
+      },
+      {
+        "vn": "07:30",
+        "top_m": 2338,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "LUNG_CUNG",
+    "name": "Lùng Cúng",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2913,
+    "valleyElevation": 1100,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 6895,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 8764,
+        "emiss": 0.95
+      },
+      {
+        "vn": "05:00",
+        "top_m": 8694,
+        "emiss": 0.97
+      },
+      {
+        "vn": "05:30",
+        "top_m": 6104,
+        "emiss": 0.63
+      },
+      {
+        "vn": "06:00",
+        "top_m": 4413,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:30",
+        "top_m": 6895,
+        "emiss": 0.78
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 3202,
+        "emiss": 0.66
+      },
+      {
+        "vn": "07:30",
+        "top_m": 4421,
+        "emiss": 0.66
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "DEO_KHAU_PHA",
+    "name": "Đèo Khau Phạ",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 940,
+    "valleyElevation": 600,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 9245,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 9589,
+        "emiss": 0.47
+      },
+      {
+        "vn": "05:00",
+        "top_m": 9245,
+        "emiss": 0.58
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8733,
+        "emiss": 0.95
+      },
+      {
+        "vn": "06:00",
+        "top_m": 6614,
+        "emiss": 0.55
+      },
+      {
+        "vn": "06:30",
+        "top_m": 9364,
+        "emiss": 0.5
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 2621,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "DOI_MAM_XOI",
+    "name": "Đồi Mâm Xôi (Mù Cang Chải)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1225,
+    "valleyElevation": 700,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 6745,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 8628,
+        "emiss": 0.93
+      },
+      {
+        "vn": "05:00",
+        "top_m": 8739,
+        "emiss": 0.98
+      },
+      {
+        "vn": "05:30",
+        "top_m": 5809,
+        "emiss": 0.55
+      },
+      {
+        "vn": "06:00",
+        "top_m": 6745,
+        "emiss": 0.55
+      },
+      {
+        "vn": "06:30",
+        "top_m": 6119,
+        "emiss": 0.46
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 5379,
+        "emiss": 0.66
+      },
+      {
+        "vn": "07:30",
+        "top_m": 2776,
+        "emiss": 0.66
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "PUTALENG",
+    "name": "Putaleng",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 3049,
+    "valleyElevation": 800,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 4724,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3580,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3630,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 4724,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:00",
+        "top_m": 5808,
+        "emiss": 0.78
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8507,
+        "emiss": 0.93
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 8036,
+        "emiss": 0.96
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5195,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "TA_LIEN_SON",
+    "name": "Tả Liên Sơn (Cổ Trâu)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2996,
+    "valleyElevation": 1000,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 5330,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3510,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3476,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 5330,
+        "emiss": 0.78
+      },
+      {
+        "vn": "06:00",
+        "top_m": 6360,
+        "emiss": 0.95
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7582,
+        "emiss": 0.92
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 8728,
+        "emiss": 0.98
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5338,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "DEO_O_QUY_HO",
+    "name": "Đèo Ô Quy Hồ",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2035,
+    "valleyElevation": 1700,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 3960,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3960,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3915,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 6780,
+        "emiss": 0.69
+      },
+      {
+        "vn": "06:00",
+        "top_m": 3924,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7115,
+        "emiss": 0.92
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6221,
+        "emiss": 0.73
+      },
+      {
+        "vn": "07:30",
+        "top_m": 4830,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "SAN_MAY_O_QUY_HO",
+    "name": "Điểm săn mây Ô Quý Hồ (Sa Pa)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1785,
+    "valleyElevation": 1323,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 4038,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4038,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3915,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8207,
+        "emiss": 0.71
+      },
+      {
+        "vn": "06:00",
+        "top_m": 3964,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:30",
+        "top_m": 6985,
+        "emiss": 0.8
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6305,
+        "emiss": 0.78
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5047,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "VAY_RONG_XANH",
+    "name": "Núi Vảy Rồng Xanh (Mường Bo, Sa Pa)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 936,
+    "valleyElevation": 258,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 6674,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4293,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 6674,
+        "emiss": 0.8
+      },
+      {
+        "vn": "05:30",
+        "top_m": 7214,
+        "emiss": 0.78
+      },
+      {
+        "vn": "06:00",
+        "top_m": 9248,
+        "emiss": 0.55
+      },
+      {
+        "vn": "06:30",
+        "top_m": 6578,
+        "emiss": 0.78
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6181,
+        "emiss": 0.8
+      },
+      {
+        "vn": "07:30",
+        "top_m": 4946,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "SI_THAU_CHAI",
+    "name": "Sì Thâu Chải",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1460,
+    "valleyElevation": 718,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 5904,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4325,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3914,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 5904,
+        "emiss": 0.54
+      },
+      {
+        "vn": "06:00",
+        "top_m": 6692,
+        "emiss": 0.59
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8743,
+        "emiss": 0.94
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6399,
+        "emiss": 0.8
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5292,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "DEO_PHA_DIN",
+    "name": "Đèo Pha Đin",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1300,
+    "valleyElevation": 760,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 5701,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 8345,
+        "emiss": 1.0
+      },
+      {
+        "vn": "05:00",
+        "top_m": 9965,
+        "emiss": 0.22
+      },
+      {
+        "vn": "05:30",
+        "top_m": 5604,
+        "emiss": 0.37
+      },
+      {
+        "vn": "06:00",
+        "top_m": 5701,
+        "emiss": 0.78
+      },
+      {
+        "vn": "06:30",
+        "top_m": 4581,
+        "emiss": 0.65
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "CUC_TAY_A_PA_CHAI",
+    "name": "Cực Tây A Pa Chải",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1864,
+    "valleyElevation": 941,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 3471,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2153,
+        "emiss": 0.0
+      },
+      {
+        "vn": "06:00",
+        "top_m": 3471,
+        "emiss": 0.64
+      },
+      {
+        "vn": "06:30",
+        "top_m": 3625,
+        "emiss": 0.64
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 3108,
+        "emiss": 0.64
+      },
+      {
+        "vn": "07:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "DEO_THUNG_KHE",
+    "name": "Đèo Thung Khe (Đèo Đá Trắng)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 830,
+    "valleyElevation": 343,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 3303,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 1783,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:00",
+        "top_m": 1903,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:30",
+        "top_m": 3625,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 3303,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:30",
+        "top_m": 3761,
+        "emiss": 0.67
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 2023,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "DEO_MA_PI_LENG",
+    "name": "Đèo Mã Pí Lèng (Mèo Vạc)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1400,
+    "valleyElevation": 350,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 6660,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4153,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 6660,
+        "emiss": 0.55
+      },
+      {
+        "vn": "05:30",
+        "top_m": 9905,
+        "emiss": 0.46
+      },
+      {
+        "vn": "06:00",
+        "top_m": 3688,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:30",
+        "top_m": 9776,
+        "emiss": 0.62
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 9076,
+        "emiss": 0.66
+      },
+      {
+        "vn": "07:30",
+        "top_m": 7689,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "CHIEU_LAU_THI",
+    "name": "Đỉnh Chiêu Lầu Thi",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2402,
+    "valleyElevation": 1000,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 8410,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 8684,
+        "emiss": 0.6
+      },
+      {
+        "vn": "05:00",
+        "top_m": 8424,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:30",
+        "top_m": 6652,
+        "emiss": 0.55
+      },
+      {
+        "vn": "06:00",
+        "top_m": 4381,
+        "emiss": 0.52
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8410,
+        "emiss": 0.98
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 7674,
+        "emiss": 0.78
+      },
+      {
+        "vn": "07:30",
+        "top_m": 7249,
+        "emiss": 0.96
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "TAY_CON_LINH",
+    "name": "Tây Côn Lĩnh",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2428,
+    "valleyElevation": 800,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 5892,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4226,
+        "emiss": 0.55
+      },
+      {
+        "vn": "05:00",
+        "top_m": 8933,
+        "emiss": 0.89
+      },
+      {
+        "vn": "05:30",
+        "top_m": 3271,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:00",
+        "top_m": 5892,
+        "emiss": 0.56
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8532,
+        "emiss": 0.92
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 9348,
+        "emiss": 0.61
+      },
+      {
+        "vn": "07:30",
+        "top_m": 7657,
+        "emiss": 0.98
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "DONG_VAN",
+    "name": "Cao nguyên đá Đồng Văn (Mã Pí Lèng)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1511,
+    "valleyElevation": 1100,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 8767,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4298,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 10535,
+        "emiss": 0.35
+      },
+      {
+        "vn": "05:30",
+        "top_m": 9867,
+        "emiss": 0.5
+      },
+      {
+        "vn": "06:00",
+        "top_m": 3834,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8767,
+        "emiss": 0.78
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 9798,
+        "emiss": 0.47
+      },
+      {
+        "vn": "07:30",
+        "top_m": 7741,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "SA_MU_U_BO",
+    "name": "Sa Mu - U Bò (2756m)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 2756,
+    "valleyElevation": 1400,
+    "valleySrc": "PROFILE",
+    "cloudTopMedian_m": 6113,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4353,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 5628,
+        "emiss": 0.64
+      },
+      {
+        "vn": "05:30",
+        "top_m": 6113,
+        "emiss": 0.62
+      },
+      {
+        "vn": "06:00",
+        "top_m": 8800,
+        "emiss": 0.64
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8347,
+        "emiss": 1.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 8113,
+        "emiss": 0.97
+      },
+      {
+        "vn": "07:30",
+        "top_m": 3775,
+        "emiss": 0.66
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "PHIA_OAC",
+    "name": "Phia Oắc (Cao Bằng)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1931,
+    "valleyElevation": 918,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 9440,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 11218,
+        "emiss": 0.31
+      },
+      {
+        "vn": "05:00",
+        "top_m": 8723,
+        "emiss": 0.79
+      },
+      {
+        "vn": "05:30",
+        "top_m": 9440,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 8587,
+        "emiss": 0.94
+      },
+      {
+        "vn": "06:30",
+        "top_m": 9526,
+        "emiss": 0.66
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 10330,
+        "emiss": 0.29
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5840,
+        "emiss": 0.46
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "BA_DEN",
+    "name": "Núi Bà Đen (Tây Ninh)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 986,
+    "valleyElevation": 80,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 7955,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8674,
+        "emiss": 0.0
+      },
+      {
+        "vn": "06:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7237,
+        "emiss": 0.14
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": -999.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": null,
+        "emiss": -999.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "PHINH_HO",
+    "name": "Phình Hồ (Trạm Tấu)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1080,
+    "valleyElevation": 377,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 8814,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3249,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:00",
+        "top_m": 9344,
+        "emiss": 0.35
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8812,
+        "emiss": 1.0
+      },
+      {
+        "vn": "06:00",
+        "top_m": 8825,
+        "emiss": 1.0
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8814,
+        "emiss": 1.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 8705,
+        "emiss": 1.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5388,
+        "emiss": 0.55
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "LANG_NHI",
+    "name": "Làng Nhì (Trạm Tấu)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 950,
+    "valleyElevation": 945,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 8717,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 2332,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:00",
+        "top_m": 4711,
+        "emiss": 0.35
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8738,
+        "emiss": 1.0
+      },
+      {
+        "vn": "06:00",
+        "top_m": 8764,
+        "emiss": 1.0
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8717,
+        "emiss": 1.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 8537,
+        "emiss": 1.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5267,
+        "emiss": 0.61
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "TA_LENG_SAN_MAY",
+    "name": "Đồi săn mây Tả Lèng (Lai Châu)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1360,
+    "valleyElevation": 786,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 5815,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3029,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2912,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 6129,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:00",
+        "top_m": 5815,
+        "emiss": 0.78
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8503,
+        "emiss": 0.8
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 8299,
+        "emiss": 0.97
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5691,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "NGOC_SON_LAC_SON",
+    "name": "Điểm săn mây Ngọc Sơn (Lạc Sơn)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 390,
+    "valleyElevation": 80,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 2032,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3353,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:00",
+        "top_m": 1958,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:30",
+        "top_m": 1813,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 2105,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 1485,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 1700,
+        "emiss": 0.67
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "KEO_LOM",
+    "name": "Kéo Lồm - Phiêng Pằn (Mai Sơn)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 860,
+    "valleyElevation": 753,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 7872,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "05:00",
+        "top_m": 11934,
+        "emiss": 0.26
+      },
+      {
+        "vn": "05:30",
+        "top_m": 7577,
+        "emiss": 0.97
+      },
+      {
+        "vn": "06:00",
+        "top_m": 8039,
+        "emiss": 1.0
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7705,
+        "emiss": 0.98
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6754,
+        "emiss": 0.31
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5661,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "DON_DEN",
+    "name": "Đồn Đèn (Ba Bể)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 660,
+    "valleyElevation": 173,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 8510,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 2503,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 12057,
+        "emiss": 0.28
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8510,
+        "emiss": 0.79
+      },
+      {
+        "vn": "06:00",
+        "top_m": 6168,
+        "emiss": 0.44
+      },
+      {
+        "vn": "06:30",
+        "top_m": 9418,
+        "emiss": 0.64
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 9168,
+        "emiss": 0.81
+      },
+      {
+        "vn": "07:30",
+        "top_m": 10738,
+        "emiss": 0.3
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "BAN_NA",
+    "name": "Điểm săn mây Bản Nà (Tân Yên)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 740,
+    "valleyElevation": 469,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 3546,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4103,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2823,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:30",
+        "top_m": 3546,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:00",
+        "top_m": 8682,
+        "emiss": 0.79
+      },
+      {
+        "vn": "06:30",
+        "top_m": 2396,
+        "emiss": 0.66
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 7815,
+        "emiss": 0.3
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5619,
+        "emiss": 0.46
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "CHIENG_CONG",
+    "name": "Điểm săn mây Chiềng Công (Mường La)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1350,
+    "valleyElevation": 656,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 8026,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3852,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 8383,
+        "emiss": 0.99
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8420,
+        "emiss": 0.98
+      },
+      {
+        "vn": "06:00",
+        "top_m": 7813,
+        "emiss": 0.78
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8026,
+        "emiss": 0.99
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6491,
+        "emiss": 0.78
+      },
+      {
+        "vn": "07:30",
+        "top_m": 5905,
+        "emiss": 0.55
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "SUOI_THAU",
+    "name": "Thảo nguyên Suôi Thầu (Xín Mần)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1200,
+    "valleyElevation": 274,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 6563,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 6563,
+        "emiss": 0.71
+      },
+      {
+        "vn": "05:00",
+        "top_m": 5953,
+        "emiss": 0.45
+      },
+      {
+        "vn": "05:30",
+        "top_m": 4894,
+        "emiss": 0.45
+      },
+      {
+        "vn": "06:00",
+        "top_m": 9238,
+        "emiss": 0.75
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8572,
+        "emiss": 0.94
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 8033,
+        "emiss": 0.9
+      },
+      {
+        "vn": "07:30",
+        "top_m": 6621,
+        "emiss": 0.91
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "YEN_TU",
+    "name": "Đỉnh Yên Tử (chùa Đồng, Quảng Ninh)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1068,
+    "valleyElevation": 138,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 2544,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 2713,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2640,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2447,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 1941,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": 0.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 2202,
+        "emiss": -999.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "SUOI_GIANG",
+    "name": "Suối Giàng (Văn Chấn)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 952,
+    "valleyElevation": 596,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 8585,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 11776,
+        "emiss": 0.31
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3603,
+        "emiss": 0.37
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8585,
+        "emiss": 1.0
+      },
+      {
+        "vn": "06:00",
+        "top_m": 8574,
+        "emiss": 1.0
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8644,
+        "emiss": 1.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 8428,
+        "emiss": 1.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 8318,
+        "emiss": 0.49
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "Y_TY",
+    "name": "Bản Y Tý (Bát Xát)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1523,
+    "valleyElevation": 1191,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 4001,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 5187,
+        "emiss": 0.78
+      },
+      {
+        "vn": "05:00",
+        "top_m": 4001,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 3899,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:00",
+        "top_m": 3821,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7350,
+        "emiss": 0.88
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 5755,
+        "emiss": 0.63
+      },
+      {
+        "vn": "07:30",
+        "top_m": 7021,
+        "emiss": 0.78
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "MI_PO",
+    "name": "Coffee Mí Pó (thôn Há Súng, Mèo Vạc)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1122,
+    "valleyElevation": 539,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 9686,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 4390,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 10876,
+        "emiss": 0.34
+      },
+      {
+        "vn": "05:30",
+        "top_m": 9686,
+        "emiss": 0.69
+      },
+      {
+        "vn": "06:00",
+        "top_m": 4006,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:30",
+        "top_m": 9699,
+        "emiss": 0.66
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 9748,
+        "emiss": 0.51
+      },
+      {
+        "vn": "07:30",
+        "top_m": 9335,
+        "emiss": 0.62
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "VONG_LAC",
+    "name": "Đỉnh Vọng Lạc (Cao Phong)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 980,
+    "valleyElevation": 330,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 1903,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 1860,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:00",
+        "top_m": 1903,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:30",
+        "top_m": 1888,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 2695,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:30",
+        "top_m": 3203,
+        "emiss": 0.67
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 3377,
+        "emiss": 0.67
+      },
+      {
+        "vn": "07:30",
+        "top_m": 2982,
+        "emiss": 0.67
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "XOM_CHU_CAO_PHONG",
+    "name": "Xóm Chu (Cao Phong, Phú Thọ)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 805,
+    "valleyElevation": 303,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 1903,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 1860,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:00",
+        "top_m": 1903,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:30",
+        "top_m": 1888,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 2695,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:30",
+        "top_m": 3203,
+        "emiss": 0.67
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 3377,
+        "emiss": 0.67
+      },
+      {
+        "vn": "07:30",
+        "top_m": 2982,
+        "emiss": 0.67
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "LAU_PHINH_HO",
+    "name": "Lau Camping (Phình Hồ)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1477,
+    "valleyElevation": 1106,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 8418,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 9157,
+        "emiss": 0.61
+      },
+      {
+        "vn": "05:00",
+        "top_m": 8681,
+        "emiss": 0.78
+      },
+      {
+        "vn": "05:30",
+        "top_m": 8418,
+        "emiss": 0.95
+      },
+      {
+        "vn": "06:00",
+        "top_m": 7206,
+        "emiss": 0.74
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7284,
+        "emiss": 0.78
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 4264,
+        "emiss": 0.66
+      },
+      {
+        "vn": "07:30",
+        "top_m": 3420,
+        "emiss": 0.66
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "MU_LA",
+    "name": "Mù Là (xã Hồng Thái, Tuyên Quang)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 874,
+    "valleyElevation": 229,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 9687,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 9960,
+        "emiss": 0.5
+      },
+      {
+        "vn": "05:00",
+        "top_m": 8675,
+        "emiss": 0.9
+      },
+      {
+        "vn": "05:30",
+        "top_m": 9920,
+        "emiss": 0.49
+      },
+      {
+        "vn": "06:00",
+        "top_m": 8643,
+        "emiss": 0.96
+      },
+      {
+        "vn": "06:30",
+        "top_m": 9687,
+        "emiss": 0.48
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6297,
+        "emiss": 0.44
+      },
+      {
+        "vn": "07:30",
+        "top_m": 9101,
+        "emiss": 0.45
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "CHIENG_KHUONG",
+    "name": "Chiềng Khương (Sơn La)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 648,
+    "valleyElevation": 369,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 7272,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3167,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2891,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:30",
+        "top_m": 9036,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 7287,
+        "emiss": 0.92
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7272,
+        "emiss": 0.96
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 11087,
+        "emiss": 0.27
+      },
+      {
+        "vn": "07:30",
+        "top_m": 6203,
+        "emiss": 0.29
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "DEO_CON",
+    "name": "Đèo Cón (Thu Cúc, Phú Thọ)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 377,
+    "valleyElevation": 132,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 2381,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 2134,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 2378,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2381,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:00",
+        "top_m": 2447,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:30",
+        "top_m": 9822,
+        "emiss": 0.52
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 7100,
+        "emiss": 0.79
+      },
+      {
+        "vn": "07:30",
+        "top_m": 7368,
+        "emiss": 0.95
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "DEO_TANG_QUAI",
+    "name": "Đèo Tằng Quái (Mường Ảng, Điện Biên)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 913,
+    "valleyElevation": 605,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 6104,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 8849,
+        "emiss": 0.48
+      },
+      {
+        "vn": "05:00",
+        "top_m": 6673,
+        "emiss": 0.8
+      },
+      {
+        "vn": "05:30",
+        "top_m": 6104,
+        "emiss": 0.8
+      },
+      {
+        "vn": "06:00",
+        "top_m": 5053,
+        "emiss": 0.78
+      },
+      {
+        "vn": "06:30",
+        "top_m": 3506,
+        "emiss": 0.65
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": -999.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 3428,
+        "emiss": 0.65
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "BAN_SUNG_CAO_SON",
+    "name": "Bản Sưng (Cao Sơn, Đà Bắc, Hòa Bình)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 526,
+    "valleyElevation": 116,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 2972,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 1929,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:00",
+        "top_m": 1575,
+        "emiss": 0.67
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2972,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:00",
+        "top_m": 3417,
+        "emiss": 0.67
+      },
+      {
+        "vn": "06:30",
+        "top_m": 4208,
+        "emiss": 0.67
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": null,
+        "emiss": -999.0
+      },
+      {
+        "vn": "07:30",
+        "top_m": 3736,
+        "emiss": 0.67
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "MUONG_TUONG_DUC_NHAN",
+    "name": "Mường Tuổng (Đức Nhàn, Phú Thọ)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 752,
+    "valleyElevation": 335,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 2845,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 2845,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3276,
+        "emiss": 0.66
+      },
+      {
+        "vn": "05:30",
+        "top_m": 2684,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:00",
+        "top_m": 2621,
+        "emiss": 0.66
+      },
+      {
+        "vn": "06:30",
+        "top_m": 3465,
+        "emiss": 0.66
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 4262,
+        "emiss": 0.66
+      },
+      {
+        "vn": "07:30",
+        "top_m": 2753,
+        "emiss": 0.66
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "SONG_MA_PHONG_SAI",
+    "name": "Đường Phòng Sài - Phiêng Cằm (Sông Mã, Sơn La)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 792,
+    "valleyElevation": 339,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 7957,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 8715,
+        "emiss": 0.75
+      },
+      {
+        "vn": "05:00",
+        "top_m": 8391,
+        "emiss": 0.9
+      },
+      {
+        "vn": "05:30",
+        "top_m": 7957,
+        "emiss": 0.97
+      },
+      {
+        "vn": "06:00",
+        "top_m": 7551,
+        "emiss": 0.97
+      },
+      {
+        "vn": "06:30",
+        "top_m": 7715,
+        "emiss": 0.91
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 11549,
+        "emiss": 0.13
+      },
+      {
+        "vn": "07:30",
+        "top_m": null,
+        "emiss": 0.0
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "MOC_5_XIN_MAN",
+    "name": "Cửa khẩu Mốc 5 (Xín Mần, Hà Giang)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1721,
+    "valleyElevation": 1330,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 8557,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 3568,
+        "emiss": 0.55
+      },
+      {
+        "vn": "05:00",
+        "top_m": 9652,
+        "emiss": 0.45
+      },
+      {
+        "vn": "05:30",
+        "top_m": 4341,
+        "emiss": 0.45
+      },
+      {
+        "vn": "06:00",
+        "top_m": 8929,
+        "emiss": 0.95
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8557,
+        "emiss": 0.92
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 8276,
+        "emiss": 0.89
+      },
+      {
+        "vn": "07:30",
+        "top_m": 7627,
+        "emiss": 0.57
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  },
+  {
+    "key": "TIEN_TAP_HOA_SIN_HO",
+    "name": "Tiến Tạp Hoá (Chăn Nưa, Sìn Hồ, Lai Châu)",
+    "date": "2026-12-15",
+    "verdict": "BLOCKED_ABOVE",
+    "observerAlt": 1549,
+    "valleyElevation": 519,
+    "valleySrc": "DEM_SEED",
+    "cloudTopMedian_m": 5449,
+    "frames": [
+      {
+        "vn": "04:30",
+        "top_m": 2658,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:00",
+        "top_m": 3376,
+        "emiss": 0.65
+      },
+      {
+        "vn": "05:30",
+        "top_m": 5449,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:00",
+        "top_m": 8151,
+        "emiss": 0.65
+      },
+      {
+        "vn": "06:30",
+        "top_m": 8943,
+        "emiss": 1.0
+      }
+    ],
+    "lateFrames": [
+      {
+        "vn": "07:00",
+        "top_m": 6185,
+        "emiss": 0.9
+      },
+      {
+        "vn": "07:30",
+        "top_m": 3591,
+        "emiss": 0.65
+      }
+    ],
+    "source": "NOAA AHI-L2-FLDK-Clouds (Himawari-9) CldTopHght, 2km"
+  }
+]
