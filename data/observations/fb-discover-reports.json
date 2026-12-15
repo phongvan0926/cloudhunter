@@ -723,6 +723,32 @@
   ]
  },
  {
+  "id": "2026-12-14-CAU_DAT-fbd",
+  "spotKey": "CAU_DAT",
+  "locationName": "Đồi chè Cầu Đất (Đà Lạt)",
+  "date": "2026-12-14",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.35,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-14T19:38:21+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-14T19:38:21+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "CHINH_XAC",
+    "text": "Đồi Chè Xanh Ngát, Biển Mây Trắng Xóa, Đứng Giữa Trời Xanh, Ngắm Núi Xa",
+    "caps": [
+     "không có bằng chứng ngày",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-08-CHIEU_LAU_THI-fbd",
   "spotKey": "CHIEU_LAU_THI",
   "locationName": "Đỉnh Chiêu Lầu Thi",
@@ -1323,6 +1349,31 @@
   ]
  },
  {
+  "id": "2026-12-15-FANSIPAN-fbd",
+  "spotKey": "FANSIPAN",
+  "locationName": "Fansipan (Nóc nhà Đông Dương)",
+  "date": "2026-12-15",
+  "source": "FB_DISCOVER",
+  "seaLevel": "ABOVE",
+  "thickness": "THICK",
+  "timeOfDay": "DAWN",
+  "observedAt": "07:38",
+  "confidence": 0.88,
+  "firstPostAt": "2026-12-15T08:35:47+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-15T08:35:47+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "07:38",
+    "text": "15/12/2026 07:38:57 (dấu giờ in trên ảnh)",
+    "caps": []
+   }
+  ]
+ },
+ {
   "id": "2026-11-27-KEO_LOM-fbd",
   "spotKey": "KEO_LOM",
   "locationName": "Kéo Lồm - Phiêng Pằn (Mai Sơn)",
@@ -1450,6 +1501,32 @@
     "text": "Làng nhì đang có mây cả nhà nhé",
     "caps": [
      "ngày chỉ theo chữ"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-15-LANG_NHI-fbd",
+  "spotKey": "LANG_NHI",
+  "locationName": "Làng Nhì (Trạm Tấu)",
+  "date": "2026-12-15",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.65,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-15T12:21:35+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-15T12:21:35+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Biển Mây Làng nhì ngay lúc này 12h20’ ngày 15/12",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
     ]
    }
   ]
@@ -2323,6 +2400,42 @@
   ]
  },
  {
+  "id": "2026-12-15-SAPA_HAM_RONG-fbd",
+  "spotKey": "SAPA_HAM_RONG",
+  "locationName": "Thị trấn Sapa (Hàm Rồng)",
+  "date": "2026-12-15",
+  "source": "FB_DISCOVER",
+  "seaLevel": "UNKNOWN",
+  "confidence": 0.55,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-15T08:45:14+07:00",
+  "evidence": [
+   {
+    "postType": "TONG_HOP_TIN",
+    "postedAt": "2026-12-15T08:45:14+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Sáng nay, Sapa vẫn còn sương mù, một số nơi đang dần quang hơn",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-15T15:01:40+07:00",
+    "seaLevel": "AT_EYE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "chiều nay đang ở Sapa... Panorama View ngõ 347 Điện Biên Phủ đang biển mây kìa",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-10-13-SUOI_GIANG-fbd",
   "spotKey": "SUOI_GIANG",
   "locationName": "Suối Giàng (Văn Chấn)",
@@ -2970,7 +3083,7 @@
   "source": "FB_DISCOVER",
   "seaLevel": "BELOW",
   "thickness": "THIN",
-  "confidence": 0.5,
+  "confidence": 0.6,
   "needsReview": true,
   "sellerOnly": true,
   "firstPostAt": "2026-12-14T06:48:01+07:00",
@@ -2997,6 +3110,41 @@
     "caps": [
      "không có bằng chứng ngày",
      "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-14T17:34:07+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Hôm Nay: khắp nơi chỗ nào cũng mù. Thì có nhiều chỗ vẫn biển mây đẹp",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-14-YEN_TU-fbd",
+  "spotKey": "YEN_TU",
+  "locationName": "Đỉnh Yên Tử (chùa Đồng, Quảng Ninh)",
+  "date": "2026-12-14",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "confidence": 0.65,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-14T19:08:42+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-14T19:08:42+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "biển mây Yên Tử sáng nay 14/12",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
     ]
    }
   ]
