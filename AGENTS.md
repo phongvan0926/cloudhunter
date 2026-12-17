@@ -261,7 +261,7 @@ lại ngày + điểm đã có ở dòng tóm tắt; lưới chỉ số lẻ th�
    (b) giải mã plus code Google Maps user cung cấp (OLC alphabet `23456789CFGHJMPQRVWX`,
    khôi phục prefix từ xã tham chiếu, BẮT BUỘC bước hiệu chỉnh nearest-to-reference ±nửa ô
    — từng suýt sai 111km với xã nằm ranh ô 1°), (c) đối chiếu độ cao DEM (Open-Meteo
-   Elevation API). Không xác minh được → KHÔNG thêm; xin user plus code.
+   Elevation API). Không xác minh được → KHÔNG thêm. **Anh Phong dặn 17/12/2026 (phiếu g6913): đừng hỏi lại plus code ngay;** điểm tìm được trên Google/OSM/web thì TỰ tra toạ độ, đối chiếu DEM với độ cao đã biết rồi lưu; chỉ khi tra không ra mới hỏi anh.
 9. **Fallback model AI**: giữ bậc thang chất lượng trong `fallbackPriority` (Lite gần cuối,
    **Gemma −1000000 = tuyệt đối cuối** — bug thật: "gemma-3-27b" bắt số 3 → 30 điểm, chen
    trước gemini-2.5-flash làm user chọn 3.7 Flash bị đưa về Gemma; có test hồi quy), lọc

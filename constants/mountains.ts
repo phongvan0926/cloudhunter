@@ -110,12 +110,12 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
   },
   // 14/12/2026 (phiếu ge71a): Ky Quan San là đỉnh chính, đường leo đi qua đỉnh Núi Muối ở lưng chừng. Anh Phong: đứng ở Núi
   // Muối xem được biển mây là đã đủ, không cần lên đỉnh. Nguồn số đo công bố cho Núi Muối vênh nhau (2100/2800/2840);
-  // anh Phong chốt 2100 m (phiếu g7d19). Node OSM nằm chỗ DEM 2809 m nên toạ độ còn sai: gắn needsReview tới khi có plus code.
+  // anh Phong chốt 2100 m (phiếu g7d19). Node OSM cũ nằm chỗ DEM 2809 m nên bị bỏ; 17/12 (phiếu g6913) anh gửi plus code
+  // GJ49+5WR (Mường Hum, Lào Cai) = 7PJ5GJ49+5WR = 22,505487 N 103,619766 E (scripts/pluscode.ts), DEM 2194 m, khớp số 2100 m trong 400 m.
   NUI_MUOI: {
     name: "Núi Muối (đường lên Ky Quan San)",
-    lat: 22.502705, lon: 103.597825, elevation: 2100,   // độ cao: anh Phong; toạ độ: OSM node "Núi Muối" (CHƯA khớp, DEM 2809m)
+    lat: 22.505487, lon: 103.619766, elevation: 2100,   // độ cao: anh Phong; toạ độ: plus code GJ49+5WR anh gửi (DEM 2194m)
     zone: "A_CLOUD_TRAP",
-    needsReview: 'toạ độ trên bản đồ chưa khớp độ cao 2.100 m của Núi Muối, đang chờ vị trí chính xác',
     aliases: ['núi muối', 'nui muoi', 'đỉnh muối', 'dinh muoi', 'muối']
   },
   NHIU_CO_SAN: {

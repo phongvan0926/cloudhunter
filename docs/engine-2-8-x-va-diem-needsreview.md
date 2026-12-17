@@ -360,3 +360,6 @@ Anh Phong: Ky Quan San là đỉnh chính, muốn lên phải qua đỉnh Núi M
 
 ### 14/12/2026 - NUI_MUOI cao 2100 m (phiếu g7d19)
 Anh Phong chốt Núi Muối cao 2100 m, thay số DEM 2809 m đã lấy ở ge71a. Node OSM đang dùng nằm ở chỗ DEM 2809 m, lệch hơn 700 m, nên toạ độ không phải chỗ đứng đó: gắn `needsReview` (loại khỏi bảng xếp hạng, hiện cảnh báo khi phân tích) tới khi có plus code. Không đoán toạ độ trên đường mòn. Đáy thung lũng 1602 m đo quanh toạ độ cũ, đo lại khi sửa toạ độ.
+
+### 17/12/2026 - NUI_MUOI có toạ độ đúng (phiếu g6913)
+Anh gửi plus code `GJ49+5WR` (Mường Hum, Lào Cai) = `7PJ5GJ49+5WR` = 22,505487 N 103,619766 E (scripts/pluscode.ts, tham chiếu 22,60/103,70), DEM 2194 m: khớp độ cao 2100 m anh chốt (lệch 94 m < 400 m). Cách node OSM cũ khoảng 2 km về phía đông. Gỡ `needsReview`, giữ độ cao 2100 m theo anh, đo lại đáy thung lũng. Từ nay (anh dặn 17/12) điểm nào tìm được trên Google/OSM thì tự tra toạ độ, chỉ hỏi plus code khi không tra ra.
