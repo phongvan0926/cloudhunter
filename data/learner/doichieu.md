@@ -1,9 +1,9 @@
-# Bản bóng học learner-v1 - 2026-12-16
+# Bản bóng học learner-v1 - 2026-12-17
 
-Nhãn 190, ghép với bản chụp trước rạng sáng 144 dòng / 58 ngày. Hôm nay đoán thêm 78 dòng cho ngày sau.
+Nhãn 194, ghép với bản chụp trước rạng sáng 147 dòng / 59 ngày. Hôm nay đoán thêm 79 dòng cho ngày sau.
 
-## Tương lai thật (căn cứ duy nhất): chưa đủ điều kiện chấm: 25/40 dòng, 6/14 ngày, 5/8 dòng KHÔNG
-Dòng có nhãn 25, ngày 6, KHÔNG 5.
+## Tương lai thật (căn cứ duy nhất): chưa đủ điều kiện chấm: 28/40 dòng, 7/14 ngày, 5/8 dòng KHÔNG
+Dòng có nhãn 28, ngày 7, KHÔNG 5.
 
 ## Hồi tố (chỉ xem đường học, không làm căn cứ bật)
-n 144: Brier p 0.163 | nền 0.169 | engine hiệu chuẩn 0.180; bắt được 0.948, báo nhầm 0.897.
+n 147: Brier p 0.160 | nền 0.166 | engine hiệu chuẩn 0.177; bắt được 0.949, báo nhầm 0.897.
