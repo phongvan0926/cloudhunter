@@ -470,6 +470,31 @@
   ]
  },
  {
+  "id": "2026-12-16-BA_VI-fbd",
+  "spotKey": "BA_VI",
+  "locationName": "Đỉnh Ba Vì (Đỉnh Vua)",
+  "date": "2026-12-16",
+  "source": "FB_DISCOVER",
+  "seaLevel": "ABOVE",
+  "confidence": 0.4,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-16T20:35:33+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-16T20:35:33+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Ba Vì xanh, hôm nay sương buông trắng",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-11-23-BEST_VIEW_SAPA-fbd",
   "spotKey": "BEST_VIEW_SAPA",
   "locationName": "Best View Sa Pa (nhìn xuống thung lũng Mường Hoa)",
@@ -1884,6 +1909,52 @@
   ]
  },
  {
+  "id": "2026-12-16-NUI_MUOI-fbd",
+  "spotKey": "NUI_MUOI",
+  "locationName": "Núi Muối (đường lên Ky Quan San)",
+  "date": "2026-12-16",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.65,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-16T21:21:25+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-16T21:21:25+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "Thành quả của sáng nay 16/12, biển mây trên đỉnh Núi Muối",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-16T21:21:28+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "Thành quả của sáng nay 16/12, biển mây trên đỉnh Núi Muối quá đã",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "BAN_HANG",
+    "postedAt": "2026-12-16T20:15:26+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-11-27-PA_PHACH-fbd",
   "spotKey": "PA_PHACH",
   "locationName": "Đỉnh Pa Phách (Mộc Châu, Sơn La)",
@@ -2096,6 +2167,45 @@
     "dateEvidence": "CHU_HOM_NAY",
     "match": "CHINH_XAC",
     "text": "Biển mây phu sa phìn 2/12",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-17-PHU_SA_PHIN-fbd",
+  "spotKey": "PHU_SA_PHIN",
+  "locationName": "Phu Sa Phìn (Trạm Tấu - Yên Bái)",
+  "date": "2026-12-17",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.5,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-17T07:28:29+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-17T07:28:29+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "CHINH_XAC",
+    "text": "Biển Mây Phu Sa Phìn … Xem thêm",
+    "caps": [
+     "không có bằng chứng ngày",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-17T11:34:27+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Phu sa phìn đẹp ngày 17/12 đây ạ / Hôm nay là ngày mười bảy",
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
@@ -3263,7 +3373,7 @@
   "source": "FB_DISCOVER",
   "seaLevel": "BELOW",
   "thickness": "SPARSE",
-  "confidence": 0.65,
+  "confidence": 0.8,
   "needsReview": true,
   "sellerOnly": true,
   "firstPostAt": "2026-12-16T07:25:43+07:00",
@@ -3286,6 +3396,48 @@
     "dateEvidence": "CHU_HOM_NAY",
     "match": "GAN",
     "text": "Tà xùa ngày 16/12km 10đg mây đẹp",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TONG_HOP_TIN",
+    "postedAt": "2026-12-16T16:46:42+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Tà Xùa đẹp mê mẩn với biển mây trong chiều 16/12 - Ảnh, video: Xã Tà Xùa",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-16T16:55:10+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "GAN",
+    "text": "Tà Xùa biển mây chiều 16.12.2026 quá đỉnh rồi; dấu ảnh 'Đồi Hoa 16 Tháng 12,2026 Sơn La'",
+    "caps": []
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-16T20:46:34+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Siêu phẩm Mây - Hoàng hôn chiều nay 16/12/2026 #taxua",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-16T15:19:36+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Tà Xùa 16/12/2026 - Thời tiết tà Xùa Hôm Nay: ... nhiều chỗ vẫn biển mây đẹp",
     "caps": [
      "ngày ghi trong chữ, bài bán hàng/tổng hợp"
     ]
@@ -3321,6 +3473,44 @@
     "dateEvidence": "CHU_HOM_NAY",
     "match": "GAN",
     "text": "16/12 Hồ Mắt Ngọc",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-17-TA_XUA_SON_LA-fbd",
+  "spotKey": "TA_XUA_SON_LA",
+  "locationName": "Tà Xùa (Sống lưng Khủng Long)",
+  "date": "2026-12-17",
+  "source": "FB_DISCOVER",
+  "seaLevel": "AT_EYE",
+  "thickness": "THICK",
+  "confidence": 0.6,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-17T09:08:12+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-17T09:08:12+07:00",
+    "seaLevel": "AT_EYE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "hiện tại sáng 17/12 có mây đẹp luôn ạ",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-17T16:29:14+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "TỚI NỮA RỒII.. Hoàng hôn 17/12 - Đồi Mây Garden - Khe Cải - Tà Xùa",
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
