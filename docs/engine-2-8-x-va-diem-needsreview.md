@@ -363,3 +363,6 @@ Anh Phong chốt Núi Muối cao 2100 m, thay số DEM 2809 m đã lấy ở ge7
 
 ### 17/12/2026 - NUI_MUOI có toạ độ đúng (phiếu g6913)
 Anh gửi plus code `GJ49+5WR` (Mường Hum, Lào Cai) = `7PJ5GJ49+5WR` = 22,505487 N 103,619766 E (scripts/pluscode.ts, tham chiếu 22,60/103,70), DEM 2194 m: khớp độ cao 2100 m anh chốt (lệch 94 m < 400 m). Cách node OSM cũ khoảng 2 km về phía đông. Gỡ `needsReview`, giữ độ cao 2100 m theo anh, đo lại đáy thung lũng. Từ nay (anh dặn 17/12) điểm nào tìm được trên Google/OSM thì tự tra toạ độ, chỉ hỏi plus code khi không tra ra.
+
+### 18/12/2026 - thêm CAN_CHUA_THIA_SANG (phiếu g8738)
+Anh Phong gửi plus code `8PMC+X4` (Bình Lư, Lai Châu) = `7PJ58PMC+X4` = 22,334938 N 103,720312 E (scripts/pluscode.ts, tham chiếu 22,32/103,62). DEM tại điểm 2380 m, khớp số đo khoảng 2403 m (đỉnh: dùng số công bố). Báo cáo `2026-12-17-can-chua-thia-sang-trua` (MIDDAY, BELOW) chỉ làm tư liệu, không chấm.

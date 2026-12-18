@@ -624,4 +624,12 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "A_CLOUD_TRAP",
     aliases: ['tiến tạp hoá', 'tien tap hoa', 'tiến tạp hóa', 'tạp hoá tiến', 'chăn nưa', 'chan nua', 'tủa sín chải', 'tua sin chai', 'chăn nưa sìn hồ', 'chan nua sin ho']
   },
+  // 18/12/2026 (phiếu g8738): anh Phong gửi plus code 8PMC+X4 (Bình Lư, Lai Châu) = 7PJ58PMC+X4 = 22.334938, 103.720312
+  // (scripts/pluscode.ts, tham chiếu 22.32/103.62); DEM 2380m, khớp số đo đỉnh khoảng 2.403m.
+  CAN_CHUA_THIA_SANG: {
+    name: "Can Chua Thìa Sảng (Sơn Bình, Lai Châu)",
+    lat: 22.334938, lon: 103.720312, elevation: 2403,   // nguồn: plus code anh Phong gửi 18/12/2026; độ cao công bố, DEM 2380m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['can chua', 'can chua thìa sảng', 'can chua thia sang', 'thìa sảng', 'thia sang']
+  },
 };
