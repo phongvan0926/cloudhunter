@@ -1589,6 +1589,7 @@
   "timeOfDay": "DAWN",
   "observedAt": "07:24",
   "confidence": 0.97,
+  "needsReview": true,
   "firstPostAt": "2026-12-20T07:41:41+07:00",
   "evidence": [
    {
@@ -1603,6 +1604,29 @@
    },
    {
     "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-20T08:24:49+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Sáng nay, Fansipan đón ngày mới trong cái lạnh -3°C... mây trắng cuồn cuộn trải dài",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postType": "TONG_HOP_TIN",
+    "postedAt": "2026-12-20T17:09:34+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "Sáng 20/12/2026... Dù chưa có tuyết... biển mây trắng bồng bềnh giữa đại ngàn Hoàng Liên Sơn",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
     "postedAt": "2026-12-20T08:08:11+07:00",
     "seaLevel": "BELOW",
     "dateEvidence": "KHONG",
@@ -1612,6 +1636,55 @@
      "không có bằng chứng ngày",
      "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-21-FANSIPAN-fbd",
+  "spotKey": "FANSIPAN",
+  "locationName": "Fansipan (Nóc nhà Đông Dương)",
+  "date": "2026-12-21",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "timeOfDay": "DAWN",
+  "observedAt": "06:43",
+  "confidence": 0.9,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-21T07:15:30+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-21T07:15:30+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "06:43",
+    "text": "Combo Băng Giá + Biển Mây đúng bài cho ACE đi mùa Đông ở Sa Pa",
+    "caps": []
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-21T11:10:27+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Sáng nay, 21/12, Fansipan chìm trong cái rét... Giữa biển mây bồng bềnh, những lớp băng giá kết tinh",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-21T08:34:53+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "07:14",
+    "text": "Thời tiết FSP ngày 21/12/2026 hiện tại như sau: Đỉnh Fansipan trời nắng đẹp, biển mây",
+    "caps": []
    }
   ]
  },
@@ -2884,6 +2957,56 @@
   ]
  },
  {
+  "id": "2026-12-21-SAPA_HAM_RONG-fbd",
+  "spotKey": "SAPA_HAM_RONG",
+  "locationName": "Thị trấn Sapa (Hàm Rồng)",
+  "date": "2026-12-21",
+  "source": "FB_DISCOVER",
+  "seaLevel": "ABOVE",
+  "confidence": 0.5,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-21T15:51:18+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-21T15:51:18+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Cập nhật tình hình thời tiết sapa 21/12/2026. Đỉnh Fansipan sáng nay -3 độ C",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-21-SA_MU_U_BO-fbd",
+  "spotKey": "SA_MU_U_BO",
+  "locationName": "Sa Mu - U Bò (2756m)",
+  "date": "2026-12-21",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.3,
+  "firstPostAt": "2026-12-21T07:14:07+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-21T07:14:07+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "CHINH_XAC",
+    "text": "Biển mây tại SAMU .",
+    "caps": [
+     "không có bằng chứng ngày"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-16-SI_THAU_CHAI-fbd",
   "spotKey": "SI_THAU_CHAI",
   "locationName": "Sì Thâu Chải",
@@ -3141,6 +3264,17 @@
    },
    {
     "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-20T17:48:29+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Tam Đảo 18/12 biển mây trắng xoá ... cảnh tôi thấy lúc 9h30",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
     "postedAt": "2026-12-18T20:50:06+07:00",
     "seaLevel": "BELOW",
     "dateEvidence": "CHU_HOM_NAY",
@@ -3158,6 +3292,33 @@
     "match": "GAN",
     "caps": [
      "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-20-TA_CHI_NHU-fbd",
+  "spotKey": "TA_CHI_NHU",
+  "locationName": "Tà Chì Nhù (Đồi hoa tím)",
+  "date": "2026-12-20",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.5,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-20T15:28:16+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-20T15:28:16+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Tà chì nhù 19-20/12 Xuống núi thành công tốt đẹp",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
    }
   ]
@@ -4089,6 +4250,54 @@
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-20T15:24:57+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "GAN",
+    "text": "Lên Tà Xùa săn mây lại chụp trúng sít rịt \"Milkway\"",
+    "caps": [
+     "không có bằng chứng ngày",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-21-TA_XUA_SON_LA-fbd",
+  "spotKey": "TA_XUA_SON_LA",
+  "locationName": "Tà Xùa (Sống lưng Khủng Long)",
+  "date": "2026-12-21",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THIN",
+  "confidence": 0.6,
+  "needsReview": true,
+  "firstPostAt": "2026-12-21T09:29:32+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-21T09:29:32+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Mây ngày 21/12/2026 siêu đẹp nha. Các bạn lên lịch đi tà xùa thôi nào",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-21T10:00:14+07:00",
+    "seaLevel": "AT_EYE",
+    "dateEvidence": "KHONG",
+    "match": "GAN",
+    "text": "LÊN TÀ XÙA GẶP THÁC MÂY THÌ LÀ MỘT ĐỜI ĐÁNG SỐNG NGAY ĐÂY RỒI",
+    "caps": [
+     "không có bằng chứng ngày"
+    ]
    }
   ]
  },
@@ -4112,6 +4321,32 @@
     "text": "biển mây Yên Tử sáng nay 14/12",
     "caps": [
      "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-20-YEN_TU-fbd",
+  "spotKey": "YEN_TU",
+  "locationName": "Đỉnh Yên Tử (chùa Đồng, Quảng Ninh)",
+  "date": "2026-12-20",
+  "source": "FB_DISCOVER",
+  "seaLevel": "ABOVE",
+  "thickness": "THIN",
+  "confidence": 0.3,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-20T20:20:15+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-20T20:20:15+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "KHONG",
+    "match": "CHINH_XAC",
+    "text": "Yên tử ngày gió lạnh",
+    "caps": [
+     "không có bằng chứng ngày",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
    }
   ]
