@@ -1678,6 +1678,18 @@
    },
    {
     "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-21T19:01:01+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "Rạng sáng ngày 21, Fansipan chìm trong cái rét... Giữa tầng mây bồng bềnh, lớp băng giá",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
     "postedAt": "2026-12-21T08:34:53+07:00",
     "seaLevel": "BELOW",
     "dateEvidence": "DAU_GIO_ANH",
@@ -1685,6 +1697,45 @@
     "stamp": "07:14",
     "text": "Thời tiết FSP ngày 21/12/2026 hiện tại như sau: Đỉnh Fansipan trời nắng đẹp, biển mây",
     "caps": []
+   },
+   {
+    "postType": "TONG_HOP_TIN",
+    "postedAt": "2026-12-21T18:59:56+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Sáng nay 21/12... chạm -3 độ C, băng giá phủ trắng cây cối, xung quanh là biển mây kỳ ảo",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-22-FANSIPAN-fbd",
+  "spotKey": "FANSIPAN",
+  "locationName": "Fansipan (Nóc nhà Đông Dương)",
+  "date": "2026-12-22",
+  "source": "FB_DISCOVER",
+  "seaLevel": "ABOVE",
+  "thickness": "THICK",
+  "timeOfDay": "DAWN",
+  "observedAt": "07:12",
+  "confidence": 0.75,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-22T07:17:57+07:00",
+  "evidence": [
+   {
+    "postType": "TONG_HOP_TIN",
+    "postedAt": "2026-12-22T07:17:57+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "07:12",
+    "text": "hỏi thời tiết trên đỉnh Phan; bình luận: \"Mì tụt nha e\", \"nay Fan mù bác ạ\"",
+    "caps": [
+     "bài bán hàng/tổng hợp, ảnh có dấu giờ"
+    ]
    }
   ]
  },
