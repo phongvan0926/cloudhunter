@@ -366,3 +366,6 @@ Anh gửi plus code `GJ49+5WR` (Mường Hum, Lào Cai) = `7PJ5GJ49+5WR` = 22,50
 
 ### 18/12/2026 - thêm CAN_CHUA_THIA_SANG (phiếu g8738)
 Anh Phong gửi plus code `8PMC+X4` (Bình Lư, Lai Châu) = `7PJ58PMC+X4` = 22,334938 N 103,720312 E (scripts/pluscode.ts, tham chiếu 22,32/103,62). DEM tại điểm 2380 m, khớp số đo khoảng 2403 m (đỉnh: dùng số công bố). Báo cáo `2026-12-17-can-chua-thia-sang-trua` (MIDDAY, BELOW) chỉ làm tư liệu, không chấm.
+
+### 22/12/2026 - thêm SIN_SUOI_HO (phiếu g1dd1)
+Toạ độ tự tra trên Google Maps ("Chợ phiên Sin Suối Hồ", 22,483069 N 103,518588 E; homestay trong bản cách < 250 m). DEM 1511 m, khớp độ cao công bố khoảng 1500 m; đáy thung lũng 956 m (DEM). Tâm xã trên OSM/Google (22,508-22,520) không dùng. Chỗ đứng quay video chưa biết chính xác.

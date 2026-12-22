@@ -632,4 +632,13 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "A_CLOUD_TRAP",
     aliases: ['can chua', 'can chua thìa sảng', 'can chua thia sang', 'thìa sảng', 'thia sang']
   },
+  // 22/12/2026 (phiếu g1dd1): bản du lịch Sin Suối Hồ (Lai Châu), anh Phong gửi bài Facebook có biển mây dày dưới bản.
+  // Toạ độ = "Chợ phiên Sin Suối Hồ" trên Google Maps (tự tra theo dặn 17/12); các homestay trong bản nằm cách đó < 250m.
+  // DEM (Open-Meteo) 1.511m, khớp độ cao bản công bố khoảng 1.500m; độ cao = đúng DEM. Chưa biết chính xác chỗ đứng của video.
+  SIN_SUOI_HO: {
+    name: "Bản Sin Suối Hồ (Lai Châu)",
+    lat: 22.483069, lon: 103.518588, elevation: 1511,   // nguồn: Google Maps "Chợ phiên Sin Suối Hồ" (tra 22/12/2026); DEM 1511m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['sin suối hồ', 'sin suoi ho', 'bản sin suối hồ', 'ban sin suoi ho', 'xã sin suối hồ']
+  },
 };
