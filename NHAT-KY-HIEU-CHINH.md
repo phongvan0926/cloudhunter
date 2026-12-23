@@ -765,3 +765,71 @@ Nhãn từ 14/12 có thể do v2 sinh (kể cả bài cũ gắn lại): so tỉ 
 
 **5. Tiêu chí, phải đủ cả năm cho từng giả thuyết:** T1 bỏ sót người đi + FB không tăng; T2 bắt thêm >= 3 ca người đi/FB trên >= 3 ngày, đã trừ ca nghĩ ra; T3 báo nhầm người đi + FB tăng tối đa 1; T4 báo nhầm vệ tinh >= 2.400 m tăng tối đa 10%; T5 trong các ca đổi sang "khuyên đi" (dòng chính, trừ ca nghĩ ra) đúng >= 50%.
 Trượt một là BÁC, không chỉnh số rồi thử lại. Đủ cả năm thì gọi một chuyên gia khí tượng độc lập phản biện, rồi mới đề xuất chấm ngoài mẫu; vẫn không đổi engine trong đợt này.
+
+### KẾT QUẢ đợt FOG (chấm một lần 24/12/2026, đăng ký trước ở commit a37008c)
+**Tóm tắt cho anh:**
+1. App đang bỏ sót nhiều buổi biển mây: 97 trong 134 buổi có người đi hoặc Facebook xác nhận, trong đó 32 buổi vì app tưởng chỗ đứng nằm trong mây.
+2. Em thử hai cách sửa: hạ mặt mây xuống chân lớp không khí ấm, và đọc độ ẩm đúng độ cao chỗ đứng.
+3. Cách thứ hai trượt; cách thứ nhất đạt vừa sát mức đặt ra, nhưng soi kỹ thì chỉ cứu được đúng 1 buổi app từng sót và làm mặt mây lệch xa vệ tinh hơn.
+4. Vì vậy app giữ nguyên, không sửa gì.
+5. Cái thiếu nhất là báo cáo những buổi lên mà KHÔNG có mây ở điểm thấp (mới có 6 buổi, đều ở Tà Xùa); thiếu chúng thì cách sửa nào khuyên đi nhiều hơn cũng trông như đúng.
+
+**Mẻ dữ liệu.** 944/944 dòng chính có dữ liệu. Tính lại luật cũ trùng trạng thái bản chụp 124/173 (người đi + FB): mẻ gần lead 0, chỉ dùng để so cũ với mới.
+
+| Nguồn (n) | Luật | Đúng-có | Bỏ sót | Báo nhầm | Đúng-không |
+|---|---|---|---|---|---|
+| Người đi (125) | cũ | 38 | 73 | 2 | 12 |
+| | Ha | 41 | 70 | 2 | 12 |
+| | Hb | 39 | 72 | 2 | 12 |
+| Facebook (48) | cũ | 2 | 21 | 0 | 25 |
+| | Ha | 2 | 21 | 1 | 24 |
+| | Hb | 2 | 21 | 0 | 25 |
+| **Người đi + FB (173)** | cũ | 40 | 94 | 2 | 37 |
+| | Ha | 43 | 91 | 3 | 36 |
+| | Hb | 41 | 93 | 2 | 37 |
+| | Ha+Hb (mô tả) | 42 | 92 | 2 | 37 |
+| Vệ tinh >= 2.400 m (771) | cũ | 53 | 152 | 207 | 359 |
+| | Ha | 53 | 152 | 207 | 359 |
+| | Hb | 54 | 151 | 208 | 358 |
+| | Ha+Hb (mô tả) | 54 | 151 | 208 | 358 |
+| Vệ tinh thấp, chẩn đoán (185) | cũ | 2 | 5 | 38 | 140 |
+| | Ha | 2 | 5 | 41 | 137 |
+| | Hb | 2 | 5 | 40 | 138 |
+| | Ha+Hb (mô tả) | 2 | 5 | 42 | 136 |
+
+| Tiêu chí | Ha | Hb |
+|---|---|---|
+| T1 bỏ sót không tăng | đạt, 94 -> 91 | đạt, 94 -> 93 |
+| T2 thêm >= 3 ca / 3 ngày | đạt vừa khít, 3 ca / 3 ngày | **trượt**, 1 ca |
+| T3 báo nhầm người + FB tăng <= 1 | đạt vừa khít, 2 -> 3 | đạt, 2 -> 2 |
+| T4 báo nhầm vệ tinh cao tăng <= 10% | đạt, 207 -> 207 | đạt, 207 -> 208 |
+| T5 ca đổi đúng >= 50% | đạt, 3/4 | **trượt**, 2/5 |
+
+Ca nghĩ ra: cả hai luật cứu được 0. Luật có chạy: Ha đổi mặt mây 103/1.129 dòng, trạng thái 12; Hb 28 và 18.
+
+**Mọi ca đổi "đáng đi", Ha** (tốt 3, xấu 4):
+- Tốt: Tà Xùa 11/11 (người đi, FOG -> ROLLING), Pa Phách 23/11 (người đi, DISSIPATING -> STATIC), Tả Lèng 28/11 (người đi, FOG -> ROLLING).
+- Xấu: Tà Xùa 10/11 (FB, FOG -> ROLLING); vệ tinh thấp: Ba Vì 01/11, Đồi Bò Sa Pa 11/12, Tà Xùa 11/12.
+
+**Mọi ca đổi "đáng đi", Hb** (tốt 5, xấu 6):
+- Tốt: Kỳ Quan San 20/10 (người đi, FOG -> FLOWING); vệ tinh: Kỳ Quan San 26/10, và ba ca thôi khuyên đúng: Hang Kia 04/10, Nhìu Cồ San 18/10, Tả Liên 18/10.
+- Xấu (vệ tinh): Kỳ Quan San 02/10, 15/10, Tả Liên 02/10, Pa Phách 16/11, Ba Vì 27/11, Sìn Hồ 02/12.
+
+**Hb: BÁC** (trượt T2, T5).
+
+**Ha: đạt hình thức, KHÔNG nhận.** Một agent đóng vai chuyên gia khí tượng phản biện (được đưa giả thuyết, số đo, ca đổi; không được cho biết hướng mong muốn). Từng ý và cách xử lý:
+- **P1, lợi thật chỉ 1 ca.** Đã kiểm lại bằng bản chụp: Tà Xùa 11/11 (FLOWING, mặt mây 1.125 m) và Pa Phách 23/11 (STATIC, 820 m) app hôm đó đã khuyên đi; chỉ Tả Lèng 28/11 là sót thật. NHẬN. Đây là ý quyết định.
+- **P2, tiêu chí quá dễ.** Đã đo lại: người đi + FB ở điểm < 2.400 m có 92 CÓ, 6 KHÔNG (đều Tà Xùa); trong nhóm luật cũ chưa khuyên (59 CÓ, 5 KHÔNG), bốc ngẫu nhiên 4 ca thì 97% được >= 3 CÓ. NHẬN: lỗi ở cách em đặt tiêu chí.
+- **P3, T4 không thử được Ha.** Đã đo lại: ở vệ tinh >= 2.400 m Ha đổi mặt mây 62 dòng, đổi đáng đi 0. NHẬN: "207 -> 207" không phải bằng chứng an toàn.
+- **P4, mặt mây xa vệ tinh hơn.** Đã đo lại trên 27 dòng / 13 ngày vệ tinh thấy biển mây mà Ha đổi: lệch trung vị -505 m -> -1.039 m, gần hơn 0/27; trừ độ lệch chung (-565 m ở 213 dòng không đổi) thì gần hơn 5/27. NHẬN, kèm giới hạn: phân tích hậu nghiệm, đa số điểm cao, dồn vào 11-12/12.
+- **P5, vật lý.** 3,5 °C/km là lớp ổn định, chưa phải nghịch nhiệt, mây vẫn ở trong đó được. Agent đo 103/196 lượt mô hình bị hạ vẫn còn mực ẩm/có mây phía trên nắp mới (em chưa đo lại). NHẬN là điểm yếu của Ha; không chỉnh 3,5 để thử lại.
+- **P6, mã.** Agent không thấy lỗi làm sai bảng; chỉ ra "mặt mây chỉ có thể hạ" đúng ở từng mô hình, không đúng sau khi gộp (Ba Vì 01/11: 719 -> 918 m). ĐÍNH CHÍNH câu đó ở phần đăng ký.
+- **P7, đổi vì một phiếu mô hình.** Agent nói cả ba ca tốt đều do đúng một mô hình lật phiếu (em chưa đo lại). GHI NHẬN.
+- **P8, mẫu.** Nhãn xấu 10/11 yếu (tin 0,7) nhưng không bỏ sau khi đã xem kết quả; người ta hay đăng khi có mây nên tỉ lệ CÓ bị thổi lên. NHẬN.
+- **P9, Hb.** Đồng ý bác.
+
+**Quyết định.** Engine giữ `engine-2.8.3`; cờ `cloudTop.capAtBase` và `observerInterp` mặc định tắt, chỉ để đo. KHÔNG đề xuất chấm ngoài mẫu Ha lúc này; đừng thử lại Ha, Hb hay chỉnh 3,5 °C/km / 300 m trên mẻ này.
+**Cho đợt sau** (muốn sửa kiểu a hoặc b thì đăng ký mới):
+- Gom ca KHÔNG ở điểm < 2.400 m trước: agent đề nghị >= 15 ca, không chỉ Tà Xùa.
+- Chỉ tính lợi khi BẢN CHỤP thật sự sót; tỉ lệ đúng phải thắng tỉ lệ nền của nhóm chưa khuyên; in kèm đối chứng bốc ngẫu nhiên.
+- Hướng agent gợi ý, chưa đo: nhánh coi một mực là có mây khi RH >= 80% dù mô hình báo mây 0%.
