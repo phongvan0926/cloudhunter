@@ -351,18 +351,23 @@ export function valleySaturation(m: DayModelData, valleyElev: number): Saturatio
  * thật, nhưng cái người săn mây nhìn thấy là LỚP THẤP bị nhốt dưới nắp; mọi thứ phía trên
  * nắp là tầng mây khác. GFS — mô hình duy nhất đặt đỉnh mây dưới chỗ đứng — đã đúng.
  */
-function capByInversion(top: number, m: DayModelData, valleyElev: number, base: number, stableCap = false): number {
+function capByInversion(top: number, m: DayModelData, valleyElev: number, base: number, opts?: CloudTopOpts): number {
   const inv = computeInversion(m, valleyElev);
   // inv.height nay ĐÃ là "nắp đáng tin": hoặc đỉnh anomaly thật, hoặc tầng ổn định cục bộ.
   // Cổng `strength` đã chuyển vào computeInversion (đỉnh yếu → height = null).
   // Biến thể đo VS (đăng ký trước 27/11/2026, phiếu gee64): không có nắp anomaly thì thử tầng
   // ổn định cục bộ (capLayerBase, cùng ngưỡng CAP_LAPSE_RATE) dù profile không "dốc". Mặc định TẮT.
-  const capH = inv.height ?? (stableCap ? capLayerBase(m, valleyElev) : null);
+  const capH = inv.height ?? (opts?.stableCap ? capLayerBase(m, valleyElev) : null);
   if (capH === null) return top;
   if (inv.height === null) {
     if (capH <= base + 100) return top;
     if (top <= capH + 300) return top;
     return capH;
+  }
+  if (opts?.capAtBase) {
+    const foot = inversionBase(m, valleyElev, inv.height);
+    // Chân quá sát đáy mây thì không tin, quay về luật cũ bên dưới: mặt mây chỉ có thể hạ, không bao giờ tăng.
+    if (foot > base + 100 && top > foot + 300) return foot;
   }
   if (inv.height <= base + 100) return top;      // nắp quá sát đáy mây → không tin
   // CHỈ can thiệp khi ước lượng vượt HẲN nắp (>300m). Vượt chút ít là phần đệm bình thường
@@ -379,6 +384,20 @@ export interface CloudTopOpts {
   interp?: boolean;
   /** VS: không có nắp nghịch nhiệt thì kẹp ở tầng ổn định cục bộ (capLayerBase). Mặc định tắt. */
   stableCap?: boolean;
+  /** Ha (đợt FOG, g6fce): nắp lấy ở CHÂN lớp nghịch nhiệt thay vì ở mực ấm nhất. Mặc định tắt. */
+  capAtBase?: boolean;
+}
+
+/**
+ * CHÂN lớp nghịch nhiệt: từ mực ấm nhất `capTop` đi xuống khi từng đoạn còn ổn định (suy giảm <= CAP_LAPSE_RATE).
+ * CHỈ dùng cho biến thể đo Ha (scripts/ab-fog.ts); engine mặc định không gọi tới.
+ */
+export function inversionBase(m: DayModelData, valleyElev: number, capTop: number): number {
+  const prof = (m.levels ?? []).filter(l => Number.isFinite(l.t) && l.h > valleyElev).sort((a, b) => a.h - b.h);
+  let i = prof.findIndex(l => Math.round(l.h) === capTop);
+  if (i < 0) return capTop;
+  while (i > 0 && (prof[i - 1].t - prof[i].t) / (prof[i].h - prof[i - 1].h) * 1000 <= CAP_LAPSE_RATE) i--;
+  return Math.round(prof[i].h);
 }
 
 export function estimateCloudTop(m: DayModelData, valleyElev: number, opts?: CloudTopOpts): number | null {
@@ -421,7 +440,7 @@ export function estimateCloudTop(m: DayModelData, valleyElev: number, opts?: Clo
         top = cur.h + f * (nxt.h - cur.h);
       }
     }
-    return Math.max(capByInversion(top, m, valleyElev, base, opts?.stableCap), base + 100);
+    return Math.max(capByInversion(top, m, valleyElev, base, opts), base + 100);
   }
   const levels = [
     { h: LEVEL_HEIGHTS.p925, rh: m.rh925 },
@@ -438,7 +457,7 @@ export function estimateCloudTop(m: DayModelData, valleyElev: number, opts?: Clo
   } else {
     top = moistTop + 150;
   }
-  return Math.max(capByInversion(top, m, valleyElev, base, opts?.stableCap), base + 100);
+  return Math.max(capByInversion(top, m, valleyElev, base, opts), base + 100);
 }
 
 /**
@@ -525,12 +544,14 @@ export function levelAtObserver(m: DayModelData, ctx: DayContext, dist = 400): {
  * Số đọc TRỰC TIẾP phải thắng số SUY RA: đỉnh mây là ước lượng (±200m), còn "mực này có mây"
  * là mô hình nói thẳng. Cổng này chỉ làm app bi quan hơn, không có đường nào ngược lại.
  */
-export function observerInCloud(m: DayModelData, ctx: DayContext, belowMax?: number): boolean {
+export function observerInCloud(m: DayModelData, ctx: DayContext, belowMax?: number, interp = false): boolean {
   // belowMax: THỬ NGHIỆM H2 (gdc20, chỉ cho scripts/study-observer-below.ts; mặc định tắt = engine-2.8.3):
   // bỏ các mực thấp hơn chỗ đứng quá belowMax mét (RH cao ở đó là biển mây dưới chân, không phải mây quanh người).
   const mm = belowMax === undefined ? m
     : { ...m, levels: (m.levels ?? []).filter(l => l.h >= ctx.observerAlt - belowMax) } as DayModelData;
-  const lv = levelAtObserver(mm, ctx, 250);
+  // interp: biến thể đo Hb (đợt FOG, g6fce; mặc định tắt): có hai mực kẹp chỗ đứng thì nội suy đúng cao độ đứng
+  // (dist = 0 bỏ bước "mực gần nhất"), không có thì đọc như cũ.
+  const lv = (interp ? levelAtObserver(mm, ctx, 0) : null) ?? levelAtObserver(mm, ctx, 250);
   if (!lv) return false;
   return (Number.isFinite(lv.cc) && lv.cc >= 45) || (Number.isFinite(lv.rh) && lv.rh >= 90);
 }
@@ -749,7 +770,7 @@ export function scoreOneModel(
   model: WeatherModelId, m: DayModelData, ctx: DayContext, dateStr: string,
   // Chỉ dùng cho script đo: truyền Infinity để chấm lại bằng luật TRƯỚC engine-2.8.4 trên
   // cùng một mẻ dữ liệu (hai lần fetch không so được — Open-Meteo viết đè quá khứ).
-  opts?: { observerFogMaxDeltaH?: number; observerFogRelaxLowCloud?: number; observerBelowMax?: number; cloudTop?: CloudTopOpts; windDecouple?: boolean; windAtCloudTop?: boolean }
+  opts?: { observerFogMaxDeltaH?: number; observerFogRelaxLowCloud?: number; observerBelowMax?: number; observerInterp?: boolean; cloudTop?: CloudTopOpts; windDecouple?: boolean; windAtCloudTop?: boolean }
 ): ModelDayScore {
   const reasons: string[] = [];
   const inv = computeInversion(m, ctx.valleyElevation);
@@ -958,7 +979,7 @@ export function scoreOneModel(
            // nới cổng khi mô hình báo mây tầng thấp dày thật và mặt mây nằm dưới chân hơn biên đáng đi.
            && !(opts?.observerFogRelaxLowCloud !== undefined && deltaH > WORTH_GOING_DELTA_H
                 && m.cloud_low_dawn >= opts.observerFogRelaxLowCloud)
-           && observerInCloud(m, ctx, opts?.observerBelowMax)) status = 'FOG';
+           && observerInCloud(m, ctx, opts?.observerBelowMax, opts?.observerInterp)) status = 'FOG';
   else if (deltaH !== null && deltaH > 250) status = wind.level === 'Low' ? 'STATIC' : 'FLOWING';
   else if (deltaH !== null && deltaH >= -250) status = wind.level === 'Low' ? 'FLUCTUATING' : 'ROLLING';
   else status = 'FOG';

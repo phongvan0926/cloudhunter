@@ -742,3 +742,26 @@ có chữ mây/sương (trần 0,65); không dự báo/câu hỏi/"sẽ"/%; ngà
 Khớp GAN vẫn "cần người xem" (chỗ đứng khác cao độ). Nguồn vẫn là BÓNG FB_DISCOVER: không đổi engine, điểm, đáng đi, sự thật của H/HM/N/H-ĐC, hay luật thăng hạng 30/11.
 Thêm: nhãn chỉ từ bài bán hàng/tổng hợp mang `sellerOnly`; bài loại này thiên về "có mây", nên khi xét thăng hạng phải in riêng số khớp của chúng.
 Nhãn từ 14/12 có thể do v2 sinh (kể cả bài cũ gắn lại): so tỉ lệ trước/sau mốc này thì nhớ cổng đã đổi.
+
+## 24/12/2026 - ĐỢT FOG (phiếu g6fce), ĐĂNG KÝ TRƯỚC: viết trước khi tải dữ liệu chấm
+Đợt đã hẹn trong `docs/tong-hop-ca-va-hoc-tu-du-lieu.md` (>= 15 ca hoặc 15/12/2026). Dù đạt hay không, đợt này KHÔNG đổi engine, chỉ báo số.
+
+**1. Đếm (từ bản chụp, 0 gọi mạng, `scripts/fog-count.ts`, chốt mẫu tới 23/12/2026).** Người đi + Facebook có bản chụp trước rạng sáng: 173 điểm-ngày; CÓ biển mây 134, app bỏ sót 97: DISSIPATING 53, FOG 32, RAIN 7, CLEAR 4, ROLLING 1. (39 báo cáo không có bản chụp, không chấm.)
+- FOG kiểu a, mặt mây dự báo cao hơn chỗ đứng: **17** ca / 13 ngày (người đi 14, FB 3).
+- FOG kiểu b, mặt mây đã dưới chỗ đứng mà cổng `observerInCloud` vẫn chặn: **14** ca / 13 ngày (người đi 13, FB 1).
+- FOG không rõ: 1 (Tà Xùa 25/8, bản chụp hồi đó chưa ghi mặt mây).
+- Phân loại theo số TỔNG HỢP. Trong từng ca, các mô hình có thể mỗi cái một kiểu (vd Tà Xùa 23/11: GFS mặt mây 2.202 m là kiểu a, ICON 1.055 m là kiểu b).
+- DISSIPATING bỏ sót 53: trong phạm vi H-ĐC (đứng >= 2.200 m và trên mặt mây) **32**; ngoài H-ĐC **21** = điểm thấp 17 + đỉnh cao mà mặt mây >= chỗ đứng hoặc không có 4. H-ĐC không đụng tới, vẫn chờ 15/02/2027.
+- Ca âm: 39 điểm-ngày KHÔNG biển mây, 33 trong đó là Fansipan. Vậy người đi + FB gần như không đo được báo nhầm ở điểm thấp; phải đọc kèm vệ tinh.
+
+**2. Giả thuyết (mỗi kiểu một, không dò số).**
+- **Ha (kiểu a): mặt biển mây nằm ở CHÂN lớp nghịch nhiệt, không ở mực ấm nhất.** `computeInversion` trả độ cao của mực ấm nhất so với chuẩn, tức ĐỈNH lớp ổn định; mây tầng bị nhốt thì đỉnh mây nằm ở chân lớp đó. Luật: từ mực ấm nhất đi xuống khi từng đoạn còn suy giảm <= 3,5 °C/km (`CAP_LAPSE_RATE` có sẵn), lấy mực dưới cùng làm nắp; giữ hai luật cũ (nắp > đáy mây + 100 m, chỉ kẹp khi mặt mây vượt nắp > 300 m); chân sát đáy mây quá thì về luật cũ. Mặt mây chỉ có thể hạ, không tăng. Nguồn ý: quan sát (ii) ở mục VS 27/11. Khác VS (VS chỉ chạy khi KHÔNG có nắp). Cờ `cloudTop.capAtBase`.
+- **Hb (kiểu b): độ ẩm/mây "ngay chỗ bạn đứng" phải nội suy đúng cao độ đứng khi có hai mực kẹp trên dưới (khe <= 1.300 m), không mượn nguyên mực gần nhất cách tới 250 m.** Ngưỡng giữ nguyên (RH >= 90 hoặc mây >= 45%). Không có mực kẹp thì đọc như cũ. Đổi được cả hai chiều. Khác trần ΔH, luật R và H2 (H2 VỨT mực dưới chân; Hb vẫn dùng nó theo tỉ lệ), nhưng cùng họ với H2 nên dự đoán trước là lợi ít. Cờ `observerInterp`.
+- Ha + Hb cùng lúc: in để mô tả, không xét nhận.
+
+**3. Ca dùng để nghĩ ra, không tính là lợi ích.** Ha: Tà Xùa 27/11, Fansipan 26/11, Ngũ Chỉ Sơn 26/11 (soi hồ sơ ở mục VS; Sa Pa 23/11 không có nhãn chấm được). Hb: Tà Xùa 19/11, 02/12, Ngải Thầu Thượng 16/12, 17/12. Nói thật thêm: em đã đọc bảng mặt mây của cả 32 ca trước khi viết mục này, nên phép chấm là TRONG MẪU, chỉ đủ để bác hoặc để đề xuất, chưa đủ để bật.
+
+**4. Phép đo (một lần, `scripts/ab-fog.ts`).** Mẻ mới từ historical-forecast-api, GFS/ICON/UKMO, khối thung lũng và khối chỗ đứng riêng như app; luật cũ và mới tính trên cùng mẻ. Đây gần lead 0, KHÔNG phải số app thấy lúc chụp, nên chỉ so cũ với mới. Dòng chính 944: người đi 125, FB 48, vệ tinh ở điểm >= 2.400 m 771. Vệ tinh điểm thấp chỉ in chẩn đoán (luật thước đo 03/12). In mọi ca đổi, hai chiều.
+
+**5. Tiêu chí, phải đủ cả năm cho từng giả thuyết:** T1 bỏ sót người đi + FB không tăng; T2 bắt thêm >= 3 ca người đi/FB trên >= 3 ngày, đã trừ ca nghĩ ra; T3 báo nhầm người đi + FB tăng tối đa 1; T4 báo nhầm vệ tinh >= 2.400 m tăng tối đa 10%; T5 trong các ca đổi sang "khuyên đi" (dòng chính, trừ ca nghĩ ra) đúng >= 50%.
+Trượt một là BÁC, không chỉnh số rồi thử lại. Đủ cả năm thì gọi một chuyên gia khí tượng độc lập phản biện, rồi mới đề xuất chấm ngoài mẫu; vẫn không đổi engine trong đợt này.
