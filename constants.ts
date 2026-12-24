@@ -218,12 +218,12 @@ export const NORTHWEST_PEAKS: PeakPreset[] = [
   },
   { 
     name: 'Đèo Khau Phạ', 
-    altitude: 1500, 
+    altitude: 1280, // thấp hơn chỗ đứng thư viện 1282m để app lấy đúng 1282m
     province: 'Yên Bái',
     aliases: ['khau phạ', 'đèo khau phạ', 'khau pha', 'đèo khau pha'],
     elevation_profile: [
       { label: 'Thung lũng Tú Lệ', altitude: 600, type: 'VALLEY', description: 'Thung lũng nếp thơm Tú Lệ' },
-      { label: 'Đèo Khau Phạ (Điểm Dù Lượn)', altitude: 1200, type: 'SLOPE', description: 'Điểm cất cánh dù lượn lướt trên mây' },
+      { label: 'Đèo Khau Phạ (Điểm ngắm)', altitude: 1280, type: 'SLOPE', description: 'Điểm cất cánh dù lượn lướt trên mây' },
       { label: 'Đỉnh Đèo Khau Phạ', altitude: 1500, type: 'PEAK', description: 'Tứ đại đỉnh đèo Tây Bắc, mây cuộn quanh năm' }
     ]
   },
@@ -454,7 +454,7 @@ export const NORTHWEST_PEAKS: PeakPreset[] = [
   },
   {
     name: 'Làng Nhì (Trạm Tấu)',
-    altitude: 950,
+    altitude: 1590, // thấp hơn chỗ đứng thư viện 1593m để app lấy đúng 1593m
     province: 'Yên Bái (nay Lào Cai)',
     aliases: ['làng nhì', 'đỉnh săn mây làng nhì']
   },

@@ -369,3 +369,6 @@ Anh Phong gửi plus code `8PMC+X4` (Bình Lư, Lai Châu) = `7PJ58PMC+X4` = 22,
 
 ### 22/12/2026 - thêm SIN_SUOI_HO (phiếu g1dd1)
 Toạ độ tự tra trên Google Maps ("Chợ phiên Sin Suối Hồ", 22,483069 N 103,518588 E; homestay trong bản cách < 250 m). DEM 1511 m, khớp độ cao công bố khoảng 1500 m; đáy thung lũng 956 m (DEM). Tâm xã trên OSM/Google (22,508-22,520) không dùng. Chỗ đứng quay video chưa biết chính xác.
+
+### 24/12/2026 - dời chỗ đứng Đèo Khau Phạ và Làng Nhì (phiếu gd68a)
+Khau Phạ -> điểm ngắm trên đèo (21,75493 / 104,26532, 1282 m); Làng Nhì -> đỉnh săn mây (21,46507 / 104,51662, 1593 m, đáy 801 m, vào lại xếp hạng). Nguồn, số trước/sau và danh sách 5 điểm lệch DEM > 150 m: `NHAT-KY-HIEU-CHINH.md` mục 24/12 (gd68a). Điểm khai đúng DEM mà đặt sai chỗ thì `audit-coords` không bắt được.

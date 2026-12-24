@@ -211,7 +211,7 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
   },
   DEO_KHAU_PHA: {
     name: "Đèo Khau Phạ",
-    lat: 21.7580, lon: 104.2750, elevation: 940,   // độ cao lấy đúng DEM tại toạ độ cũ
+    lat: 21.75493, lon: 104.26532, elevation: 1282, // điểm ngắm trên đèo: OSM viewpoint node 5589720638 (node 5722606180 cạnh đó ghi ele=1305); DEM cop90 1282 / SRTM 1279 / ASTER 1282. Toạ độ cũ (21.758, 104.275) ở dưới điểm ngắm, DEM 937m
     zone: "A_CLOUD_TRAP",
     aliases: ['khau phạ', 'đèo khau phạ', 'mù cang chải', 'khau pha']
   },
@@ -436,7 +436,7 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
   },
   LANG_NHI: {
     name: "Làng Nhì (Trạm Tấu)",
-    lat: 21.4952, lon: 104.5394, elevation: 950, // OSM đường Làng Nhì, DEM 945m; đỉnh cục bộ ~1641m
+    lat: 21.46507, lon: 104.51662, elevation: 1593, // Google Maps 'Đỉnh Săn Mây Làng Nhì' (ghim 'Săn mây vườn đào Làng Nhì' cách ~300m); DEM cop90 1593 / SRTM 1623 / ASTER 1642. Toạ độ cũ (21.4952, 104.5394) là đường sát đáy thung lũng, DEM 945m
     zone: "A_CLOUD_TRAP",
     aliases: ['làng nhì', 'lang nhi', 'đỉnh săn mây làng nhì', 'săn mây làng nhì']
   },

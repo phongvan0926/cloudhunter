@@ -836,3 +836,28 @@ Ca nghĩ ra: cả hai luật cứu được 0. Luật có chạy: Ha đổi mặ
 
 ## 24/12/2026 - Đếm thẻ diện rộng với các buổi app bỏ sót (phiếu g0f3a), engine KHÔNG đổi
 Ngưỡng chốt trước (0ecfa6c), chi tiết `docs/the-dien-rong-va-buoi-bo-sot.md`. Sau 20/10 thẻ bật ở 26/86 buổi bỏ sót (30%) và 11/40 ngày (28%), cần >= 50%: KHÔNG ĐÁNG TIN để đổi lời báo từng điểm. Bật nhầm 0/10 ngày chỉ có báo KHÔNG, nhưng 8/10 ngày đó chỉ dựa vào Fansipan nên chiều này thiếu mẫu. Thẻ dựng lại bằng lần chạy ECMWF 00Z hôm trước, khớp bản chụp thật 17/17 ngày. Đã nhìn trước một phần dữ liệu của lần chấm H đăng ký 05/12; luật H không đổi.
+
+## 24/12/2026 (gd68a): sửa chỗ đứng Đèo Khau Phạ và Làng Nhì (nhập dữ liệu, engine không đổi)
+
+- **Đèo Khau Phạ:** (21.758, 104.275, 940 m) -> (21.75493, 104.26532, 1282 m). Nguồn: OSM viewpoint node 5589720638 (node 5722606180 cạnh đó ghi ele=1305); DEM cop90 1282 / SRTM 1279 / ASTER 1282; toạ độ cũ 937 / 945 / 960.
+- **Làng Nhì:** (21.4952, 104.5394, 950 m) -> (21.46507, 104.51662, 1593 m). Nguồn: Google Maps "Đỉnh Săn Mây Làng Nhì", ghim "Săn mây vườn đào Làng Nhì" cách ~300 m; DEM 1593 / 1623 / 1642. Đáy thung lũng đo lại 945 -> 801 m nên điểm vào lại xếp hạng. Chưa biết chỗ quay video 13/12.
+- Preset trùng tên đặt thấp hơn chỗ đứng 2-3 m để form lấy đúng độ cao thư viện (trước đó app gợi ý 1.400 m cho Khau Phạ).
+
+| Chạy lại (hindcast, dữ liệu kéo tối 24/12) | Trước | Sau |
+|---|---|---|
+| Khau Phạ 24/12 | 71 FOG, ΔH -431 m, không khuyên đi | 71 FOG, ΔH -323 m, không khuyên đi |
+| Làng Nhì 13/12 | 69 FOG, ΔH -705 m, không khuyên đi | 72 FLUCTUATING, ΔH +183 m, khuyên đi |
+
+Khau Phạ **vẫn sót** sáng 24/12: mặt mây mô hình (~1.600 m) còn cao hơn điểm ngắm. Làng Nhì là ca dùng để nghĩ ra bản sửa nên không tính là lợi ích. Không vá bản chụp cũ, không sửa nhãn.
+
+**Rà thư viện (|khai báo - DEM| > 150 m, `scripts/audit-coords.ts`, 82 điểm): 5 điểm, không sửa điểm nào.**
+
+| Điểm | Khai báo | DEM | Lệch | Ghi chú |
+|---|---|---|---|---|
+| Pusilung | 3083 | 2817 | +266 | chóp; OSM ele 3076 |
+| Pù Luông | 1700 | 1468 | +232 | chưa chắc: không thấy node đỉnh OSM, 1700 m chỉ là số công bố |
+| Ngũ Chỉ Sơn | 2858 | 2639 | +219 | chóp; OSM ele 2858 |
+| Ky Quan San | 3046 | 2865 | +181 | chóp; OSM ele 3046 |
+| Bạch Mã (Vọng Hải Đài) | 1448 | 1278 | +170 | chưa chắc: OSM ele 1408 |
+
+Phép rà này KHÔNG bắt được kiểu của hai điểm vừa sửa: chúng khai đúng DEM nhưng đặt sai chỗ (Khau Phạ lệch 3 m so DEM cũ). Loại đó chỉ lộ ra khi có ca thực địa hoặc so toạ độ với điểm ngắm OSM/Google.
