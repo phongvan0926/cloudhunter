@@ -1,9 +1,9 @@
-# Đối chiếu cổng bóng agy (tự sinh 2026-12-23)
+# Đối chiếu cổng bóng agy (tự sinh 2026-12-24)
 
 - Hành động đêm nay: **khoa**; điều kiện chấm: ĐỦ
-- Vệ tinh: {"n":941,"ngay":31,"baoDung":10,"botSot":180,"baoNham":94,"dungKhong":657}
-- FIELD: {"n":97,"ngay":30,"baoDung":13,"botSot":67,"baoNham":0,"dungKhong":17}
-- Người đi: {"n":73,"ngay":21,"baoDung":13,"botSot":57,"baoNham":0,"dungKhong":3}
-- Cổng G: {"lossFA_vt":16,"lossTP_vt":20,"lossFA_field":null,"lossTP_field":7.7,"thieuDuLieuCong_vt":0,"p5LossFA":7.7,"p5Hieu":-32,"K":{"K1":"TRUOT","K2":"TRUOT","K3":"TRUOT","K4":"TRUOT","K5":"TRUOT","K6":"CHUA_DU"},"ketLuan":"KHONG_GIU"}
+- Vệ tinh: {"n":950,"ngay":32,"baoDung":10,"botSot":180,"baoNham":94,"dungKhong":666}
+- FIELD: {"n":103,"ngay":32,"baoDung":13,"botSot":73,"baoNham":0,"dungKhong":17}
+- Người đi: {"n":79,"ngay":23,"baoDung":13,"botSot":63,"baoNham":0,"dungKhong":3}
+- Cổng G: {"lossFA_vt":16,"lossTP_vt":20,"lossFA_field":null,"lossTP_field":7.7,"thieuDuLieuCong_vt":0,"p5LossFA":7.6,"p5Hieu":-34.5,"K":{"K1":"TRUOT","K2":"TRUOT","K3":"TRUOT","K4":"TRUOT","K5":"TRUOT","K6":"CHUA_DU"},"ketLuan":"KHONG_GIU"}
 
 Đọc: `data/agy-gate-doichieu.json` (lịch sử). Cờ: `data/agy-gate-flag.json`.
