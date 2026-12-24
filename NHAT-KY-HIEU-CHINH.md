@@ -833,3 +833,6 @@ Ca nghĩ ra: cả hai luật cứu được 0. Luật có chạy: Ha đổi mặ
 - Gom ca KHÔNG ở điểm < 2.400 m trước: agent đề nghị >= 15 ca, không chỉ Tà Xùa.
 - Chỉ tính lợi khi BẢN CHỤP thật sự sót; tỉ lệ đúng phải thắng tỉ lệ nền của nhóm chưa khuyên; in kèm đối chứng bốc ngẫu nhiên.
 - Hướng agent gợi ý, chưa đo: nhánh coi một mực là có mây khi RH >= 80% dù mô hình báo mây 0%.
+
+## 24/12/2026 - Đếm thẻ diện rộng với các buổi app bỏ sót (phiếu g0f3a), engine KHÔNG đổi
+Ngưỡng chốt trước (e9db382), chi tiết `docs/the-dien-rong-va-buoi-bo-sot.md`. Sau 20/10 thẻ bật ở 26/86 buổi bỏ sót (30%) và 11/40 ngày (28%), cần >= 50%: KHÔNG ĐÁNG TIN để đổi lời báo từng điểm. Bật nhầm 0/10 ngày chỉ có báo KHÔNG, nhưng 8/10 ngày đó chỉ dựa vào Fansipan nên chiều này thiếu mẫu. Thẻ dựng lại bằng lần chạy ECMWF 00Z hôm trước, khớp bản chụp thật 17/17 ngày. Đã nhìn trước một phần dữ liệu của lần chấm H đăng ký 05/12; luật H không đổi.

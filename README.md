@@ -264,6 +264,8 @@ Dự báo chỉ mang tính tham khảo — luôn quan sát thời tiết thực 
 
 **Ngày diện rộng giống sáng 05/12** (05/12/2026, phiếu g737d, `scripts/analog-g737d/`, `scripts/analog-truth-g737d.py`, báo cáo `tep-gui/20261205-bien-may-dien-rong.md`): kiểu 'hồi ẩm sau gió mùa, nắp khô ấm gió tây' (tầng thấp bão hoà, RH700 khô, khí áp tụt); ngày giống nhất 16/11, 03/12, 25/10, 02/12. Giả thuyết H (mây thấp đêm 4 ô núi >= 45% và RH700 < 50%) đăng ký trước, chấm ngoài mẫu một lần 15/02/2027. Engine không đổi.
 
+**Thẻ diện rộng so với các buổi app bỏ sót** (24/12/2026, phiếu g0f3a, `scripts/wide-card-count.ts`, `docs/the-dien-rong-va-buoi-bo-sot.md`): sau 20/10 thẻ bật ở 26/86 buổi bỏ sót (30%, ngưỡng chốt trước 50%), nên không dùng thẻ để đổi lời báo từng điểm. Engine và giao diện không đổi.
+
 **Xem lại lịch sử:** "Lần tra gần đây" giữ 10 lần phân tích (trước là 5); bảng "Đêm nay đi đâu săn mây?" tự lưu một bản mỗi ngày rạng sáng, 14 ngày gần nhất, mở lại trong mục "🗂️ Bảng đã lưu" (không gọi API, không tính lại). Hết chỗ localStorage thì tự bỏ bản cũ nhất. Lưu trên máy người dùng, không đồng bộ giữa máy.
 
 - **Vòng đối chiếu cổng agy tự động (g2448)**: timer đêm đo, ghi `data/agy-gate-doichieu.md`, bật/tắt cờ `data/agy-gate-flag.json` theo tiêu chí đăng ký trước (xem AGENTS.md).
