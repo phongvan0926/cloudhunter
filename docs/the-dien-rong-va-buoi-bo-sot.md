@@ -42,7 +42,7 @@ lời báo sẽ áp cho mọi điểm.
 - ĐÁNG TIN: đủ mẫu và đủ bốn điều. Khi đó cũng chỉ viết đề xuất, chờ anh quyết.
 Không đổi ngưỡng sau khi đếm. Không suy "không có mây" từ chỗ không ai báo.
 
-## 2. Kết quả (đếm một lần 24/12/2026, ngưỡng ở commit e9db382)
+## 2. Kết quả (đếm một lần 24/12/2026, ngưỡng ở commit 0ecfa6c)
 **Kết luận: KHÔNG ĐÁNG TIN để dùng vào việc này**, vì trượt T1: sau 20/10 thẻ chỉ bật ở 26/86 buổi app bỏ sót (30%), cần 50%.
 Chạy lại: `npx --no-install vite-node scripts/wide-card-count.ts` (0 gọi mạng).
 
