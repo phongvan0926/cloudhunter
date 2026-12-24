@@ -75,7 +75,7 @@ function soi(rows: FogRow[]) {
   for (const [label, s] of groups) {
     let n = 0, fog = 0, A = 0, Bd = 0, Bu = 0, K = 0, under = 0, gV = 0, gO = 0, near = 0, wetAbove = 0; const list: string[] = [];
     for (const r of s) for (const [m, d] of Object.entries<any>(raw[id(r)].per)) {
-      const { ctx } = raw[id(r)], g = G[r.key][m], x = scoreOneModel(m, d, ctx, r.date);
+      const { ctx } = raw[id(r)], g = G[r.key][m], x = scoreOneModel(m as WeatherModelId, d, ctx, r.date);
       n++; if (g > ctx.valleyElevation + 200) gV++; if (g > ctx.observerAlt) gO++;
       const up = (d.levels ?? []).filter((l: any) => l.h >= ctx.observerAlt).sort((a: any, b: any) => a.h - b.h)[0];
       if (cloudy(up)) wetAbove++;
@@ -99,7 +99,7 @@ function soi(rows: FogRow[]) {
 function cham(rows: FogRow[]) {
   const run = (r: FogRow, v: V) => {
     const { ctx, per } = raw[id(r)];
-    const c = combineModels(Object.entries<any>(per).map(([m, d]) => scoreOneModel(m,
+    const c = combineModels(Object.entries<any>(per).map(([m, d]) => scoreOneModel(m as WeatherModelId,
       v === 'cu' ? d : (v === 'N0' ? dropUnderground : terrainFollowing)(d, G[r.key][m], ctx.valleyElevation), ctx, r.date)));
     return { status: c.status, top: c.cloudTop, score: c.score, worth: isWorthGoing({ status: c.status, agreement: c.agreement, deltaH: c.cloudTop !== null ? ctx.observerAlt - c.cloudTop : null }) };
   };

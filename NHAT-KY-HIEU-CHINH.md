@@ -875,3 +875,41 @@ Code: `scripts/model-terrain.ts`, độ cao ô lưới `data/engine-study/model-
 T1 sót người đi + FB không tăng. T2 bắt thêm >= 3 ca mà BẢN CHỤP thật sự sót, >= 3 ngày, trừ cả ngày 24/12. T3 báo nhầm người đi + FB tăng <= 1.
 T4 báo nhầm vệ tinh >= 2.400 m tăng <= 10%. T5 các ca đổi sang khuyên đi đúng nhiều hơn tỉ lệ nền của nhóm luật cũ không khuyên, p < 0,05 (bốc ngẫu nhiên).
 Giới hạn biết trước: ở điểm < 2.400 m chỉ có vài ca KHÔNG biển mây, nên dù đạt cũng chưa đủ căn cứ bật cho điểm thấp. Không thêm biến thể sau khi xem kết quả.
+
+### Kết quả (25/12/2026, chấm một lần, `scripts/ab-nen.ts`): N0 và N1 đều BÁC, engine giữ `engine-2.8.3`
+**Nguyên nhân gốc của ca Khau Phạ 24/12: lớp ẩm của mô hình nằm cao hơn mặt mây thật.** Người đứng 1.282 m thấy mây dưới chân. Số lấy theo toạ độ mới:
+
+| Đầu vào | GFS | ICON | UKMO | Nhận xét |
+|---|---|---|---|---|
+| Độ cao đất ô lưới (m) | 1.430 | 1.503 | 1.298 | cao hơn cả chỗ đứng 1.282, đáy thật 600 |
+| RH ở 850 hPa (~1.535 m), run 23/12 06Z | 95% | 94% | 99% | ẩm ngay trên đầu người: đầu vào làm ra FOG |
+| Mặt mây engine tính, run 06Z (3 mực) | 1.678 | 1.685 | 1.685 | = mực 850 hPa + 150 m, ΔH khoảng -400 nên FOG |
+| Mặt mây, bản lưu 7 mực | 1.526 | 827 | 1.058 | mặt mây tụt, nhưng cổng chỗ đứng đọc mực ~1.057 m RH 100% nên vẫn FOG |
+
+- Bản chụp thật tối 23/12 (toạ độ cũ, đứng 940 m): mặt mây 827 m, đã dưới chân 113 m; FOG do cổng `observerInCloud` đọc mực thấp hơn chân 111-113 m, RH 100%, mây 100%.
+- Không phải do: điểm số (72, trên ngưỡng 60), đồng thuận (100%), mưa (~0), gió 850 (4,6-10 km/h).
+- Sửa độ cao 940 -> 1.282 m không cứu được vì đổi từ lý do "cổng chỗ đứng" sang lý do "mặt mây trên đầu", cùng một lớp ẩm.
+
+**Có cùng kiểu với các ca sót khác không** (`--soi`, 36 buổi CÓ biển mây mà bản chụp báo FOG và sót; 108 lượt mô hình, 67 lượt ra FOG trên mẻ này):
+- Cùng kiểu ở phần chung: 39/67 vì mặt mây tính ra cao hơn chỗ đứng, 16/67 vì cổng đọc mực dưới chân, 11/67 vì mực ngang/trên chỗ đứng, 1/67 khác.
+  Mực ngay trên chỗ đứng có mây ở 55/108 lượt, so với 11/111 ở các buổi app khuyên đúng.
+- KHÔNG cùng kiểu ở phần đất ô lưới: mực quyết định nằm dưới hoặc sát (300 m) đất mô hình chỉ 6/67 lượt, 3 trong đó là chính Khau Phạ
+  (còn lại Suối Thầu 27/11, Sì Thâu Chải 28/11, Hàm Rồng 14/12). Đất ô lưới cao là nét riêng của Khau Phạ, không giải thích được các ca sót khác.
+  Nó làm lớp ẩm bị đặt cao là GIẢ THUYẾT hợp lý, chưa chứng minh.
+
+**Trước/sau trên toàn bộ ca có nhãn tới 24/12 (1.135 điểm-ngày; tính lại trên cùng mẻ, không phải số bản chụp):**
+
+| Nguồn (n) | Luật | Trúng | Sót | Báo nhầm | Đúng-không |
+|---|---|---|---|---|---|
+| Người đi (130) | hiện tại / N0 / N1 | 38 / 33 / 42 | 78 / 83 / 74 | 2 / 1 / 3 | 12 / 13 / 11 |
+| Facebook (48) | hiện tại / N0 / N1 | 2 / 1 / 3 | 21 / 22 / 20 | 0 / 0 / 0 | 25 / 25 / 25 |
+| Vệ tinh >= 2.400 m (772) | hiện tại / N0 / N1 | 53 / 51 / 52 | 152 / 154 / 153 | 207 / 182 / 194 | 360 / 385 / 373 |
+| Vệ tinh thấp, chẩn đoán (185) | hiện tại / N0 / N1 | 2 / 2 / 2 | 5 / 5 / 5 | 38 / 30 / 50 | 140 / 148 / 128 |
+
+- **N0 BÁC:** trượt T1 (sót 99 -> 105, mất 8 ca đang trúng), T2 (2 ca), T5 (2/5). Khau Phạ vẫn FOG.
+- **N1 BÁC:** đạt T1 (99 -> 94, nhưng mất 6 ca đang trúng), T2 (7 ca, 7 ngày), T3 (2 -> 3), T4 (207 -> 194); trượt T5: 26 ca đổi sang khuyên đi chỉ đúng 11 (42%),
+  nền 38%, p 0,395, tức chưa hơn chọn bừa. Vệ tinh thấp báo nhầm 38 -> 50 (chỉ chẩn đoán). Khau Phạ thành FLUCTUATING, mặt mây 1.289 m, VẪN không khuyên đi.
+- Trượt tiêu chí nên không gọi agent phản biện, không đổi `ENGINE_VERSION`. N1 là luật duy nhất giảm được sót người đi + FB trong đợt này; muốn xét lại thì chỉ
+  trên nhãn từ 25/12/2026 trở đi, nguyên luật nguyên tiêu chí, khi có >= 15 buổi KHÔNG biển mây ở điểm < 2.400 m. Đừng chấm lại trên mẫu này.
+- Hạn chế: đệm là historical-forecast (gần giờ hiệu lực), không phải đúng bản dự báo tối hôm trước; độ cao ô lưới lấy ngày 25/12, coi như không đổi từ tháng 8;
+  trước/sau tính tại độ cao chỗ đứng trong đệm (đệm g6fce tải 24/12).

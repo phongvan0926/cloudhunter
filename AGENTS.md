@@ -170,6 +170,10 @@ Giả thuyết M "mưa cả ngày hôm trước => sáng sau biển mây diện 
 Ha `cloudTop.capAtBase` (nắp ở chân nghịch nhiệt) đạt hình thức nhưng chỉ cứu 1 ca app sót thật và đưa mặt mây xa vệ tinh hơn (0/27 dòng gần hơn). Cờ mặc định tắt, chỉ để đo (`scripts/fog-count.ts`, `scripts/ab-fog.ts`); đừng thử lại cùng luật.
 Đợt sau cần ca KHÔNG biển mây ở điểm < 2.400 m trước (mới có 6, đều Tà Xùa) và chỉ tính lợi khi bản chụp thật sự sót. Chi tiết `NHAT-KY-HIEU-CHINH.md` 24/12.
 
+Đợt "mặt đất mô hình" (25/12/2026, phiếu g8962, Khau Phạ 24/12): app báo mù vì cả 3 mô hình đặt lớp ẩm 94-99% ở 850 hPa (~1.535 m), trên chỗ đứng 1.282 m;
+đất ô lưới ở đó 1.298-1.503 m. Hai luật N0 (bỏ mực dưới đất mô hình) và N1 (đặt lớp sát đất lại lên đáy thật) đều BÁC trên 1.135 điểm-ngày; engine không đổi.
+Đất ô lưới cao là nét riêng Khau Phạ (3 trong 6/67 lượt FOG sót). N1 chỉ được chấm lại trên nhãn từ 25/12. Công cụ `scripts/ab-nen.ts`, chi tiết `NHAT-KY-HIEU-CHINH.md` 25/12.
+
 Đợt "dự báo tại điểm thung lũng" (19/11/2026, ý b skyradar): luật "điểm DEM thấp nhất trong 20 km" ĐÃ BỊ BÁC (báo nhầm 419 -> 612,
 bootstrap ngày [-241, -143]); đừng thử lại cùng luật chọn điểm. Đợt sau nếu làm thì theo đề xuất phản biện trong `NHAT-KY-HIEU-CHINH.md`
 (vùng nhìn thấy, cùng lưu vực, 3-8 km, khác ô mô hình, kiểm cơ chế đầu vào trước). Công cụ: `scripts/replay-valley.ts`, `scripts/ab-valley.ts`.
@@ -315,7 +319,7 @@ lại ngày + điểm đã có ở dòng tóm tắt; lưới chỉ số lẻ th�
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 391 test (cờ đo đợt FOG g6fce + trần giờ lượt tải g2f8e + số liệu trước lời bình AI g6da1 + bố cục trang kết quả trên điện thoại g52d9 + thẻ biển mây diện rộng + soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 395 test (phép thử mặt đất mô hình g8962 + cờ đo đợt FOG g6fce + trần giờ lượt tải g2f8e + số liệu trước lời bình AI g6da1 + bố cục trang kết quả trên điện thoại g52d9 + thẻ biển mây diện rộng + soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 
