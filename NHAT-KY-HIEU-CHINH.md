@@ -861,3 +861,17 @@ Khau Phạ **vẫn sót** sáng 24/12: mặt mây mô hình (~1.600 m) còn cao 
 | Bạch Mã (Vọng Hải Đài) | 1448 | 1278 | +170 | chưa chắc: OSM ele 1408 |
 
 Phép rà này KHÔNG bắt được kiểu của hai điểm vừa sửa: chúng khai đúng DEM nhưng đặt sai chỗ (Khau Phạ lệch 3 m so DEM cũ). Loại đó chỉ lộ ra khi có ca thực địa hoặc so toạ độ với điểm ngắm OSM/Google.
+
+## 25/12/2026 - ĐỢT "MẶT ĐẤT MÔ HÌNH" (phiếu g8962, đèo Khau Phạ 24/12), ĐĂNG KÝ TRƯỚC: viết trước khi chấm luật mới
+**Vì sao.** Khau Phạ sáng 24/12 có biển mây dày dưới chân, app báo FOG. Với toạ độ mới (1.282 m), mặt đất ô lưới là GFS 1.430, ICON 1.503, UKMO 1.298 m,
+trong khi đáy thung lũng thật 600 m: mực 850 hPa (~1.535 m) ẩm 94-99% nằm sát đất mô hình, app lại đọc thành mây trên đầu người.
+Đã xem trước khi viết mục này: `--soi` (cơ chế của luật CŨ trên toàn kho). Chưa tính luật mới lần nào.
+
+**Giả thuyết.** N0: mực áp suất nằm dưới mặt đất mô hình là số ngoại suy, bỏ đi. N1: N0, và lớp mây liền từ mực đầu tiên trên đất mô hình là lớp sát đất:
+giữ bề dày tính từ đất mô hình, đặt lại lên đáy thung lũng thật (chỉ khi đất mô hình cao hơn đáy thật). Không có hằng số nào để dò.
+Code: `scripts/model-terrain.ts`, độ cao ô lưới `data/engine-study/model-terrain.json`. Engine không sửa.
+
+**Phép đo.** `scripts/ab-nen.ts --cham`, một lần, toàn kho có nhãn tới 24/12, cùng một mẻ (đệm g6fce + tải bù 24/12). Phải ĐẠT HẾT mới gọi phản biện:
+T1 sót người đi + FB không tăng. T2 bắt thêm >= 3 ca mà BẢN CHỤP thật sự sót, >= 3 ngày, trừ cả ngày 24/12. T3 báo nhầm người đi + FB tăng <= 1.
+T4 báo nhầm vệ tinh >= 2.400 m tăng <= 10%. T5 các ca đổi sang khuyên đi đúng nhiều hơn tỉ lệ nền của nhóm luật cũ không khuyên, p < 0,05 (bốc ngẫu nhiên).
+Giới hạn biết trước: ở điểm < 2.400 m chỉ có vài ca KHÔNG biển mây, nên dù đạt cũng chưa đủ căn cứ bật cho điểm thấp. Không thêm biến thể sau khi xem kết quả.
