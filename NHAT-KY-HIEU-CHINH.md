@@ -913,3 +913,29 @@ Giới hạn biết trước: ở điểm < 2.400 m chỉ có vài ca KHÔNG bi�
   trên nhãn từ 25/12/2026 trở đi, nguyên luật nguyên tiêu chí, khi có >= 15 buổi KHÔNG biển mây ở điểm < 2.400 m. Đừng chấm lại trên mẫu này.
 - Hạn chế: đệm là historical-forecast (gần giờ hiệu lực), không phải đúng bản dự báo tối hôm trước; độ cao ô lưới lấy ngày 25/12, coi như không đổi từ tháng 8;
   trước/sau tính tại độ cao chỗ đứng trong đệm (đệm g6fce tải 24/12).
+
+## Đợt "đếm mặt mây" luật U (26/12/2026, phiếu gc154) - VIẾT TRƯỚC KHI CHẤM THÁNG 12
+
+**Chia dữ liệu.** Học: ngày 01/10 - 30/11/2026. Để riêng: 01/12 - 26/12/2026. Mọi phép dò luật, ngưỡng, biến đều chỉ làm trên phần học.
+Khai thật những gì đã biết về tháng 12 trước khi viết mục này: số nhãn (93 CÓ, 10 KHÔNG ở người đi + FB) và các tổng gộp cả kho của luật CŨ
+(calibrate in ra, có lẫn tháng 12). Chưa xem luật U, ΔH hay mặt mây từng mô hình khớp nhãn tháng 12 ra sao. Luật cũ cũng từng được chỉnh trên một số ca tháng 8-10,
+các phiên trước đã đọc từng ca bỏ sót tháng 12 của luật cũ (đợt FOG 24/12), nên phần để riêng sạch với U chứ không sạch tuyệt đối với dự án.
+
+**Giả thuyết U** (`services/worthRule.ts`): đáng đi khi đủ số mô hình trong GFS/ICON/UKMO đặt mặt mây thấp hơn chỗ đứng hơn 100 m
+(chỗ đứng >= 2.200 m: cả 3; thấp hơn: ít nhất 2) và trạng thái không phải RAIN, CLEAR, UNKNOWN. Bỏ cổng FOG, cổng gió (DISSIPATING) và cổng đồng thuận 50%.
+Lý do: trên phần học, FOG và gió là hai cổng gây sót nhiều nhất mà không tách được ngày có với ngày thường.
+
+**Phép đo.** Bản chụp chụp trước 04:00 VN, nhãn theo luật `calibrate.ts` (người đi đè FB; không dùng nhãn yếu).
+Vì người đi hầu như chỉ báo ngày CÓ, đo thêm "hơn nền": với mỗi ca CÓ, lấy (luật khuyên đi hay không) trừ (tỉ lệ luật khuyên đi ở CÙNG điểm
+vào những ngày khác trong kỳ, không có nhãn CÓ). Luật lúc nào cũng khuyên đi được 0. Khoảng 90% bằng bootstrap theo NGÀY, 2.000 lượt, hạt cố định.
+
+**Tiêu chí nhận (phải đạt HẾT, trên phần để riêng):**
+- T1: tỉ lệ bắt được của U hơn luật cũ, cận dưới khoảng 90% của hiệu > 0.
+- T2: "hơn nền" của U hơn luật cũ, cận dưới khoảng 90% của hiệu > 0.
+- T3: số báo nhầm trên nhãn KHÔNG (người đi + FB) không nhiều hơn luật cũ.
+- T4: riêng Fansipan (điểm có đủ hai loại nhãn): bắt được không ít hơn, báo nhầm không nhiều hơn.
+- T5: hai nửa 01-13/12 và 14-26/12, hiệu "hơn nền" đều >= 0.
+Vệ tinh (điểm >= 2.400 m) chỉ in để tham khảo: so với người đi nó chỉ khớp 34/58 nên không quyết định.
+
+**Quy tắc:** chấm MỘT lần, không thêm biến thể sau khi thấy số. Trượt một tiêu chí là giữ luật cũ và ghi lý do. Đạt hết thì đưa danh sách ca đổi
+cho một agent khí tượng độc lập phản biện rồi mới đưa vào app.
