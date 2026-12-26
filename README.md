@@ -17,8 +17,9 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 
 ## 🌟 Điểm khác biệt v5
 
+- 🎯 **App đoán đúng tới đâu (26/12/2026)**: trang so cách đang dùng với cách mới trên cùng 79 buổi để riêng, có tỉ lệ đúng, báo hụt, báo nhầm theo từng điểm. Cách mới chưa đạt đủ điều kiện nên app giữ cách cũ. Chi tiết `docs/do-chinh-xac-2026-12-26.md`.
 - ☁️ **Biển mây diện rộng (THỬ NGHIỆM, 05/12/2026)**: thẻ đầu trang chủ báo trong 7 sáng tới sáng nào giống kiểu ngày 05/12 Từ 07/12 bấm vào thẻ (khi có tín hiệu) hiện thêm danh sách điểm hay có biển mây nhất vào ngày diện rộng (`public/wide-sea-spots.json`).
-  (mây thấp phủ nhiều vùng núi miền Bắc, tầng 3 km khô nên dễ có nắng). Luật chưa kiểm chứng, chấm trên ngày mới tới 15/02/2027,
+  (mây thấp phủ nhiều vùng núi miền Bắc, tầng 3 km khô nên dễ có nắng). Đã chấm 26/12/2026: chưa hơn ngày thường (6/10 so với 8/11),
   không đổi điểm số. Phân tích: `docs/bien-may-dien-rong-2026-12-05.md`.
 - 📱 **Màn hình đầu gọn cho điện thoại**: đầu trang một hàng, một nút "Đêm nay đi đâu săn mây?" và ba nút phụ cùng hàng,
   phần ít dùng (độ cao đứng, mô hình AI) nằm trong "Tuỳ chỉnh".
@@ -164,7 +165,7 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 npm install
 npm run dev      # http://localhost:3000
 npm run lint     # type-check
-npm test         # 395 test (kèm phép thử mặt đất mô hình g8962 chỉ để đo, cờ đo đợt FOG g6fce, cột rhMorn chỉ ghi g61ca, dòng nhìn nhanh gd21a): trần giờ lượt tải + số liệu trước lời bình AI + bố cục trang kết quả trên điện thoại (g52d9) + thẻ biển mây diện rộng + soát app trên điện thoại (g988e) + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
+npm test         # 403 test (kèm phép thử mặt đất mô hình g8962 chỉ để đo, cờ đo đợt FOG g6fce, cột rhMorn chỉ ghi g61ca, dòng nhìn nhanh gd21a): trần giờ lượt tải + số liệu trước lời bình AI + bố cục trang kết quả trên điện thoại (g52d9) + thẻ biển mây diện rộng + soát app trên điện thoại (g988e) + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
 npm run build
 
 # công cụ kiểm chứng (gọi API thật, không phải unit test)
@@ -260,9 +261,9 @@ Dự báo chỉ mang tính tham khảo — luôn quan sát thời tiết thực 
 
 **Dấu hiệu D "đêm quang đầu tiên sau đợt mưa"** (14/11/2026, `scripts/post-rain-clearing-study.py`, dòng D trong `calibrate.ts`): >= 3/4 cụm vùng có đêm quang trên cao sau >= 2/3 ngày mưa/âm u và khô trên cao (rh700 <= 40). Chốt trước khi chấm, mới bật 2/86 ngày (22/09 chưa có ai đi, 14/11 có biển mây 6 nơi); chỉ theo dõi, chưa vào app.
 
-**Giả thuyết M "hôm trước mưa cả ngày => sáng sau biển mây diện rộng"** (02/12/2026, `scripts/rain-day-before-study.py`, đăng ký trước): BỊ BÁC. Mô hình ECMWF có "mưa >= 6 giờ ban ngày" vào 44/62 ngày mùa mây nên không phân biệt được; ngày có >= 3 điểm biển mây chiếm 9% khi bật so với 39% khi tắt. Sáng 02/12 app sót Tà Xùa và Fansipan vì cổng FOG/gió, không vì thiếu dấu hiệu (mặt mây mô hình nằm dưới chỗ đứng ở cả hai nơi). Giả thuyết N (tầng thấp bão hoà + tầng giữa quang) chấm ngoài mẫu một lần 15/01/2027.
+**Giả thuyết M "hôm trước mưa cả ngày => sáng sau biển mây diện rộng"** (02/12/2026, `scripts/rain-day-before-study.py`, đăng ký trước): BỊ BÁC. Mô hình ECMWF có "mưa >= 6 giờ ban ngày" vào 44/62 ngày mùa mây nên không phân biệt được; ngày có >= 3 điểm biển mây chiếm 9% khi bật so với 39% khi tắt. Sáng 02/12 app sót Tà Xùa và Fansipan vì cổng FOG/gió, không vì thiếu dấu hiệu (mặt mây mô hình nằm dưới chỗ đứng ở cả hai nơi). Giả thuyết N (tầng thấp bão hoà + tầng giữa quang) đã chấm 26/12/2026 (gc154): BỊ BÁC, 9/14 khi bật so với 6/9 khi tắt.
 
-**Ngày diện rộng giống sáng 05/12** (05/12/2026, phiếu g737d, `scripts/analog-g737d/`, `scripts/analog-truth-g737d.py`, báo cáo `tep-gui/20261205-bien-may-dien-rong.md`): kiểu 'hồi ẩm sau gió mùa, nắp khô ấm gió tây' (tầng thấp bão hoà, RH700 khô, khí áp tụt); ngày giống nhất 16/11, 03/12, 25/10, 02/12. Giả thuyết H (mây thấp đêm 4 ô núi >= 45% và RH700 < 50%) đăng ký trước, chấm ngoài mẫu một lần 15/02/2027. Engine không đổi.
+**Ngày diện rộng giống sáng 05/12** (05/12/2026, phiếu g737d, `scripts/analog-g737d/`, `scripts/analog-truth-g737d.py`, báo cáo `tep-gui/20261205-bien-may-dien-rong.md`): kiểu 'hồi ẩm sau gió mùa, nắp khô ấm gió tây' (tầng thấp bão hoà, RH700 khô, khí áp tụt); ngày giống nhất 16/11, 03/12, 25/10, 02/12. Giả thuyết H (mây thấp đêm 4 ô núi >= 45% và RH700 < 50%) đăng ký trước, đã chấm 26/12/2026 (gc154): BỊ BÁC, 6/10 khi bật so với 8/11 khi tắt. Engine không đổi.
 
 **Thẻ diện rộng so với các buổi app bỏ sót** (24/12/2026, phiếu g0f3a, `scripts/wide-card-count.ts`, `docs/the-dien-rong-va-buoi-bo-sot.md`): sau 20/10 thẻ bật ở 26/86 buổi bỏ sót (30%, ngưỡng chốt trước 50%), nên không dùng thẻ để đổi lời báo từng điểm. Engine và giao diện không đổi.
 

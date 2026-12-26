@@ -939,3 +939,46 @@ Vệ tinh (điểm >= 2.400 m) chỉ in để tham khảo: so với người đi
 
 **Quy tắc:** chấm MỘT lần, không thêm biến thể sau khi thấy số. Trượt một tiêu chí là giữ luật cũ và ghi lý do. Đạt hết thì đưa danh sách ca đổi
 cho một agent khí tượng độc lập phản biện rồi mới đưa vào app.
+
+### Kết quả đợt gc154 (26/12/2026) - GIỮ LUẬT CŨ
+
+Chạy lại: `npx vite-node scripts/holdout-compare.ts` (nhãn đóng băng `data/holdout/gc154-labels.json`, 0 gọi mạng; chạy ba lượt ra cùng một tệp).
+
+| | Học 01/10-30/11 (103 nhãn: 74 CÓ, 29 KHÔNG) | Để riêng 01-26/12 (79 nhãn: 69 CÓ, 10 KHÔNG) |
+|---|---|---|
+| Bắt được, cũ -> U | 28 -> 40 | 9 -> 37 |
+| Báo nhầm | 2 -> 0 | 0 -> 1 |
+| Hơn nền | 0,25 -> 0,34 | 0,06 -> 0,24 |
+| Khuyên đi trên mọi điểm-ngày | 15,9% -> 26,4% | 7,5% -> 29,9% |
+
+- T1 ĐẠT (khoảng 90% của hiệu 0,28 đến 0,53). T2 ĐẠT (0,05 đến 0,31). T3 TRƯỢT (0 -> 1). T4 TRƯỢT (Fansipan bắt 0 -> 6 trên 13, nhầm 0 -> 1 trên 10). T5 ĐẠT (0,14 và 0,16).
+- 31 ca đổi: 29 ca CÓ được cứu, 1 ca CÓ bị mất (Đồi Bò 03/12), 1 báo nhầm mới (Fansipan 13/12, nhãn Facebook, DISSIPATING, ΔH +975).
+- Ba Vì bắt 2 -> 7 trên 7 nhưng nền 0,05 -> 0,63: ở đó U gần như khuyên đi quá nửa số ngày, không phải đoán giỏi hơn.
+- Vệ tinh >= 2.400 m (tham khảo): 84 CÓ, 63 KHÔNG; cũ bắt 3, nhầm 0; U bắt 64, nhầm 27.
+- Trượt hai tiêu chí nên giữ luật cũ, không đổi `ENGINE_VERSION`. Không gọi agent phản biện vì luật không vào app. `services/worthRule.ts` chỉ để đo, có test chặn app dùng nó.
+
+### Các phép chấm đã đủ dữ liệu, làm luôn trong đợt gc154
+
+`scripts/score-due-gc154.py`, `scripts/score-due-regional-gc154.py`. Mỗi phép chấm một lần, đừng chấm lại trên mẫu này.
+
+| Phép chấm | Hẹn cũ | Kết quả 26/12 | Quyết định |
+|---|---|---|---|
+| Bóng 6 mô hình bản tuần | từ 22/12 | Người đi + FB lead 1-5: ✓ đúng 46/46 (3 mô hình), 84/84 (6 mô hình), đã chạm trần nên không hơn được: TRƯỢT (a). Vệ tinh 0,065 -> 0,131: ĐẠT (b) | Giữ 3 mô hình |
+| Hướng A (lead xa đổi lời) | khi đủ mẫu | Người + FB theo nhóm 0/1/>=2: 42/52, 8/8, 19/19; vệ tinh 147/508, 3/29, 7/68: không tăng đều | Không làm giao diện |
+| N (tầng thấp bão hoà, tầng giữa quang) | 15/01/2027 | 14 ngày bật. Diện rộng 9/14 so với 6/9 khi tắt; điểm-ngày 55/60 so với 28/33 | BÁC |
+| H (thẻ diện rộng) | 15/02/2027 hoặc >= 8 ngày bật | 9 ngày bật có nhãn. Diện rộng 6/10 so với 8/11 khi tắt; điểm-ngày 34/37 so với 42/49 | BÁC |
+| HM (`rhMorn` < 75) | khi đủ mẫu | 23 dòng có nhãn, 0 dòng dưới 75 | Chưa chấm được, hạ ưu tiên |
+| Cổng agy | theo vòng tự đo | K1-K5 trượt, cờ đã khoá | Bỏ |
+| `learner-v1` | theo vòng tự đo | 52 dòng, 15 ngày; Brier 0,112 so nền 0,156; báo nhầm 0,800; K5, K6 trượt | Chạy bóng tiếp |
+
+- Khai lỗi: lượt chấm H đầu tiên dùng nhầm số lúc 05h, trong khi đăng ký ghi trung bình 02-06h. Đã tải đúng số (`data/holdout/gc154-h-0206.json`) và chấm lại; cả hai lượt đều trượt.
+- N bị chấm sớm hơn ngày hẹn 15/01/2027. Đây là lệch so với đăng ký, nên ghi rõ: số ngày bật đã đủ và chiều kết quả không ủng hộ N.
+
+### ĐĂNG KÝ TRƯỚC vòng 2 của luật U (viết 26/12/2026, chỉ dùng nhãn từ 27/12/2026)
+
+- Luật U giữ nguyên từng chữ, không chỉnh số nào. Cột `perModel` đã có sẵn trong bản chụp.
+- Chấm MỘT lần khi có >= 10 nhãn KHÔNG và >= 30 nhãn CÓ mới (người đi + FB, luật nhãn như trên), sớm nhất 15/01/2027.
+- V1 = T1. V2 = T2. V3: U báo nhầm <= 20% số nhãn KHÔNG. V4: Fansipan, (tỉ lệ bắt - tỉ lệ nhầm) của U không kém luật cũ.
+- V3, V4 nới hơn T3, T4 và được viết SAU khi thấy tháng 12: luật cũ khuyên đi rất ít nên "không thêm một báo nhầm nào" gần như không luật nào đạt nổi.
+  Vì vậy chúng chỉ có giá trị trên nhãn mới, không được áp ngược cho tháng 12.
+- Đạt hết thì mới gọi agent khí tượng phản biện, rồi đổi `ENGINE_VERSION`. Trượt thì bỏ U.

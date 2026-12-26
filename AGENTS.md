@@ -79,6 +79,7 @@ Mục lục: đọc đúng tệp khi làm việc tương ứng. Không viết `@
 - `docs/the-dien-rong-va-buoi-bo-sot.md` - đọc khi ai muốn dùng thẻ diện rộng để đổi lời báo từng điểm (đếm 24/12, g0f3a: KHÔNG đáng tin cho việc này, thẻ chỉ bật ở 26/86 buổi bỏ sót sau 20/10; `scripts/wide-card-count.ts`).
 - `docs/kiem-chung-ngoai-mau-va-ve-tinh.md` - đọc khi so vệ tinh với người đi, nghi mẫu âm tính, lỗi PWA tự reload, hay số đo đầu tiên của luật đáng đi.
 - `docs/engine-2-8-x-va-diem-needsreview.md` - đọc khi động tới biên ΔH, `observerInCloud`, gió tại chỗ đứng, hindcast, hay thêm/sửa điểm trong thư viện (30/11/2026: thêm 6 điểm từ bài FB sau khi anh xác minh, bỏ 2 điểm không rõ chỗ đứng; 03/12/2026: thêm MU_LA theo plus code anh gửi; 07/12/2026: thêm CHIENG_KHUONG, DEO_CON theo plus code; 08/12/2026: thêm DEO_TANG_QUAI; 09/12/2026: thêm BAN_SUNG_CAO_SON, PU_XEO, MUONG_TUONG_DUC_NHAN, SONG_MA_PHONG_SAI; 10/12/2026: thêm MOC_5_XIN_MAN; 11/12/2026: thêm TIEN_TAP_HOA_SIN_HO; 12/12/2026: thêm XOM_CHU_CAO_PHONG; 14/12/2026: thêm SAN_MAY_O_QUY_HO, VAY_RONG_XANH, NUI_MUOI; 18/12/2026: thêm CAN_CHUA_THIA_SANG; 22/12/2026: thêm SIN_SUOI_HO; 24/12/2026: dời DEO_KHAU_PHA, LANG_NHI về đúng chỗ đứng ngắm, xem NHAT-KY gd68a).
+- `docs/do-chinh-xac-2026-12-26.md` - đọc khi hỏi app đúng bao nhiêu, còn thiếu dữ liệu gì, hay lộ trình tăng độ chính xác (gc154).
 - `docs/rang-buoc-vat-ly.md` - đọc TRƯỚC khi sửa vật lý engine (nghịch nhiệt, mực áp suất, estimateCloudTop, BLH, gió theo zone, mùa, ensemble).
 - `docs/luong-du-lieu-file-chinh-backlog.md` - đọc khi cần bảng file chính, luồng dữ liệu v5, hoặc backlog.
 - `docs/cung-duong-kiem-chung.md` - đọc khi đụng ngưỡng độ khó cung đường, bản chụp tuyến, hay có báo cáo chuyến đi thật.
@@ -158,9 +159,9 @@ Bản BÓNG HỌC mỗi đêm `learner-v1` (10/12/2026, phiếu g43df, anh duy�
 
 Đợt "cổng đọc mực thấp hơn chỗ đứng" (02/12/2026, phiếu gdc20): H2 'bỏ mực áp suất thấp hơn chỗ đứng > 100m khỏi `observerInCloud`' ĐÃ BỊ BÁC (cứu Tà Xùa 02/12 nhưng 9 dòng khác chính xác 22%, 0 ca người/FB). Cờ `observerBelowMax` + `scripts/study-observer-below.ts` chỉ để đo, mặc định tắt; đừng thử lại cùng luật. Chi tiết `NHAT-KY-HIEU-CHINH.md` 02/12.
 
-Giả thuyết M "mưa cả ngày hôm trước => sáng sau biển mây diện rộng" (02/12/2026, phiếu g2598) ĐÃ BỊ BÁC: ECMWF báo mưa >= 6 giờ ban ngày ở >= 2/4 cụm vào 44/62 ngày mùa mây, ngày diện rộng khi bật 9% so với 39% khi tắt (ngược chiều); bản Hà Nội 19% so với 17%. Đừng thử lại cùng luật. Giả thuyết N (tầng thấp bão hoà + tầng giữa quang) chỉ chấm ngoài mẫu từ 03/12, một lần 15/01/2027. `scripts/rain-day-before-study.py`, chi tiết `NHAT-KY-HIEU-CHINH.md` 02/12.
+Giả thuyết M "mưa cả ngày hôm trước => sáng sau biển mây diện rộng" (02/12/2026, phiếu g2598) ĐÃ BỊ BÁC: ECMWF báo mưa >= 6 giờ ban ngày ở >= 2/4 cụm vào 44/62 ngày mùa mây, ngày diện rộng khi bật 9% so với 39% khi tắt (ngược chiều); bản Hà Nội 19% so với 17%. Đừng thử lại cùng luật. Giả thuyết N (tầng thấp bão hoà + tầng giữa quang) đã chấm 26/12/2026 (gc154): BÁC. `scripts/rain-day-before-study.py`, chi tiết `NHAT-KY-HIEU-CHINH.md` 02/12.
 
-**Ngày diện rộng giống sáng 05/12** (05/12/2026, phiếu g737d, `scripts/analog-g737d/`, `scripts/analog-truth-g737d.py`, báo cáo `tep-gui/20261205-bien-may-dien-rong.md`): kiểu 'hồi ẩm sau gió mùa, nắp khô ấm gió tây' (tầng thấp bão hoà, RH700 khô, khí áp tụt); ngày giống nhất 16/11, 03/12, 25/10, 02/12. Giả thuyết H (mây thấp đêm 4 ô núi >= 45% và RH700 < 50%) đăng ký trước, chấm ngoài mẫu một lần 15/02/2027. Engine không đổi.
+**Ngày diện rộng giống sáng 05/12** (05/12/2026, phiếu g737d, `scripts/analog-g737d/`, `scripts/analog-truth-g737d.py`, báo cáo `tep-gui/20261205-bien-may-dien-rong.md`): kiểu 'hồi ẩm sau gió mùa, nắp khô ấm gió tây' (tầng thấp bão hoà, RH700 khô, khí áp tụt); ngày giống nhất 16/11, 03/12, 25/10, 02/12. Giả thuyết H (mây thấp đêm 4 ô núi >= 45% và RH700 < 50%) đăng ký trước, đã chấm 26/12/2026 (gc154): BÁC. Engine không đổi.
 
 Đợt "cổng gió tách tầng" (28/11/2026, phiếu gb6fe, VIỆC 3 ý 2): luật H (gió trong lớp mây thay gió 850 khi lớp mặt mây -> 850 có Ri khối >= 0,25) ĐÃ BỊ BÁC sau phản biện dù qua 3 tiêu chí hình thức: lợi chính danh 1 ca người đi, 25 ca vệ tinh nhầm thêm, Ri khối lớp dày quá dễ dãi, lỡ gộp cả việc bỏ nhánh gió đỉnh cao. Còn lại: `decoupledCloudWind` sinh dòng cảnh báo "gió 850 trên nắp, có thể tan sớm, lên trước 8h" (không đổi điểm/trạng thái/đáng đi); cờ `windDecouple` (mặc định tắt) + `scripts/ab-winddecouple.ts` chỉ để đo. Biến thể H' (NHAT-KY 28/11) chỉ được chấm trên nhãn MỚI.
 
@@ -188,6 +189,11 @@ Nhịp gọi bóng (04/12/2026, phiếu g2efe): 28/11 - 02/12 mất bóng vì g�
 `scripts/week-shadow-load.ts` nghỉ 75 s trước lượt đầu, thử 3 lượt, hết mới lùi về 3 mô hình (`--can-bong`: không lùi, thoát 1). `snapshot-local.sh` đẩy bản
 chính trước, rồi bản tuần; hỏng thì nhờ Actions, cuối cùng mới chụp 3 mô hình; lượt 22:30 bù bản tuần còn thiếu. Đủ 21 ngày có bóng sớm nhất 22/12/2026.
 Test `tests/week-shadow-load.test.ts`, `tests/snapshot-local.test.ts`.
+
+Đợt "đếm mặt mây" luật U (26/12/2026, phiếu gc154): chấm một lần trên ngày để riêng 01-26/12 (79 nhãn): bắt 9 -> 37 trên 69, nhầm 0 -> 1 trên 10; trượt T3, T4 chốt trước nên
+app GIỮ luật cũ. `services/worthRule.ts` chỉ để đo (test chặn app dùng). Vòng 2 đăng ký trước, chỉ nhãn từ 27/12/2026, đủ >= 10 KHÔNG và >= 30 CÓ, sớm nhất 15/01/2027.
+Đo lại: `npx vite-node scripts/holdout-compare.ts` (nhãn đóng băng `data/holdout/`, 0 gọi mạng) -> `public/accuracy/compare-v1.json` -> trang `components/AccuracyCompare.tsx`
+(nút "App đoán đúng tới đâu?" ở trang chủ, tải khi mở; đừng gõ kết quả bằng tay). Cùng đợt đã chấm và ĐÓNG: N, H, bóng 6 mô hình bản tuần, hướng A. Test `tests/accuracy.test.ts`.
 
 ### 🔎 Cờ theo dõi "giống sáng 14/11" (14/11/2026, phiếu g6102)
 
@@ -223,11 +229,11 @@ khi 429 theo phút, có nút "Thử lại"; câu `throw` giữ nguyên cho scrip
 (5) `services/viLabels.ts` đổi mã tiếng Anh ra tiếng Việt khi hiển thị (kể cả chữ "nghịch nhiệt ..." trong lời chiến thuật của engine). Test `tests/ui-fixes.test.ts`.
 
 **Thẻ "Biển mây diện rộng" (thử nghiệm) + màn hình đầu gọn (05/12/2026, phiếu g7967).** `services/wideSea.ts` = luật H đăng ký trước
-(4 ô núi, 02-06h, mây thấp >= 45% và RH700 < 50%, `ecmwf_ifs025`, 1 lượt gọi); `components/WideSeaCard.tsx` hiện 7 sáng tới. CHƯA kiểm chứng:
+(4 ô núi, 02-06h, mây thấp >= 45% và RH700 < 50%, `ecmwf_ifs025`, 1 lượt gọi); `components/WideSeaCard.tsx` hiện 7 sáng tới. đã chấm 26/12, chưa hơn ngày thường:
 luôn giữ nhãn "Thử nghiệm", sáng xa hơn `WIDE_SEA_FAR_DAYS` vẽ nét đứt và để dòng riêng, thiếu một ô/giờ là NO_DATA. KHÔNG vào điểm/trạng thái/đáng đi
-(test chặn engine/ranking đọc cờ), không đổi ngưỡng trước khi chấm 15/02/2027. Bản chụp tối ghi thêm `wideSea` (lỗi thì ghi `error`, không hỏng bản chụp;
+(test chặn engine/ranking đọc cờ)). ĐÃ CHẤM 26/12/2026 (gc154): TRƯỢT, 6/10 khi bật so với 8/11 khi tắt; đừng chấm lại. Bản chụp tối ghi thêm `wideSea` (lỗi thì ghi `error`, không hỏng bản chụp;
 gọi qua `scripts/wide-sea-load.ts`: nghỉ 75 s cho qua hạn mức phút, thử 2 lượt, vì tối 05/12 gọi liền sau bảng xếp hạng bị 429).
-Nâng cấp thẻ (07/12/2026, g4788; anh xác nhận 06/12 đúng là ngày diện rộng - H ON cả hindcast 05/12 và 06/12, bản chụp tối 05/12 mất cờ vì 429; Long Cốc, Hang Kia cùng có biển mây): bấm vào thẻ khi có tín hiệu thì hiện "điểm nào hay có biển mây nhất ngày diện rộng" từ `public/wide-sea-spots.json` (sinh bằng `DUMP_WIDE_SPOTS=public/wide-sea-spots.json npx vite-node scripts/calibrate.ts`, chỉ ĐẾM trên ngày diện rộng thật, n >= 8; điểm đo bằng vệ tinh nên toàn điểm cao). KHÔNG đổi luật H/ngưỡng; chấm vẫn 15/02/2027. Chạy lại lệnh trên khi có thêm ngày.
+Nâng cấp thẻ (07/12/2026, g4788; anh xác nhận 06/12 đúng là ngày diện rộng - H ON cả hindcast 05/12 và 06/12, bản chụp tối 05/12 mất cờ vì 429; Long Cốc, Hang Kia cùng có biển mây): bấm vào thẻ khi có tín hiệu thì hiện "điểm nào hay có biển mây nhất ngày diện rộng" từ `public/wide-sea-spots.json` (sinh bằng `DUMP_WIDE_SPOTS=public/wide-sea-spots.json npx vite-node scripts/calibrate.ts`, chỉ ĐẾM trên ngày diện rộng thật, n >= 8; điểm đo bằng vệ tinh nên toàn điểm cao). KHÔNG đổi luật H/ngưỡng (đã chấm 26/12/2026, trượt). Chạy lại lệnh trên khi có thêm ngày.
 Luật bố cục trang chủ (đo ở 390px, trước 1.847px sau ~1.150px): đầu trang một hàng; một nút chính "Đêm nay" + ba nút phụ một hàng; phần ít dùng
 nằm trong `<details>` (form: độ cao đứng + mô hình AI). Thêm tính năng mới thì đừng thêm nút lớn full-width nữa.
 Luật bố cục trang KẾT QUẢ ở điện thoại (05/12/2026, phiếu g52d9; đo Chromium 390px, Đỉnh Pha Luông: trang 5.584px -> 4.832px, chữ cách mép 64px -> 32px):
@@ -319,7 +325,7 @@ lại ngày + điểm đã có ở dòng tóm tắt; lưới chỉ số lẻ th�
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 395 test (phép thử mặt đất mô hình g8962 + cờ đo đợt FOG g6fce + trần giờ lượt tải g2f8e + số liệu trước lời bình AI g6da1 + bố cục trang kết quả trên điện thoại g52d9 + thẻ biển mây diện rộng + soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 403 test (trang so sánh cũ/mới gc154 + phép thử mặt đất mô hình g8962 + cờ đo đợt FOG g6fce + trần giờ lượt tải g2f8e + số liệu trước lời bình AI g6da1 + bố cục trang kết quả trên điện thoại g52d9 + thẻ biển mây diện rộng + soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 

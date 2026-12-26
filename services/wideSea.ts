@@ -1,8 +1,8 @@
 /**
  * wideSea.ts - cờ THỬ NGHIỆM "biển mây diện rộng kiểu sáng 05/12" (luật H, phiếu g737d, hiện lên app ở g7967).
  *
- * CHƯA KIỂM CHỨNG: luật nghĩ ra SAU khi xem 05/12. Đăng ký trước trong NHAT-KY-HIEU-CHINH.md, chấm ngoài mẫu
- * một lần 15/02/2027. KHÔNG tham gia điểm/trạng thái/đáng đi. Không đổi ngưỡng/ô/giờ theo kết quả.
+ * ĐÃ CHẤM, TRƯỢT (26/12/2026, gc154): luật nghĩ ra SAU khi xem 05/12, đăng ký trước trong NHAT-KY-HIEU-CHINH.md; đủ
+ * >= 8 ngày bật có nhãn nên chấm một lần: diện rộng 6/10 khi bật, 8/11 khi tắt. Đừng chấm lại. KHÔNG tham gia điểm/trạng thái/đáng đi. Không đổi ngưỡng/ô/giờ theo kết quả.
  *
  * H bật cho sáng d khi trung bình 02-06h VN của 4 ô núi (Open-Meteo ecmwf_ifs025) có mây thấp >= 45%
  * VÀ độ ẩm 700 hPa < 50%. Chỉ bắt MỘT kiểu ngày diện rộng ("hồi ẩm sau gió mùa, nắp khô"), không phải mọi kiểu.

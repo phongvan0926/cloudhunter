@@ -25,6 +25,10 @@ const AnalysisResult = React.lazy(() =>
 const RouteWeather = React.lazy(() =>
   import('./components/RouteWeather').then(m => ({ default: m.RouteWeather }))
 );
+// So cách cũ và cách mới trên ngày để riêng (26/12/2026, gc154): chỉ tải khi mở.
+const AccuracyCompare = React.lazy(() =>
+  import('./components/AccuracyCompare').then(m => ({ default: m.AccuracyCompare }))
+);
 
 /**
  * Permalink: ?spot=Tà+Xùa&from=2026-08-20&to=2026-08-22&alt=1600 — chia sẻ đúng kết quả
@@ -65,6 +69,7 @@ const App: React.FC = () => {
   const [showWeek, setShowWeek] = useState(false);
   const [showSnaps, setShowSnaps] = useState(false);
   const [showRoute, setShowRoute] = useState(false);
+  const [showAccuracy, setShowAccuracy] = useState(false);
   const [verifyTarget, setVerifyTarget] = useState<CloudAnalysis | null>(null);
 
   // Lỗi hiện ở đầu trang: người đang cuộn giữa bảng xếp hạng phải thấy nó
@@ -300,7 +305,19 @@ const App: React.FC = () => {
                       </button>
                     ))}
                   </div>
+                  <button
+                    onClick={() => setShowAccuracy(v => !v)}
+                    aria-expanded={showAccuracy}
+                    className="mx-auto min-h-11 px-3 flex items-center text-xs font-semibold text-sky-300 underline underline-offset-4"
+                  >
+                    {showAccuracy ? 'Ẩn bảng độ chính xác' : 'App đoán đúng tới đâu?'}
+                  </button>
                 </div>
+                {showAccuracy && (
+                  <React.Suspense fallback={<p className="text-center text-cyan-300 text-sm py-4">Đang mở bảng độ chính xác...</p>}>
+                    <AccuracyCompare />
+                  </React.Suspense>
+                )}
                 {showTonight && (
                   <TonightRanking
                     targetDate={nextDawnDate()}

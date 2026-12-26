@@ -97,7 +97,7 @@ export const WideSeaCard: React.FC = () => {
           <details className="mt-1 text-xs text-slate-400">
             <summary className="min-h-11 flex items-center cursor-pointer">Cách đọc và độ tin cậy</summary>
             <p>Tìm sáng giống sáng 05/12/2026: dưới thấp phủ mây ở nhiều vùng núi (Sa Pa, Mù Cang Chải, Mộc Châu, Hà Giang), tầng trên 3 km khô nên dễ có nắng.</p>
-            <p className="mt-1"><b className="text-amber-300">Chưa kiểm chứng:</b> luật rút ra sau khi xem ngày đó, đang chấm trên các ngày mới tới 15/02/2027. Không thấy tín hiệu KHÔNG có nghĩa là không có mây: nhiều ngày đẹp thuộc kiểu khác. Không đổi điểm số hay lời khuyên đáng đi; hãy mở bảng xếp hạng để chọn điểm.</p>
+            <p className="mt-1"><b className="text-amber-300">Đã chấm 26/12/2026, chưa hơn ngày thường:</b> trong các ngày mới có đủ người báo, 6/10 sáng có tín hiệu là ngày diện rộng, còn sáng không có tín hiệu là 8/11. Vì vậy chỉ nên xem cho biết. Không thấy tín hiệu KHÔNG có nghĩa là không có mây: nhiều ngày đẹp thuộc kiểu khác. Không đổi điểm số hay lời khuyên đáng đi; hãy mở bảng xếp hạng để chọn điểm.</p>
             <p className={`mt-1 ${data.fromCache || old ? 'text-amber-300' : ''}`}>Nguồn Open-Meteo (mô hình ECMWF), tải {ageText(Date.now() - data.fetchedAt)}{data.fromCache ? ', đang xem bản đã lưu trong máy' : ''}.</p>
           </details>
         </>
