@@ -18,6 +18,7 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 ## 🌟 Điểm khác biệt v5
 
 - 🎯 **App đoán đúng tới đâu (26/12/2026)**: trang so cách đang dùng với cách mới trên cùng 79 buổi để riêng, có tỉ lệ đúng, báo hụt, báo nhầm theo từng điểm. Cách mới chưa đạt đủ điều kiện nên app giữ cách cũ. Chi tiết `docs/do-chinh-xac-2026-12-26.md`.
+- 🧪 **Dòng "Thử nghiệm" cho sáng mai (26/12/2026)**: ở trang kết quả Fansipan và Tà Xùa, khi cách tính mới báo nên đi cho sáng mai thì có thêm một dòng ngay dưới kết luận chính, kèm nhắc gió mạnh. Kết luận chính không đổi. Tắt bằng `enabled` trong `data/trial-vote-flag.json`.
 - ☁️ **Biển mây diện rộng (THỬ NGHIỆM, 05/12/2026)**: thẻ đầu trang chủ báo trong 7 sáng tới sáng nào giống kiểu ngày 05/12 Từ 07/12 bấm vào thẻ (khi có tín hiệu) hiện thêm danh sách điểm hay có biển mây nhất vào ngày diện rộng (`public/wide-sea-spots.json`).
   (mây thấp phủ nhiều vùng núi miền Bắc, tầng 3 km khô nên dễ có nắng). Đã chấm 26/12/2026: chưa hơn ngày thường (6/10 so với 8/11),
   không đổi điểm số. Phân tích: `docs/bien-may-dien-rong-2026-12-05.md`.
@@ -165,7 +166,7 @@ Không có API key AI, app **vẫn dự báo đầy đủ** — chỉ thiếu ph
 npm install
 npm run dev      # http://localhost:3000
 npm run lint     # type-check
-npm test         # 403 test (kèm phép thử mặt đất mô hình g8962 chỉ để đo, cờ đo đợt FOG g6fce, cột rhMorn chỉ ghi g61ca, dòng nhìn nhanh gd21a): trần giờ lượt tải + số liệu trước lời bình AI + bố cục trang kết quả trên điện thoại (g52d9) + thẻ biển mây diện rộng + soát app trên điện thoại (g988e) + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
+npm test         # 417 test (kèm dòng thử nghiệm luật U g5f6b, phép thử mặt đất mô hình g8962 chỉ để đo, cờ đo đợt FOG g6fce, cột rhMorn chỉ ghi g61ca, dòng nhìn nhanh gd21a): trần giờ lượt tải + số liệu trước lời bình AI + bố cục trang kết quả trên điện thoại (g52d9) + thẻ biển mây diện rộng + soát app trên điện thoại (g988e) + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + engine + mùa 3 miền + ensemble + ERA5 + AOD + trăng + fallback + múi giờ + alias + cache/lịch sử + chọn model mới + lọc nhiễu khung vệ tinh + khí hậu tháng + thung lũng v2 + dông/sạt lở dọc tuyến
 npm run build
 
 # công cụ kiểm chứng (gọi API thật, không phải unit test)

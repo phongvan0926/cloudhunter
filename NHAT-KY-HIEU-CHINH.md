@@ -982,3 +982,22 @@ Chạy lại: `npx vite-node scripts/holdout-compare.ts` (nhãn đóng băng `da
 - V3, V4 nới hơn T3, T4 và được viết SAU khi thấy tháng 12: luật cũ khuyên đi rất ít nên "không thêm một báo nhầm nào" gần như không luật nào đạt nổi.
   Vì vậy chúng chỉ có giá trị trên nhãn mới, không được áp ngược cho tháng 12.
 - Đạt hết thì mới gọi agent khí tượng phản biện, rồi đổi `ENGINE_VERSION`. Trượt thì bỏ U.
+
+## 26/12/2026 - Bắt đầu hiện dòng "Thử nghiệm" theo luật U (phiếu g5f6b, anh Phong duyệt 26/12, ghi ở `QUYET-DINH.md` của Tổng quản)
+
+- **Buổi sáng đầu tiên có dòng này: 27/12/2026.** Lên bản thật tối 26/12. Chỉ là chữ hiển thị: kết luận chính, điểm, trạng thái, xếp hạng, lời AI,
+  `engine-2.8.3`, ngưỡng của luật U và đăng ký vòng 2 ở trên đều giữ nguyên.
+- Hiện ở đâu: trang kết quả của `FANSIPAN` và `TA_XUA_SON_LA`, chỉ cho sáng mai, chỉ khi luật U báo nên đi. U không báo, thiếu một mô hình, thiếu gió,
+  lỗi mạng hoặc chọn chỗ đứng lệch quá 50 m so với độ cao đã chấm thì không hiện gì.
+- Đầu vào giống lúc chấm: GFS, ICON, UKMO ở đáy thung lũng (1.900 m và 700 m), chỗ đứng = độ cao thư viện. Trang kết quả dùng 6 mô hình nên không lấy số
+  của trang đó; dòng này tự tải thêm 1 lượt. Có test so đầu vào này với `rankSpotsForDawn`.
+- Nhắc gió: khi gió dự báo 04-09h ở độ cao đứng trên 35 km/h (mô hình mạnh nhất). Lý do: 6 trong 16 ngày U báo đi mà luật cũ không báo có gió trên mức này.
+  Mức 35 chỉ để nhắc, không nằm trong luật U.
+- **Rủi ro cho vòng 2: người ghi nhãn đã thấy luật U.** Người đọc dòng này có thể đi nhiều hơn vào ngày U báo đi, hoặc nhìn cảnh theo hướng đó. Vòng 2 lấy nhãn
+  từ đúng 27/12, nên MỌI nhãn vòng 2 ở hai điểm này đều thuộc diện "đã có dòng thử nghiệm"; ở hai điểm này không có nhóm sạch để so.
+  - Đánh dấu bằng `underTrial(mã điểm, ngày)` trong `services/trialVote.ts`, tính từ `tuBuoiSang`/`denBuoiSang` của tệp cờ. Không sửa tệp nhãn.
+  - Khi chấm vòng 2: chấm đúng như đã đăng ký, rồi in thêm số nhãn bị đánh dấu và tách theo U báo đi / không báo đi, theo nguồn người đi / FB.
+    Phần in thêm chỉ để đọc kết quả thận trọng hơn, không được dùng để đổi đạt thành trượt hay ngược lại.
+- **Gỡ:** một công tắc, `enabled: false` trong `data/trial-vote-flag.json`, ghi buổi sáng cuối còn hiện vào `denBuoiSang`, rồi push. Vòng 2 trượt thì gỡ.
+  Đã thử công tắc trên bản dựng thử: tắt thì dòng mất ở cả hai điểm.
+- Kiểm trước khi lên: cùng đầu vào giả lập, trước và sau giống hệt ở 82/82 điểm (xếp hạng, và trang kết quả 82 điểm x 3 ngày). 21/21 đột biến làm test đỏ.

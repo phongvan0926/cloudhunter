@@ -1,6 +1,6 @@
 /** Trang so sánh cũ/mới và phép đo ngày để riêng (gc154). */
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'fs';
+import { readFileSync, readdirSync } from 'fs';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { topVote } from '../services/worthRule';
@@ -61,7 +61,13 @@ describe('trang trong app khớp phép đo', () => {
     for (const s of [rightOf(data.rieng.cu), rightOf(data.rieng.moi), `${data.rieng.moi.sot}/${data.rieng.moi.co}`, `${data.rieng.moi.nham}/${data.rieng.moi.khong}`, 'chưa đo được', 'Fansipan', 'Tà Xùa']) expect(html).toContain(s);
     expect(html).not.toMatch(/[–—]/);
   });
-  it('luật U chưa được nối vào app khi chưa đạt', () => {
-    for (const f of ['App.tsx', 'services/rankingService.ts', 'services/cloudScoreEngine.ts', 'services/geminiService.ts']) expect(readFileSync(f, 'utf-8')).not.toContain('worthRule');
+  it('luật U chỉ được dùng ở dòng thử nghiệm, không ở nơi nào khác trong app', () => {
+    const files = ['App.tsx', 'index.tsx', ...['services', 'components'].flatMap(d => readdirSync(d).map(f => `${d}/${f}`))].filter(f => /\.tsx?$/.test(f));
+    const using = (w: string) => files.filter(f => new RegExp(`from '[^']*/${w}'`).test(readFileSync(f, 'utf-8'))).sort();
+    expect(using('worthRule')).toEqual(['services/trialVote.ts']);
+    expect(using('trialVote')).toEqual(['components/TrialVoteNote.tsx']);
+    expect(using('TrialVoteNote')).toEqual(['components/AnalysisResult.tsx']);
+    for (const f of ['App.tsx', 'services/rankingService.ts', 'services/cloudScoreEngine.ts', 'services/geminiService.ts'])
+      expect(readFileSync(f, 'utf-8')).not.toMatch(/worthRule|trialVote|topVote/i);
   });
 });

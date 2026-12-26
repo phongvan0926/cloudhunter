@@ -195,6 +195,12 @@ app GIỮ luật cũ. `services/worthRule.ts` chỉ để đo (test chặn app d
 Đo lại: `npx vite-node scripts/holdout-compare.ts` (nhãn đóng băng `data/holdout/`, 0 gọi mạng) -> `public/accuracy/compare-v1.json` -> trang `components/AccuracyCompare.tsx`
 (nút "App đoán đúng tới đâu?" ở trang chủ, tải khi mở; đừng gõ kết quả bằng tay). Cùng đợt đã chấm và ĐÓNG: N, H, bóng 6 mô hình bản tuần, hướng A. Test `tests/accuracy.test.ts`.
 
+Dòng "Thử nghiệm" theo luật U (26/12/2026, phiếu g5f6b, anh duyệt; vì thế câu "test chặn app dùng" ở trên nay có MỘT ngoại lệ): `services/trialVote.ts` + `components/TrialVoteNote.tsx`,
+nằm ngay dưới thẻ phán quyết ở trang kết quả. Chỉ `FANSIPAN`, `TA_XUA_SON_LA` (khai một chỗ: `TRIAL_SPOTS`), chỉ sáng mai, chỉ khi U báo nên đi; còn lại KHÔNG hiện gì.
+Tự tải 3 mô hình ở đáy thung lũng y như lúc chấm; đừng lấy trạng thái 6 mô hình của trang kết quả đưa vào U. Chỉ hiển thị: không vào điểm/trạng thái/đáng đi/thứ hạng/AI
+(`tests/accuracy.test.ts` quét mọi tệp app). Công tắc duy nhất: `enabled` trong `data/trial-vote-flag.json`; vòng 2 trượt thì tắt và ghi `denBuoiSang`.
+Nhãn từ buổi sáng 27/12/2026 ở hai điểm này là "đã có dòng thử nghiệm" (`underTrial`), khi chấm vòng 2 phải in tách ra. Test `tests/trial-vote.test.ts`.
+
 ### 🔎 Cờ theo dõi "giống sáng 14/11" (14/11/2026, phiếu g6102)
 
 `services/capWatch.ts`: tầng thấp bão hoà + nghịch nhiệt có nắp + khô trên cao (6 điều kiện, ngưỡng đóng băng). Là GIẢ THUYẾT
@@ -325,7 +331,7 @@ lại ngày + điểm đã có ở dòng tóm tắt; lưới chỉ số lẻ th�
 
 ```bash
 npm run lint   # tsc --noEmit
-npm test       # vitest — 403 test (trang so sánh cũ/mới gc154 + phép thử mặt đất mô hình g8962 + cờ đo đợt FOG g6fce + trần giờ lượt tải g2f8e + số liệu trước lời bình AI g6da1 + bố cục trang kết quả trên điện thoại g52d9 + thẻ biển mây diện rộng + soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
+npm test       # vitest — 417 test (dòng thử nghiệm luật U g5f6b + trang so sánh cũ/mới gc154 + phép thử mặt đất mô hình g8962 + cờ đo đợt FOG g6fce + trần giờ lượt tải g2f8e + số liệu trước lời bình AI g6da1 + bố cục trang kết quả trên điện thoại g52d9 + thẻ biển mây diện rộng + soát app trên điện thoại g988e + luật sự thật của calibrate + mốc giờ rạng sáng + câu chữ phán quyết + dữ liệu thiếu + phân giải điểm thư viện + nguồn bóng FB_DISCOVER + cổng gió tách tầng chỉ cảnh báo + snapshot-local 429 ngày -> Actions + bóng 6 mô hình bản chụp tuần (kèm nhịp gọi tránh 429) + thiên văn khớp USNO + tuyến chưa tới đích + đếm lượt gọi + dông/sạt lở dọc tuyến + engine + lịch sử + capWatch + cung đường + khí hậu tháng + thung lũng v2 + đối chứng skyradar...)
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 

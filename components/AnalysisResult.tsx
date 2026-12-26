@@ -11,6 +11,7 @@ import { FieldReportPanel } from './FieldReportPanel';
 import { dawnStillAhead, isNearMiss, waypointNote } from '../services/dawn';
 import { MOUNTAIN_DB } from '../constants/mountains';
 import { CAP_WATCH_TEXT } from '../services/capWatch';
+import { TrialVoteNote } from './TrialVoteNote';
 
 const RouteWeather = React.lazy(() => import('./RouteWeather').then(m => ({ default: m.RouteWeather })));
 
@@ -595,6 +596,9 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({ result, onReset 
           </div>
         );
       })()}
+
+      {/* Dòng thử nghiệm luật U (g5f6b): chỉ Fansipan/Tà Xùa, sáng mai; không đổi phán quyết ở trên. Tắt ở data/trial-vote-flag.json. */}
+      <TrialVoteNote spotKey={routeDest?.key} standing={result.weather_data_source?.elevation} dates={result.dailyForecasts.map(f => f.date)} />
 
       {/* Hai nửa của câu hỏi "có đi không": biển mây ở trên, đường đi tới đó ở đây (kiểm toán 02/12/2026, N5). */}
       {routeDest && (

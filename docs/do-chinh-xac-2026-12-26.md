@@ -6,6 +6,8 @@ Số để riêng xem trong app: trang chủ, "App đoán đúng tới đâu?". 
 - App hiện tại sót nhiều: 01-26/12 chỉ khuyên đi 9 trên 69 buổi thật sự có biển mây, và không báo nhầm lần nào trong 10 buổi không có.
 - Cách mới (đếm mô hình đặt mặt mây dưới chỗ đứng) bắt 37 trên 69, báo nhầm 1 trên 10. Đúng chung 24% -> 58%.
 - Cách mới CHƯA vào app vì trượt 2 trong 5 điều kiện chốt trước, đều do một ca báo nhầm ở Fansipan 13/12. Chấm lại trên dữ liệu mới từ 27/12.
+- Từ tối 26/12 (g5f6b) app hiện thêm một dòng "Thử nghiệm" theo cách mới, chỉ ở Fansipan và Tà Xùa, chỉ khi cách mới báo nên đi sáng mai. Kết luận chính vẫn theo cách cũ.
+  Vì vậy nhãn từ 27/12 ở hai điểm này là nhãn của người có thể đã thấy cách mới; xem mục 26/12 cuối `NHAT-KY-HIEU-CHINH.md`.
 
 ## Dữ liệu thật đang có
 - Người đi: 198 báo cáo, 182 điểm-ngày dùng được (163 có biển mây). 10 mục không rõ điểm, 2 ngày tự mâu thuẫn.
