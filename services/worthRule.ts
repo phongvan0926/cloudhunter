@@ -2,7 +2,6 @@
  * worthRule.ts - luật "đáng đi" U: đếm mô hình đặt mặt mây thấp hơn chỗ đứng (phiếu gc154, đăng ký trước 26/12/2026
  * trong NHAT-KY-HIEU-CHINH.md). Hàm thuần, chỉ dùng kết quả engine đã có, không thêm lượt gọi mạng.
  */
-import type { CloudSeaStatus } from '../types';
 
 /** Ba mô hình của bảng xếp hạng. Trang một điểm có 6 mô hình nhưng luật U chỉ đếm đúng 3 mô hình này. */
 export const TOP_VOTE_MODELS = ['gfs_seamless', 'icon_seamless', 'ukmo_seamless'];
@@ -14,7 +13,7 @@ export const TOP_VOTE_HIGH_ALT = 2200;
 export interface TopVote { below: number; need: number; total: number; ok: boolean }
 
 export function topVote(input: {
-  status: CloudSeaStatus | string; observerAlt: number;
+  status: string; observerAlt: number;
   perModel: { model: string; cloudTop: number | null | undefined }[];
 }): TopVote {
   const used = input.perModel.filter(m => TOP_VOTE_MODELS.includes(m.model));
