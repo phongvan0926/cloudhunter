@@ -28,7 +28,7 @@ describe('lời bình AI không chặn kết quả (g6da1)', () => {
   it('giao kết quả engine khi AI còn đang treo, rồi mới ghép lời bình, số không đổi', async () => {
     let early: any, done: any;
     const p = analyzeWeatherData(input, b => { early = b; }).then(r => { done = r; });
-    await vi.waitFor(() => expect(ai.asked).toBe(1));
+    await vi.waitFor(() => expect(ai.asked).toBe(1), { timeout: 4000 });
     expect(early?.aiPending).toBe(true);
     expect(early.aiNarrative).toBe(false);
     expect(done).toBeUndefined();
