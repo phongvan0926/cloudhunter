@@ -230,8 +230,10 @@ function main() {
   }
   // NGUỒN BÓNG FB_DISCOVER (g148e, 30/11/2026, luật chốt trước trong NHAT-KY-HIEU-CHINH.md): bài FB tìm qua Google ở
   // mọi nơi, đã qua cổng lọc bán hàng/ảnh không ngày ở bộ thu. In RIÊNG, không đè, không trộn vào số chính.
-  const discFile = `${DIR}/fb-discover-reports.json`;
-  if (existsSync(discFile)) {
+  // WEB_DISCOVER (g521f, 27/12/2026): YouTube, báo, Threads, TikTok, Instagram - cùng cổng, cùng luật thăng hạng, in riêng.
+  for (const [srcName, file, label] of [['FB_DISCOVER', 'fb-discover-reports.json', 'fb khám phá'], ['WEB_DISCOVER', 'web-discover-reports.json', 'web khám phá']]) {
+    const discFile = `${DIR}/${file}`;
+    if (!existsSync(discFile)) continue;
     const disc = JSON.parse(readFileSync(discFile, 'utf-8'));
     const discRows: Row[] = [];
     for (const r of disc) {
@@ -240,13 +242,13 @@ function main() {
       if (!p) continue;
       discRows.push({ date: r.date, key: r.spotKey, name: MOUNTAIN_DB[r.spotKey]?.name || r.locationName,
         observerAlt: (p as any).observerAlt ?? MOUNTAIN_DB[r.spotKey]?.elevation,
-        truth: (r.seaLevel === 'BELOW' || r.seaLevel === 'AT_EYE') ? 'SEA' : 'NO_SEA', truthSrc: 'fb khám phá',
+        truth: (r.seaLevel === 'BELOW' || r.seaLevel === 'AT_EYE') ? 'SEA' : 'NO_SEA', truthSrc: label,
         truthDetail: `${r.seaLevel} tin ${r.confidence}`, score: p.score, status: p.status, agreement: p.agreement,
         perModel: (p as any).perModel, deltaH: (p as any).deltaH, worthGoing: (p as any).worthGoing,
         engineVersion: (p as any).engineVersion });
     }
-    console.log(`\n  🔍 NGUỒN BÓNG FB_DISCOVER: ${disc.length} nhãn, ${discRows.length} đủ tin + có bản chụp (không trộn vào số trên)`);
-    if (discRows.length) evalOne(`   └ luật đáng đi, riêng nguồn bóng FB_DISCOVER (${discRows.length} cặp)`,
+    console.log(`\n  🔍 NGUỒN BÓNG ${srcName}: ${disc.length} nhãn, ${discRows.length} đủ tin + có bản chụp (không trộn vào số trên)`);
+    if (discRows.length) evalOne(`   └ luật đáng đi, riêng nguồn bóng ${srcName} (${discRows.length} cặp)`,
       r => isWorthGoing({ status: r.status as any, agreement: r.agreement, deltaH: r.deltaH ?? null }), discRows);
     const pct = (x: number) => Number.isNaN(x) ? '—' : `${(x * 100).toFixed(0)}%`;
     const a = discoverAgreement(disc, rows.filter(r => r.truthSrc === 'người đi' || r.truthSrc === 'facebook'));

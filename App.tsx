@@ -29,6 +29,10 @@ const RouteWeather = React.lazy(() =>
 const AccuracyCompare = React.lazy(() =>
   import('./components/AccuracyCompare').then(m => ({ default: m.AccuracyCompare }))
 );
+// Bảng nguồn bằng chứng (27/12/2026, g521f): chỉ tải khi mở.
+const SourceStatus = React.lazy(() =>
+  import('./components/SourceStatus').then(m => ({ default: m.SourceStatus }))
+);
 
 /**
  * Permalink: ?spot=Tà+Xùa&from=2026-08-20&to=2026-08-22&alt=1600 — chia sẻ đúng kết quả
@@ -70,6 +74,7 @@ const App: React.FC = () => {
   const [showSnaps, setShowSnaps] = useState(false);
   const [showRoute, setShowRoute] = useState(false);
   const [showAccuracy, setShowAccuracy] = useState(false);
+  const [showSources, setShowSources] = useState(false);
   const [verifyTarget, setVerifyTarget] = useState<CloudAnalysis | null>(null);
 
   // Lỗi hiện ở đầu trang: người đang cuộn giữa bảng xếp hạng phải thấy nó
@@ -305,17 +310,31 @@ const App: React.FC = () => {
                       </button>
                     ))}
                   </div>
-                  <button
-                    onClick={() => setShowAccuracy(v => !v)}
-                    aria-expanded={showAccuracy}
-                    className="mx-auto min-h-11 px-3 flex items-center text-xs font-semibold text-sky-300 underline underline-offset-4"
-                  >
-                    {showAccuracy ? 'Ẩn bảng độ chính xác' : 'App đoán đúng tới đâu?'}
-                  </button>
+                  <div className="flex flex-wrap justify-center gap-x-2">
+                    <button
+                      onClick={() => setShowAccuracy(v => !v)}
+                      aria-expanded={showAccuracy}
+                      className="min-h-11 px-2 flex items-center text-xs font-semibold text-sky-300 underline underline-offset-4"
+                    >
+                      {showAccuracy ? 'Ẩn bảng độ chính xác' : 'App đoán đúng tới đâu?'}
+                    </button>
+                    <button
+                      onClick={() => setShowSources(v => !v)}
+                      aria-expanded={showSources}
+                      className="min-h-11 px-2 flex items-center text-xs font-semibold text-sky-300 underline underline-offset-4"
+                    >
+                      {showSources ? 'Ẩn bảng nguồn tin' : 'App lấy tin ở đâu?'}
+                    </button>
+                  </div>
                 </div>
                 {showAccuracy && (
                   <React.Suspense fallback={<p className="text-center text-cyan-300 text-sm py-4">Đang mở bảng độ chính xác...</p>}>
                     <AccuracyCompare />
+                  </React.Suspense>
+                )}
+                {showSources && (
+                  <React.Suspense fallback={<p className="text-center text-cyan-300 text-sm py-4">Đang mở bảng nguồn tin...</p>}>
+                    <SourceStatus />
                   </React.Suspense>
                 )}
                 {showTonight && (

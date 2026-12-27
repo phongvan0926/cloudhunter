@@ -79,3 +79,19 @@ Bài đi chung cổng gắn nhãn và cùng nguồn bóng FB_DISCOVER, không đ
 9 bài mới có mây; nhóm Facebook đòi đăng nhập (3/3) nên bỏ khỏi danh sách, không tìm cách vượt.
 Giới hạn: nhiều trang là nơi kinh doanh, chỉ đăng ngày đẹp, nên nhãn nghiêng về phía CÓ mây; không đăng không phải bằng chứng là không mây.
 Chưa có trang dùng được cho Pha Luông, Pù Luông, Phia Oắc/Cao Bằng, Sìn Hồ.
+
+## Mở rộng ra ngoài Facebook (27/12/2026, phiếu g521f)
+
+Anh Phong muốn thôi phải thêm tin bằng tay. Đo trước khi sửa, lấy 103 tin anh thêm tay từ 23/11 đến 27/12 làm bộ đối chiếu:
+máy tự tìm lại được 38 tin (36,9%). Trong 65 tin sót: 31 tin không hiện trong kết quả tìm, chủ yếu vì tên điểm không nằm trong truy vấn;
+14 tin đã thấy nhưng vượt trần số bài mở; 14 tin chỉ tìm ra nơi gần đó; 6 tin bị cổng lọc loại vì là bài tổng hợp hoặc bán hàng không ghi ngày.
+
+- **Facebook:** thêm lượt trưa tìm theo TÊN từng điểm trong thư viện (37 truy vấn), song song với lượt tối cũ. Một bài lỗi mạng không còn làm hỏng cả lượt.
+- **Ngoài Facebook, đang quét:** YouTube và Shorts, báo điện tử và báo tỉnh (Google News, Bing News), Threads, TikTok, Instagram. Hai nguồn cuối tìm qua Google; giờ đăng đọc từ chính mã bài.
+- **Đối chiếu riêng:** ảnh vệ tinh Himawari, không gộp vào số tin.
+- **Đã thử mà bỏ:** danh sách và lý do nằm trong bảng nguồn của app (`nguonBo`).
+
+Bốn hạng tin: đủ tin (rõ nơi, có bằng chứng ngày chụp, qua cổng `cong()`, độ tin >= 0,6); chỉ rõ ngày đăng (hiện để xem, KHÔNG là bằng chứng); không rõ ngày (để riêng ở bộ thu); bỏ.
+Bài trùng gộp theo mã bài và theo (điểm, ngày). Nguồn đòi đăng nhập hoặc hỏi xác minh thì dừng lượt đó và ghi "Hỏng" kèm lý do, không tìm cách vượt.
+
+Tỉ lệ tìm lại sau khi sửa có hai số, không trộn: số chạy thật đếm từ 28/12, và số chạy lại cách tìm mới trên các ngày cũ (chỉ để tham khảo, vì cách tìm được sửa sau khi đã xem các ca sót đó).

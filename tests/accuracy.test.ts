@@ -53,7 +53,7 @@ describe('trang trong app khớp phép đo', () => {
     expect(boot).toEqual(data.rieng.khoang90);
     expect(judge(F, L, boot, '2026-12-13')).toEqual(data.tieuChi);
     for (const s of data.rieng.spots) expect(count(F.filter(f => f.key === s.key), L.filter(l => l.key === s.key), 'neu')).toEqual(s.moi);
-  });
+  }, 20_000); // tính nặng, máy bận từng quá 5 giây
   it('trang nói rõ chưa đổi, đủ bốn con số, và nơi chưa đo được báo nhầm', () => {
     const html = renderToStaticMarkup(React.createElement(AccuracyView, { data }));
     expect(data.dat).toBe(false);

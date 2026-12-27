@@ -1001,3 +1001,12 @@ Chạy lại: `npx vite-node scripts/holdout-compare.ts` (nhãn đóng băng `da
 - **Gỡ:** một công tắc, `enabled: false` trong `data/trial-vote-flag.json`, ghi buổi sáng cuối còn hiện vào `denBuoiSang`, rồi push. Vòng 2 trượt thì gỡ.
   Đã thử công tắc trên bản dựng thử: tắt thì dòng mất ở cả hai điểm.
 - Kiểm trước khi lên: cùng đầu vào giả lập, trước và sau giống hệt ở 82/82 điểm (xếp hạng, và trang kết quả 82 điểm x 3 ngày). 21/21 đột biến làm test đỏ.
+
+## 27/12/2026 - Đăng ký nguồn bóng WEB_DISCOVER (phiếu g521f), viết khi kho mới có 1 nhãn và 0 cặp trùng
+
+- Nguồn: YouTube, báo điện tử, Threads, TikTok, Instagram. Nhãn đi qua đúng cổng `cong()` của FB_DISCOVER, không nới cho nguồn mới.
+- Luật thăng hạng dùng nguyên `DISCOVER_PROMOTE`: >= 15 cặp trùng với người đi/FB_AUTO, khớp >= 85%, >= 5 ngày. Chấm riêng, không gộp cặp của FB_DISCOVER cho đủ số.
+- Trước khi đạt và anh Phong duyệt: calibrate chỉ in riêng, không vào số chính, không vào điểm/trạng thái/đáng đi, không dùng cho vòng 2 của luật U.
+- Tin chỉ rõ ngày đăng, không có bằng chứng ngày chụp, không phải nhãn: chỉ hiện trong bảng nguồn.
+- Biết trước: người đăng nghiêng về ngày đẹp nên nhãn nghiêng về phía CÓ; không thấy tin không có nghĩa là không có biển mây.
+- Engine không đổi, `ENGINE_VERSION` giữ nguyên.
