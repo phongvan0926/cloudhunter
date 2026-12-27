@@ -109,7 +109,7 @@ export const SourceView: React.FC<{ data: SourceFile; now?: number }> = ({ data,
         <ul className="space-y-1.5" data-testid="sources-dropped">{data.nguonBo.map(b => <li key={b.ten}><b>{b.ten}:</b> {b.lyDo} Thử ngày {dm(b.ngayThu)}.</li>)}</ul>
       </details>
       <p className="mt-2 text-xs text-slate-400">
-        "Đủ tin" là bài nói rõ nơi, rõ ngày thấy mây và không phải ảnh cũ để bán phòng, bán tour. Tin tự thu chỉ dùng để chấm lại dự báo, không làm đổi điểm biển mây.
+        "Đủ tin" là bài nói rõ nơi, rõ ngày thấy mây và không phải ảnh cũ để bán phòng, bán tour. Bài còn chỗ ngờ, như chỉ có một bài tổng hợp nhắc tới, thì vẫn đếm ở đây nhưng chưa dùng để chấm. Tin tự thu chỉ dùng để chấm lại dự báo, không làm đổi điểm biển mây.
       </p>
     </>
   );
