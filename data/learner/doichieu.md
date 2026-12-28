@@ -1,13 +1,13 @@
-# Bản bóng học learner-v1 - 2026-12-27
+# Bản bóng học learner-v1 - 2026-12-28
 
-Nhãn 225, ghép với bản chụp trước rạng sáng 176 dòng / 69 ngày. Hôm nay đoán thêm 50 dòng cho ngày sau.
+Nhãn 228, ghép với bản chụp trước rạng sáng 179 dòng / 70 ngày. Hôm nay đoán thêm 78 dòng cho ngày sau.
 
 ## Tương lai thật (căn cứ duy nhất): đủ điều kiện chấm
-Dòng có nhãn 57, ngày 17, KHÔNG 10.
-Brier p 0.115 | nền 0.146 | engine hiệu chuẩn 0.136
-Bắt được 0.936 (engine 0.064), báo nhầm 0.800, Peirce 0.136 (engine 0.064); bootstrap 0.868
+Dòng có nhãn 60, ngày 18, KHÔNG 11.
+Brier p 0.125 | nền 0.151 | engine hiệu chuẩn 0.143
+Bắt được 0.939 (engine 0.061), báo nhầm 0.818, Peirce 0.121 (engine 0.061); bootstrap 0.828
 K1 DAT K2 DAT K3 TRUOT K4 DAT K5 TRUOT K6 TRUOT
 Chuỗi đạt: không -> . Chưa đề xuất.
 
 ## Hồi tố (chỉ xem đường học, không làm căn cứ bật)
-n 176: Brier p 0.154 | nền 0.162 | engine hiệu chuẩn 0.170; bắt được 0.937, báo nhầm 0.882.
+n 179: Brier p 0.157 | nền 0.164 | engine hiệu chuẩn 0.172; bắt được 0.938, báo nhầm 0.886.
