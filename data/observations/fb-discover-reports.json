@@ -1,5 +1,28 @@
 [
  {
+  "id": "2026-12-28-BACH_MA-fbd",
+  "spotKey": "BACH_MA",
+  "locationName": "Bạch Mã (Vọng Hải Đài)",
+  "date": "2026-12-28",
+  "source": "FB_DISCOVER",
+  "seaLevel": "NONE",
+  "confidence": 0.6,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-28T08:19:51+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-28T08:19:51+07:00",
+    "seaLevel": "NONE",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "GAN",
+    "text": "CẬP NHẬT THỜI TIẾT BẠCH MÃ VILLAGE – 28/12/2026 Trời nắng đẹp, trong xanh",
+    "caps": []
+   }
+  ]
+ },
+ {
   "id": "2026-12-18-BAN_HANG_DA-fbd",
   "spotKey": "BAN_HANG_DA",
   "locationName": "Bản Hang Đá (Sapa)",
@@ -1057,6 +1080,30 @@
   ]
  },
  {
+  "id": "2026-12-28-DEO_MA_PI_LENG-fbd",
+  "spotKey": "DEO_MA_PI_LENG",
+  "locationName": "Đèo Mã Pí Lèng (Mèo Vạc)",
+  "date": "2026-12-28",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "confidence": 0.3,
+  "needsReview": true,
+  "firstPostAt": "2026-12-28T10:49:56+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-28T10:49:56+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "GAN",
+    "text": "Thác mây trên đèo Mã Pì Lèng",
+    "caps": [
+     "không có bằng chứng ngày"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-11-24-DEO_O_QUY_HO-fbd",
   "spotKey": "DEO_O_QUY_HO",
   "locationName": "Đèo Ô Quy Hồ",
@@ -1955,6 +2002,74 @@
   ]
  },
  {
+  "id": "2026-12-28-FANSIPAN-fbd",
+  "spotKey": "FANSIPAN",
+  "locationName": "Fansipan (Nóc nhà Đông Dương)",
+  "date": "2026-12-28",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "timeOfDay": "DAWN",
+  "observedAt": "06:18",
+  "confidence": 0.96,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-28T06:35:02+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-28T06:35:02+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "06:19",
+    "text": "Fansipan đã đẹp đúng như tôi dự đoán. Biển mây mê ky quá",
+    "caps": []
+   },
+   {
+    "postType": "BAN_HANG",
+    "postedAt": "2026-12-28T09:11:15+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "06:19",
+    "caps": [
+     "bài bán hàng/tổng hợp, ảnh có dấu giờ"
+    ]
+   },
+   {
+    "postType": "TONG_HOP_TIN",
+    "postedAt": "2026-12-28T10:45:36+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "sáng sớm 28/12... đỉnh Fansipan... vẫn có nắng đẹp, biển mây xuất hiện",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-28T12:33:39+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "06:18",
+    "text": "Đỉnh Fansipan của ngày hôm nay. Biển mây mê kỳ quá",
+    "caps": []
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-28T08:18:38+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "07:23",
+    "text": "Fansipan ngày 28/12/2026 trời nắng, biển mây đẹp và - 1°C",
+    "caps": []
+   }
+  ]
+ },
+ {
   "id": "2026-12-24-HANG_KIA_PA_CO-fbd",
   "spotKey": "HANG_KIA_PA_CO",
   "locationName": "Hang Kia - Pà Cò (Thung Mài)",
@@ -2325,6 +2440,32 @@
      "không có bằng chứng ngày",
      "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-28-LAU_PHINH_HO-fbd",
+  "spotKey": "LAU_PHINH_HO",
+  "locationName": "Lau Camping (Phình Hồ)",
+  "date": "2026-12-28",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "timeOfDay": "DAWN",
+  "observedAt": "07:26",
+  "confidence": 0.9,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-28T07:37:53+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-28T07:37:53+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "07:26",
+    "text": "Cập nhật thời tiết 28/12 Mây dầy đẹp và siêu mát 5 độ C",
+    "caps": []
    }
   ]
  },
@@ -2911,6 +3052,31 @@
     "dateEvidence": "CHU_HOM_NAY",
     "match": "GAN",
     "text": "Phu sa phìn đẹp ngày 17/12 đây ạ / Hôm nay là ngày mười bảy",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-27-PU_XEO-fbd",
+  "spotKey": "PU_XEO",
+  "locationName": "Pù Xèo (Thường Xuân, Thanh Hoá)",
+  "date": "2026-12-27",
+  "source": "FB_DISCOVER",
+  "seaLevel": "NONE",
+  "confidence": 0.5,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-27T16:43:54+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-27T16:43:54+07:00",
+    "seaLevel": "NONE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "chinh phục thành công Pù Xèo hôm nay. Tuy không săn được mây",
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
@@ -4950,6 +5116,16 @@
     "dateEvidence": "CHU_HOM_NAY",
     "match": "GAN",
     "text": "Tà Xùa 25/12 biển mây Tà Xùa đẹp quáaaaaa",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "BAN_HANG",
+    "postedAt": "2026-12-27T17:21:47+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
     "caps": [
      "ngày ghi trong chữ, bài bán hàng/tổng hợp"
     ]
