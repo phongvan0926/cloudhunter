@@ -95,3 +95,15 @@ Bốn hạng tin: đủ tin (rõ nơi, có bằng chứng ngày chụp, qua cổ
 Bài trùng gộp theo mã bài và theo (điểm, ngày). Nguồn đòi đăng nhập hoặc hỏi xác minh thì dừng lượt đó và ghi "Hỏng" kèm lý do, không tìm cách vượt.
 
 Tỉ lệ tìm lại sau khi sửa có hai số, không trộn: số chạy thật đếm từ 28/12, và số chạy lại cách tìm mới trên các ngày cũ (chỉ để tham khảo, vì cách tìm được sửa sau khi đã xem các ca sót đó).
+
+### 28/12/2026: giờ đăng Facebook từng đọc nhầm bài, đã vá (g521f)
+
+Bộ thu cũ lấy `creation_time` đầu tiên trong trang. Có lúc Facebook nhét bài gợi ý lên trước, nên bốn bài khác nhau cùng ra 28/12 05:55 dù bài thật đăng từ 23 đến 28/11.
+Nay giờ phải đi liền mã của đúng bài đang mở (`"post_id":"X","creation_time":N`). Không khớp mã mà trang có nhiều bài thì ghi là không có giờ, và cổng loại bài đó; không đoán.
+Reel, ảnh và video không có cặp này nên vẫn lấy giờ đầu trang; mới đối chiếu 2 bài, đều khớp.
+
+`soat_gio.py` (bộ thu) mở lại bài viết đã thành bằng chứng, 35 bài mỗi đêm cho tới hết. Bài đổi ngày thì cất nhãn cũ và gắn lại; giờ cũ giữ ở `gio_dang_cu`.
+Cùng đợt: thêm một câu hỏi về video trực tiếp ở cả hai lượt, và tin mà bộ gắn nhãn ghi "không rõ nơi" thì không hiện trong bảng của app.
+
+Chạy lại cách tìm mới trên kỳ 23/11 - 27/12, chấm sau khi sửa giờ: 50/103 = 48,5% (trước khi sửa cách tìm là 38/103 = 36,9%). Đây là số ước, không thay số chạy thật đếm từ 28/12.
+53 tin còn sót: 15 đã thấy mà chưa mở, 13 Google không trả bài đúng ngày, 13 chỉ ra nơi gần đó, 12 bị cổng loại (chủ yếu bài bán hàng hoặc tổng hợp không ghi ngày).
