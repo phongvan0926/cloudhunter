@@ -105,5 +105,7 @@ Reel, ảnh và video không có cặp này nên vẫn lấy giờ đầu trang;
 `soat_gio.py` (bộ thu) mở lại bài viết đã thành bằng chứng, 35 bài mỗi đêm cho tới hết. Bài đổi ngày thì cất nhãn cũ và gắn lại; giờ cũ giữ ở `gio_dang_cu`.
 Cùng đợt: thêm một câu hỏi về video trực tiếp ở cả hai lượt, và tin mà bộ gắn nhãn ghi "không rõ nơi" thì không hiện trong bảng của app.
 
+Số đo 28/12: mở lại 51 bài viết đang làm bằng chứng (8 bài trùng giờ với bài khác, 43 bài mới nhất), cả 51 đúng giờ. Lỗi mới chỉ thấy ở 8 bài của đợt chạy lại tối 27 và sáng 28/12. Còn 121 bài chưa soát.
+
 Chạy lại cách tìm mới trên kỳ 23/11 - 27/12, chấm sau khi sửa giờ: 50/103 = 48,5% (trước khi sửa cách tìm là 38/103 = 36,9%). Đây là số ước, không thay số chạy thật đếm từ 28/12.
 53 tin còn sót: 15 đã thấy mà chưa mở, 13 Google không trả bài đúng ngày, 13 chỉ ra nơi gần đó, 12 bị cổng loại (chủ yếu bài bán hàng hoặc tổng hợp không ghi ngày).
