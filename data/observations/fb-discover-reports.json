@@ -798,6 +798,32 @@
   ]
  },
  {
+  "id": "2026-12-28-CAN_CHUA_THIA_SANG-fbd",
+  "spotKey": "CAN_CHUA_THIA_SANG",
+  "locationName": "Can Chua Thìa Sảng (Sơn Bình, Lai Châu)",
+  "date": "2026-12-28",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.65,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-29T07:15:10+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-29T07:15:10+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "cập nhật biển mây trên đỉnh miêu thạch sơn ạ 28/12-2026",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-03-CAU_DAT-fbd",
   "spotKey": "CAU_DAT",
   "locationName": "Đồi chè Cầu Đất (Đà Lạt)",
@@ -1085,7 +1111,7 @@
   "locationName": "Đèo Mã Pí Lèng (Mèo Vạc)",
   "date": "2026-12-28",
   "source": "FB_DISCOVER",
-  "seaLevel": "BELOW",
+  "seaLevel": "UNKNOWN",
   "confidence": 0.3,
   "needsReview": true,
   "firstPostAt": "2026-12-28T10:49:56+07:00",
@@ -1099,6 +1125,18 @@
     "text": "Thác mây trên đèo Mã Pì Lèng",
     "caps": [
      "không có bằng chứng ngày"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-28T22:10:57+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "KHONG",
+    "match": "GAN",
+    "text": "Sương mù dày đặc huyền ảo trên đỉnh Mã pì lèng anh chị ơi!",
+    "caps": [
+     "không có bằng chứng ngày",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
    }
   ]
@@ -1634,11 +1672,11 @@
   "thickness": "SPARSE",
   "confidence": 0.1,
   "sellerOnly": true,
-  "firstPostAt": "2026-12-12T18:33:24+07:00",
+  "firstPostAt": "2026-12-12T04:00:01+07:00",
   "evidence": [
    {
     "postType": "TAI_CHO_TRONG_NGAY",
-    "postedAt": "2026-12-12T18:33:24+07:00",
+    "postedAt": "2026-12-12T04:00:01+07:00",
     "seaLevel": "BELOW",
     "dateEvidence": "KHONG",
     "match": "CHINH_XAC",
@@ -2065,6 +2103,16 @@
     "match": "CHINH_XAC",
     "stamp": "07:23",
     "text": "Fansipan ngày 28/12/2026 trời nắng, biển mây đẹp và - 1°C",
+    "caps": []
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-28T19:31:19+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "08:48",
+    "text": "Sapa Nắng rik ,,Biển mây đẹp giã man ạ",
     "caps": []
    }
   ]
@@ -3616,6 +3664,33 @@
   ]
  },
  {
+  "id": "2026-12-28-SA_MU_U_BO-fbd",
+  "spotKey": "SA_MU_U_BO",
+  "locationName": "Sa Mu - U Bò (2756m)",
+  "date": "2026-12-28",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.35,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-28T21:51:51+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-28T21:51:51+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "GAN",
+    "text": "Một buổi chiều tà tại lán nghỉ đỉnh Samu-2756m.",
+    "caps": [
+     "không có bằng chứng ngày",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-16-SI_THAU_CHAI-fbd",
   "spotKey": "SI_THAU_CHAI",
   "locationName": "Sì Thâu Chải",
@@ -3955,6 +4030,31 @@
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-28-TA_LIEN_SON-fbd",
+  "spotKey": "TA_LIEN_SON",
+  "locationName": "Tả Liên Sơn (Cổ Trâu)",
+  "date": "2026-12-28",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "confidence": 0.55,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-28T19:14:14+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-28T19:14:14+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "răng cưa Tả Liên Sơn Biển mây hôm nay đẹp luôn",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
     ]
    }
   ]
@@ -5126,6 +5226,92 @@
     "seaLevel": "BELOW",
     "dateEvidence": "CHU_HOM_NAY",
     "match": "GAN",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-28-TA_XUA_SON_LA-fbd",
+  "spotKey": "TA_XUA_SON_LA",
+  "locationName": "Tà Xùa (Sống lưng Khủng Long)",
+  "date": "2026-12-28",
+  "source": "FB_DISCOVER",
+  "seaLevel": "UNKNOWN",
+  "timeOfDay": "DAWN",
+  "observedAt": "06:45",
+  "confidence": 0.4,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-28T20:06:50+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-28T20:06:50+07:00",
+    "seaLevel": "AT_EYE",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "GAN",
+    "stamp": "06:45",
+    "text": "Hoàn thành chuyến thứ 5 cỏ nhung nhật đi Tà xùa sơn la",
+    "caps": []
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-28T15:48:55+07:00",
+    "seaLevel": "NONE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "HOÀNG HÔN 28/12 - Đồi Mây Garden chuẩn bị hoàng hôn..",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-29-TA_XUA_SON_LA-fbd",
+  "spotKey": "TA_XUA_SON_LA",
+  "locationName": "Tà Xùa (Sống lưng Khủng Long)",
+  "date": "2026-12-29",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THIN",
+  "confidence": 0.65,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-29T07:06:09+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-29T07:06:09+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "BIỂN MÂY MỎNG 29/12 - Điểm check in: Đồi Mây Garden Khe Cải",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-29T07:06:25+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "BIỂN MÂY MỎNG 29/12 - Điểm check in: Đồi Mây Garden Khe Cải",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-29T12:38:48+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "BIỂN MÂY MỎNG 29/12 - Điểm check in: Đồi Mây Garden Khe Cải",
     "caps": [
      "ngày ghi trong chữ, bài bán hàng/tổng hợp"
     ]
