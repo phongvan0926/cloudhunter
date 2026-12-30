@@ -1010,3 +1010,30 @@ Chạy lại: `npx vite-node scripts/holdout-compare.ts` (nhãn đóng băng `da
 - Tin chỉ rõ ngày đăng, không có bằng chứng ngày chụp, không phải nhãn: chỉ hiện trong bảng nguồn.
 - Biết trước: người đăng nghiêng về ngày đẹp nên nhãn nghiêng về phía CÓ; không thấy tin không có nghĩa là không có biển mây.
 - Engine không đổi, `ENGINE_VERSION` giữ nguyên.
+
+## 30/12/2026 - ĐĂNG KÝ TRƯỚC đợt "nắp ấm đậy lên khối lạnh" (phiếu g0896) - VIẾT TRƯỚC KHI TẢI SỐ VÀ CHẤM
+
+**Đã biết gì trước khi viết.** Số thời tiết của 27-30/12 và 05/12 (ca sinh ra ý này), kết quả cũ của H, N, M, VS, Ha, U, KĐ. Nghiên cứu 26/12 đã thấy
+nghịch nhiệt, gió, mưa hôm trước "thêm rất ít" khi đoán thung lũng có mây. CHƯA ai ghép dấu hiệu nắp cấp ngày với cổng gió/FOG của từng điểm.
+Mọi nhãn tới 30/12 đều đã được phiên này hoặc phiên trước đọc, nên đây là chấm TRONG KHO ĐÃ NHÌN, chỉ các luật dưới đây là mới.
+
+**Số vào.** Open-Meteo Single Runs, lượt 06Z hôm trước (13h VN, có trước giờ chụp 19:30), GFS, ICON, UKMO, ba ô Hà Nội, Lạng Sơn, Hà Giang. Không dùng số gần phân tích để chấm.
+- NẮP (mỗi mô hình, trung bình ba ô, 02-07h VN): T850 - T925 >= 0 VÀ ẩm 925 >= 80% VÀ ẩm 700 < 50%. Ngày bật khi >= 2/3 mô hình bật.
+- LẠNH (đúng ý anh Phong): nhiệt 2 m lúc 13h hôm trước thấp hơn 13h hôm kia >= 2 độ (trung bình ba ô, trung bình mô hình; giờ đầu của hai lượt chạy).
+
+**Ba luật được chấm, không thêm luật nào sau khi thấy số.** Luật mới = luật cũ HOẶC (điều kiện), trạng thái không phải RAIN, CLEAR, UNKNOWN:
+- L1: ngày NẮP và >= 2/3 mô hình đặt mặt mây thấp hơn chỗ đứng hơn 100 m.
+- L2: ngày NẮP và chỗ đứng >= độ cao mực 850 hPa (trung bình ba ô, mô hình): đứng trên nắp thì ở trên mây.
+- L3: ngày LẠNH và >= 2/3 mô hình đặt mặt mây thấp hơn chỗ đứng hơn 100 m.
+
+**Tập chấm.** Mọi điểm-ngày 01/10-30/12 có nhãn người đi/FB (luật nhãn calibrate) và bản chụp trước 04:00. Cặp chấm lợi ích bỏ hai ngày sinh luật (05/12, 30/12), in riêng.
+Nền: mọi điểm-ngày trong bản chụp. Báo nhầm phụ: ngày ảnh Himawari ban ngày QUANG (có tới 26/12).
+
+**Ngưỡng đạt, một luật phải đạt HẾT** (ba luật nên dùng cận dưới một phía 1,67%, bootstrap theo ngày 2.000 lượt, hạt 896):
+- K1: tỉ lệ bắt được trừ luật cũ, cận dưới > 0. K2: hiệu "hơn nền" so với luật cũ, cận dưới > 0.
+- K3: báo nhầm trên nhãn KHÔNG tăng tối đa 1 ca so với luật cũ, và tổng <= 10%.
+- K4: Fansipan, (tỉ lệ bắt - tỉ lệ nhầm) không kém luật cũ. K5: tới 30/11 và từ 01/12, hiệu "hơn nền" đều >= 0.
+- K6: các ca cứu thêm nằm ở >= 5 ngày khác nhau. K7: khuyên đi vào ngày ảnh QUANG tăng <= 3 điểm phần trăm.
+
+**Sau đó.** Đạt thì một agent khí tượng độc lập phản biện, qua mới vào app có công tắc. Trượt thì app giữ nguyên, ghi luật gần đạt nhất vào đợt chấm nhãn mới.
+Không in số luật U trên nhãn từ 27/12 (vòng 2 của U phải còn nguyên).
