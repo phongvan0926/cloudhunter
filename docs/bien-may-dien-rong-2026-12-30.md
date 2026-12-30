@@ -33,6 +33,10 @@ và có phải ngày diện rộng không. Engine KHÔNG đổi (một ngày, Lu
 Tối 29 mây dâng trùm Sa Pa; trong đêm khí ấm khô tràn qua dãy Hoàng Liên (ấm lên 7,8 độ trong 6 giờ) và mặt mây tụt xuống dưới thị xã.
 Suy luận: gió tây vượt núi rồi hạ xuống kiểu phơn đã đẩy mây xuống. Ai nhìn trời lúc 19h thì tưởng sáng ra sẽ mù.
 
+**Bổ sung (phiếu gd47e, anh Phong gửi sau):** chiều muộn 29/12 đã có biển mây ở cả Sa Pa (video tại Panorama View, ngõ 347 Điện Biên Phủ,
+mây dày dưới sàn ngắm) lẫn Tà Xùa (lời anh). Vậy lớp mây không mới hình thành trong đêm: hoàng hôn nó còn ở dưới chỗ ngắm đó, 19h trạm Sa Pa
+ghi mây sát đất (đo), nửa đêm trở đi mặt mây xuống dưới thị xã. Suy luận: mặt mây dâng lên đầu tối rồi tụt. Độ cao Panorama View chưa rõ.
+
 ## So với các ngày khác
 - **05/12** (`docs/bien-may-dien-rong-2026-12-05.md`): cùng cách hình thành, nền ẩm dưới nắp khô ấm gió tây, khí áp tụt. Khác: 30/12 đến sớm
   hơn sau đợt lạnh, nên là lai giữa kiểu I và II (suy luận).
