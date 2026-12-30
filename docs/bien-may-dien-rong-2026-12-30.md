@@ -72,3 +72,7 @@ ngày. Muốn dùng phải đăng ký trước trong NHAT-KY và chấm trên nh
 Anh Phong xác nhận lại: 30/12 là ngày biển mây diện rộng. Gửi thêm video thảo nguyên Suôi Thầu (Xín Mần), tức phía đông dãy Hoàng Liên, khớp tấm mây
 vệ tinh thấy tới Hà Giang. Nay có 3 điểm được xác nhận (Tà Xùa, Best View Sa Pa, Suôi Thầu). App đúng Tà Xùa, sót hai điểm còn lại; Suôi Thầu báo
 FOG 74, mặt mây 1.184 m so với chỗ đứng 1.200 m, dưới mức cách 100 m của luật đáng đi. Video flycam nên độ cao máy quay không rõ. Engine không đổi.
+
+## Bổ sung tối 30/12 (phiếu g05bd, gaf8b)
+Thêm ảnh biển mây Y Tý, anh bảo lấy mốc Ngải Thầu Thượng. Nay có 4 điểm được xác nhận (Tà Xùa, Best View Sa Pa, Suôi Thầu, Ngải Thầu Thượng),
+đủ mức >= 4 điểm của dự án: 30/12 là ngày diện rộng. App đúng Tà Xùa và Ngải Thầu Thượng, sót Best View Sa Pa và Suôi Thầu. Thẻ diện rộng vẫn tắt = bỏ sót.
