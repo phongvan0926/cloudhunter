@@ -67,3 +67,8 @@ ngày. Muốn dùng phải đăng ký trước trong NHAT-KY và chấm trên nh
 - Không tìm thấy bản tin không khí lạnh chính thức nào của NCHMF ngày 28-30/12. Báo Tuổi Trẻ 28/12 dẫn dự báo viên NCHMF: khối lạnh mạnh có mặt từ
   đêm 27 đến sáng 28/12, yếu đi từ đêm 28/12, ngày 30-31 ấm dần; khớp với số trạm ở trên.
 - Best View: ảnh không có dấu giờ, bài đăng khoảng 07:47.
+
+## Bổ sung 12:40 (phiếu gccab)
+Anh Phong xác nhận lại: 30/12 là ngày biển mây diện rộng. Gửi thêm video thảo nguyên Suôi Thầu (Xín Mần), tức phía đông dãy Hoàng Liên, khớp tấm mây
+vệ tinh thấy tới Hà Giang. Nay có 3 điểm được xác nhận (Tà Xùa, Best View Sa Pa, Suôi Thầu). App đúng Tà Xùa, sót hai điểm còn lại; Suôi Thầu báo
+FOG 74, mặt mây 1.184 m so với chỗ đứng 1.200 m, dưới mức cách 100 m của luật đáng đi. Video flycam nên độ cao máy quay không rõ. Engine không đổi.
