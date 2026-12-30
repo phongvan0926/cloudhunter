@@ -109,3 +109,25 @@ Số đo 28/12: mở lại 51 bài viết đang làm bằng chứng (8 bài trù
 
 Chạy lại cách tìm mới trên kỳ 23/11 - 27/12, chấm sau khi sửa giờ: 50/103 = 48,5% (trước khi sửa cách tìm là 38/103 = 36,9%). Đây là số ước, không thay số chạy thật đếm từ 28/12.
 53 tin còn sót: 15 đã thấy mà chưa mở, 13 Google không trả bài đúng ngày, 13 chỉ ra nơi gần đó, 12 bị cổng loại (chủ yếu bài bán hàng hoặc tổng hợp không ghi ngày).
+
+## Theo dõi 3 ngày đầu chạy theo lịch, 28-30/12/2026 (ga2ed, đo 30/12 23:35)
+
+Các lượt 12:30 và 20:30 của ba ngày, không ai thêm tay. Mỗi ô: tin đủ tin / tin chỉ rõ ngày đăng, đếm theo ngày quét, chỉ tin rõ nơi.
+
+| Nguồn | 28/12 | 29/12 | 30/12 |
+|---|---|---|---|
+| TikTok | 6 / 10 | 3 / 9 | 4 / 3 |
+| Instagram | 3 / 10 | 3 / 5 | 1 / 3 |
+| Threads | 0 / 0 | 3 / 0 | 2 / 2 |
+| YouTube | 0 / 5 | 0 / 3 | 0 / 0 |
+| Báo điện tử, báo tỉnh | 0 | 0 | 0 |
+
+- Đủ tin cả 3 ngày quét: TikTok và Instagram. Nguồn thứ ba là Threads nếu đếm theo ngày THẤY MÂY (đủ tin cho 28, 29, 30/12); đếm theo ngày quét thì Threads chưa có ở 28/12.
+  Instagram thì ngược lại: đủ tin ở cả 3 ngày quét, nhưng theo ngày thấy mây chưa có tin 30/12. Muốn chắc theo cả hai cách đếm cho Threads thì xem lượt 31/12.
+- YouTube chỉ ra tin rõ ngày đăng; báo gần như không đăng tin cùng ngày. Đã soát lý do loại: chủ yếu bài tổng hợp, bán hàng không ghi ngày hoặc không liên quan, nên không nới cổng.
+- Đường dẫn: mở từng đường dẫn tin mới từ 28/12 (đọc trang công khai, không đăng nhập), mở được hết.
+- Lỗi đã vá: tin mà bộ gắn nhãn ghi "không rõ nơi" trong ngoặc ("Đà Lạt (đồi thông, không ghi rõ điểm)") vẫn lọt vào bảng. Bảng đẩy lúc 23:32 không còn dòng nào.
+- Đối chiếu với dự báo (`calibrate.ts`, mục "web khám phá"): 13 nhãn, **7 cặp** đủ tin có bản chụp, 3 ngày độc lập. App không khuyên đi ở cả 7 (bỏ sót 7).
+  Khớp có/không với người đi + FB_AUTO 4/4 ở 2 ngày, chưa đủ để thăng hạng (cần >= 15 cặp, >= 85%, >= 5 ngày); vẫn là nguồn bóng.
+- Gộp trùng: 0 cặp (điểm, ngày) lặp trong `web-discover-reports.json`. Tin không rõ ngày: 0 tin lọt vào nhãn.
+- Tỉ lệ máy tự tìm lại tin anh thêm tay, số chạy thật từ 28/12: 4/7 (mẫu còn rất nhỏ).
