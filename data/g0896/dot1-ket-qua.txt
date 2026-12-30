@@ -1,0 +1,22 @@
+ngày 87 thiếu số []
+NẮP: ['2026-12-30']
+LẠNH: ['2026-10-06', '2026-11-10', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-25', '2026-11-26', '2026-12-11', '2026-12-15', '2026-12-16', '2026-12-20']
+30/12 {'nap': True, 'z': np.float64(1509.1296296296296), 'lanh': np.False_, 'giam': -0.3777777777777788, 'ct': [[0.3, 90.4, 5.6], [-0.3, 88.7, 5.2], [4.7, 98.7, 7.3]]} 05/12 {'nap': False, 'z': np.float64(1503.5370370370372), 'lanh': np.False_, 'giam': -0.2999999999999983, 'ct': [[-2.8, 92.1, 34.9], [-2.5, 93.4, 43.4], [-2.4, 92.2, 46.2]]}
+nhãn chấm được 194 có 154 ngày 76
+
+old: đủ kho bắt 40/154 nhầm 2/40; bỏ ngày sinh luật 39/148 hơn nền +0.146; khuyên đi 12.8%; ngày quang 90/423; Fansipan 2/32 nhầm 2/33; nửa đầu 28/74 +0.245, nửa sau 11/74 +0.074
+
+L1: đủ kho bắt 40/154 nhầm 2/40; bỏ ngày sinh luật 39/148 hơn nền +0.146; khuyên đi 13.3%; ngày quang 90/423; Fansipan 2/32 nhầm 2/33; nửa đầu 28/74 +0.245, nửa sau 11/74 +0.074
+  cận dưới bắt 0.0 hơn nền 0.0 ngày cứu [] {'K1': False, 'K2': False, 'K3': np.True_, 'K4': np.True_, 'K5': np.True_, 'K6': False, 'K7': True} => TRƯỢT
+
+L2: đủ kho bắt 40/154 nhầm 2/40; bỏ ngày sinh luật 39/148 hơn nền +0.146; khuyên đi 13.3%; ngày quang 90/423; Fansipan 2/32 nhầm 2/33; nửa đầu 28/74 +0.245, nửa sau 11/74 +0.074
+  cận dưới bắt 0.0 hơn nền 0.0 ngày cứu [] {'K1': False, 'K2': False, 'K3': np.True_, 'K4': np.True_, 'K5': np.True_, 'K6': False, 'K7': True} => TRƯỢT
+
+L3: đủ kho bắt 46/154 nhầm 2/40; bỏ ngày sinh luật 45/148 hơn nền +0.150; khuyên đi 16.4%; ngày quang 90/423; Fansipan 4/32 nhầm 2/33; nửa đầu 31/74 +0.268, nửa sau 14/74 +0.046
+  cận dưới bắt 0.007 hơn nền -0.024 ngày cứu ['2026-11-19', '2026-11-26', '2026-12-11', '2026-12-15', '2026-12-16'] {'K1': True, 'K2': False, 'K3': np.True_, 'K4': np.True_, 'K5': np.False_, 'K6': True, 'K7': True} => TRƯỢT
+    2026-12-11 FANSIPAN CÓ facebook DISSIPATING 957
+    2026-11-19 TA_XUA_SON_LA CÓ người đi FOG 230
+    2026-11-26 FANSIPAN CÓ người đi DISSIPATING 908
+    2026-11-26 NGU_CHI_SON CÓ người đi DISSIPATING 1165
+    2026-12-16 NGAI_THAU_THUONG CÓ người đi FOG 156
+    2026-12-15 TA_CHI_NHU CÓ người đi DISSIPATING 947

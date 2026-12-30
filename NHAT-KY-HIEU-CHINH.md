@@ -1037,3 +1037,18 @@ Nền: mọi điểm-ngày trong bản chụp. Báo nhầm phụ: ngày ảnh Hi
 
 **Sau đó.** Đạt thì một agent khí tượng độc lập phản biện, qua mới vào app có công tắc. Trượt thì app giữ nguyên, ghi luật gần đạt nhất vào đợt chấm nhãn mới.
 Không in số luật U trên nhãn từ 27/12 (vòng 2 của U phải còn nguyên).
+
+### Kết quả g0896 đợt 1 (30/12/2026): L1, L2, L3 đều TRƯỢT, app và `ENGINE_VERSION` không đổi
+194 điểm-ngày chấm được (154 CÓ, 40 KHÔNG, 76 ngày), 279/279 lượt dự báo tải đủ. Chi tiết `docs/nhiet-giam-va-bien-may-2026-12-30.md`, từng ca `data/g0896/dot1-ket-qua.txt`.
+- Cũ: bắt 40/154, nhầm 2/40, khuyên đi 12,8%, hơn nền +0,146.
+- L1, L2: NẮP chỉ bật 30/12; bắt 40/154, nhầm 2/40. Trượt K1, K2, K6. Bác; không thử lại khi chưa có >= 5 ngày NẮP khác.
+- L3: bắt 46/154, nhầm 2/40, khuyên đi 16,4%, hơn nền +0,150. K1 đạt (cận dưới 0,007), K2 trượt (-0,024), K5 trượt (từ 01/12: 0,046 so với 0,074), còn lại đạt.
+- Sai khác so với chữ đăng ký: "nền" tính như `holdout-core.ts` (bỏ ngày đã có nhãn CÓ của điểm đó). Tính cả mọi ngày thì đỗ/trượt y hệt.
+- Không gọi agent phản biện vì không luật nào đạt.
+
+### ĐĂNG KÝ TRƯỚC đợt 2 của L3 (viết 30/12/2026, trước khi có nhãn nào)
+- Luật L3 giữ nguyên từng chữ và từng ngưỡng. Chỉ nhãn 31/12/2026-28/02/2027, chấm MỘT lần ngày 01/03/2027; so với luật cũ trong bản chụp.
+- Đủ mẫu: >= 5 ngày LẠNH có nhãn CÓ, >= 10 nhãn KHÔNG, không thiếu ngày dự báo. Không đủ thì ghi "không kết luận được" và đóng L3, không gia hạn.
+- Ngưỡng: K1-K6 như đợt 1 nhưng cận dưới một phía 5% (chỉ còn một luật), hai nửa chia ở 31/01/2027, không bỏ ngày nào. K7 thay bằng: tần suất khuyên đi tăng <= 5 điểm phần trăm
+  (ảnh ban ngày chưa có luồng tự động).
+- Đạt hết thì mới gọi phản biện và đề xuất. Trượt bất kỳ mục nào thì đóng hẳn.

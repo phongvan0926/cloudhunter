@@ -265,6 +265,8 @@ Dự báo chỉ mang tính tham khảo — luôn quan sát thời tiết thực 
 
 **Giả thuyết M "hôm trước mưa cả ngày => sáng sau biển mây diện rộng"** (02/12/2026, `scripts/rain-day-before-study.py`, đăng ký trước): BỊ BÁC. Mô hình ECMWF có "mưa >= 6 giờ ban ngày" vào 44/62 ngày mùa mây nên không phân biệt được; ngày có >= 3 điểm biển mây chiếm 9% khi bật so với 39% khi tắt. Sáng 02/12 app sót Tà Xùa và Fansipan vì cổng FOG/gió, không vì thiếu dấu hiệu (mặt mây mô hình nằm dưới chỗ đứng ở cả hai nơi). Giả thuyết N (tầng thấp bão hoà + tầng giữa quang) đã chấm 26/12/2026 (gc154): BỊ BÁC, 9/14 khi bật so với 6/9 khi tắt.
 
+**Nhiệt giảm 2-3 độ và biển mây** (30/12/2026, phiếu g0896, `docs/nhiet-giam-va-bien-may-2026-12-30.md`): ba luật mới (nắp ấm L1, L2; nhiệt giảm L3) chấm trên 194 điểm-ngày, đều TRƯỢT ngưỡng viết trước; app không đổi. L3 chấm lại một lần trên nhãn mới ngày 01/03/2027 (`scripts/g0896/`).
+
 **Ngày diện rộng giống sáng 05/12** (05/12/2026, phiếu g737d, `scripts/analog-g737d/`, `scripts/analog-truth-g737d.py`, báo cáo `tep-gui/20261205-bien-may-dien-rong.md`): kiểu 'hồi ẩm sau gió mùa, nắp khô ấm gió tây' (tầng thấp bão hoà, RH700 khô, khí áp tụt); ngày giống nhất 16/11, 03/12, 25/10, 02/12. Giả thuyết H (mây thấp đêm 4 ô núi >= 45% và RH700 < 50%) đăng ký trước, đã chấm 26/12/2026 (gc154): BỊ BÁC, 6/10 khi bật so với 8/11 khi tắt. Engine không đổi.
 
 **Thẻ diện rộng so với các buổi app bỏ sót** (24/12/2026, phiếu g0f3a, `scripts/wide-card-count.ts`, `docs/the-dien-rong-va-buoi-bo-sot.md`): sau 20/10 thẻ bật ở 26/86 buổi bỏ sót (30%, ngưỡng chốt trước 50%), nên không dùng thẻ để đổi lời báo từng điểm. Engine và giao diện không đổi.
