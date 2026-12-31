@@ -372,3 +372,6 @@ Toạ độ tự tra trên Google Maps ("Chợ phiên Sin Suối Hồ", 22,48306
 
 ### 24/12/2026 - dời chỗ đứng Đèo Khau Phạ và Làng Nhì (phiếu gd68a)
 Khau Phạ -> điểm ngắm trên đèo (21,75493 / 104,26532, 1282 m); Làng Nhì -> đỉnh săn mây (21,46507 / 104,51662, 1593 m, đáy 801 m, vào lại xếp hạng). Nguồn, số trước/sau và danh sách 5 điểm lệch DEM > 150 m: `NHAT-KY-HIEU-CHINH.md` mục 24/12 (gd68a). Điểm khai đúng DEM mà đặt sai chỗ thì `audit-coords` không bắt được.
+
+### 31/12/2026 - thêm NGAI_THAU_TA_CU_TY (phiếu ga881)
+Anh Phong gửi plus code `HCM6+9V` (thôn Ngải Thầu, Tả Củ Tỷ, Lào Cai) = `7PJ6HCM6+9V` = 22,583437 N 104,412188 E (scripts/pluscode.ts, tham chiếu 22,55/104,37). DEM 1091 m, độ cao = đúng DEM. Không nhầm với NGAI_THAU_THUONG (Y Tý).

@@ -641,4 +641,12 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "A_CLOUD_TRAP",
     aliases: ['sin suối hồ', 'sin suoi ho', 'bản sin suối hồ', 'ban sin suoi ho', 'xã sin suối hồ']
   },
+  // 31/12/2026 (phiếu ga881): thôn Ngải Thầu, xã Tả Củ Tỷ (Lào Cai), KHÁC Ngải Thầu Thượng ở Y Tý. Toạ độ = plus code anh Phong gửi
+  // HCM6+9V (mã đầy đủ 7PJ6HCM6+9V, scripts/pluscode.ts); DEM 1.091m, độ cao = đúng DEM.
+  NGAI_THAU_TA_CU_TY: {
+    name: "Thôn Ngải Thầu, Tả Củ Tỷ (Lào Cai)",
+    lat: 22.583437, lon: 104.412188, elevation: 1091,   // nguồn: plus code anh Phong gửi 31/12/2026; DEM 1091m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['tả củ tỷ', 'ta cu ty', 'tả củ tỉ', 'ngải thầu tả củ tỷ', 'ngai thau ta cu ty']
+  },
 };
