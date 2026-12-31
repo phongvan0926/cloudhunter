@@ -375,3 +375,6 @@ Khau Phạ -> điểm ngắm trên đèo (21,75493 / 104,26532, 1282 m); Làng N
 
 ### 31/12/2026 - thêm NGAI_THAU_TA_CU_TY (phiếu ga881)
 Anh Phong gửi plus code `HCM6+9V` (thôn Ngải Thầu, Tả Củ Tỷ, Lào Cai) = `7PJ6HCM6+9V` = 22,583437 N 104,412188 E (scripts/pluscode.ts, tham chiếu 22,55/104,37). DEM 1091 m, độ cao = đúng DEM. Không nhầm với NGAI_THAU_THUONG (Y Tý).
+
+### 31/12/2026 - thêm CAO_SON_LAO_CAI (phiếu g159e)
+Anh Phong gửi toạ độ 22°36'21"N 104°08'07"E = 22,605833 N 104,135278 E, kèm bài Facebook biển mây dày. Thuộc xã Cao Sơn, Lào Cai (địa giới OSM; không có node thôn trong 5 km). DEM 1465 m, độ cao = đúng DEM. Tên đặt theo xã, chưa biết tên thôn.

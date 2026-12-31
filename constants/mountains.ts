@@ -649,4 +649,12 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "A_CLOUD_TRAP",
     aliases: ['tả củ tỷ', 'ta cu ty', 'tả củ tỉ', 'ngải thầu tả củ tỷ', 'ngai thau ta cu ty']
   },
+  // 31/12/2026 (phiếu g159e): điểm săn mây ở xã Cao Sơn (Lào Cai), toạ độ anh Phong gửi 22°36'21"N 104°08'07"E;
+  // địa giới theo OSM, không có tên thôn gần đó. DEM 1.465m, độ cao = đúng DEM. KHÁC Bản Sưng - Cao Sơn (Đà Bắc).
+  CAO_SON_LAO_CAI: {
+    name: "Điểm săn mây xã Cao Sơn (Lào Cai)",
+    lat: 22.605833, lon: 104.135278, elevation: 1465,   // nguồn: toạ độ anh Phong gửi 31/12/2026; DEM 1465m
+    zone: "A_CLOUD_TRAP",
+    aliases: ['cao sơn lào cai', 'cao son lao cai', 'xã cao sơn lào cai', 'cao sơn mường khương']
+  },
 };
