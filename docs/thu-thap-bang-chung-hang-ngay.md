@@ -147,3 +147,25 @@ Chỉ đếm tin ĐỦ TIN (có ngày thấy mây, rõ nơi, có đường dẫn
 - Chỗ mỏng: Instagram 30/12 và 31/12 mỗi ngày đúng 1 tin, đều ở điểm ngoài thư viện (Hòn Bồ, Nha Trang). Ba bài Đồi Bò quét 29/12 trên ba mạng là cùng một buổi 28/12, nên số tin không phải số buổi độc lập.
 - Ngày 31/12 lần đầu YouTube (2) và báo điện tử (1) có tin đủ tin.
 - Tỉ lệ máy tự tìm lại tin anh thêm tay, số chạy thật 28-31/12: 6/13 = 46%. Vẫn còn hơn nửa số tin máy chưa tự thấy.
+
+### Vì sao máy còn sót tin anh thêm tay, và đã sửa gì (g633f, 01/01/2027)
+
+Đo lại 28-31/12 lúc rạng sáng 01/01: 16 điểm-ngày anh thêm tay, máy tự tìm lại 7 (44%), sót 9. Mở từng bài ra xem thì lý do thật là:
+
+| Lý do | Tin sót |
+|---|---|
+| Tên điểm trong câu tìm là cụm mô tả, Google không khớp | Cao Sơn (Lào Cai) 31/12, Ngải Thầu - Tả Củ Tỷ 31/12 |
+| Bài thật gọi tên khác ("3 tầng", không nhắc Khau Phạ) | Khau Phạ 31/12 |
+| Google chỉ trả quảng cáo tour, cẩm nang, ảnh không liên quan; cổng loại đúng | Ngải Thầu Thượng 29/12 và 30/12, Suôi Thầu 30/12 |
+| Có bài nhưng nói về ngày khác hoặc không rõ ngày chụp; cổng loại đúng | Ba Vì 31/12, Đồi Bò chiều 31/12 |
+| Tin anh có từ lời nhắn, không thấy bài công khai | Mẫu Sơn 31/12 |
+
+`do_tim_lai.py` ghi "vượt trần số bài mở" cho Khau Phạ và Mẫu Sơn, nhưng soi ra thì trần không phải nguyên nhân: các bài nhắc tên hai điểm này là quảng cáo hoặc không nói về mây.
+
+Đã sửa trong bộ thu (không nới cổng ngày, không tăng trần bài mở):
+- Mở trước mỗi điểm thư viện một bài, rồi tới bài có dấu hiệu mới đăng; bài không nhắc điểm nào còn 1 suất mỗi vòng thay vì 3.
+- Thêm tên gọi khác cho Khau Phạ, Cao Sơn, Tả Củ Tỷ. "xã Cao Sơn" đã thử và bỏ vì trùng xã ở nhiều tỉnh.
+- Lượt tối hỏi đích danh các điểm bị sót trong 14 ngày qua (tối đa 6 câu), trừ tin hôm nay và hôm qua để tỉ lệ không thành số ảo.
+
+Thử thật với ngày 31/12 (kho thử, không vào nhãn app): 3 câu đích danh ra 27 bài có nhắc 6 điểm sót, mở 10 bài, **0 tin được tìm lại**. Vậy phần sửa trên chưa chứng minh được là tăng tỉ lệ.
+Bài nằm trong nhóm, trang cá nhân hoặc lời nhắn mà Google không trả thì máy vẫn sót. Tỉ lệ chạy thật của bản mới tính từ 01/01/2027, mỗi tối tự ghi vào `tim-lai-2027.json` của bộ thu và bảng nguồn trong app.
