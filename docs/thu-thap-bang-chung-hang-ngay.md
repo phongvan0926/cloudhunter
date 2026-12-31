@@ -131,3 +131,19 @@ Các lượt 12:30 và 20:30 của ba ngày, không ai thêm tay. Mỗi ô: tin 
   Khớp có/không với người đi + FB_AUTO 4/4 ở 2 ngày, chưa đủ để thăng hạng (cần >= 15 cặp, >= 85%, >= 5 ngày); vẫn là nguồn bóng.
 - Gộp trùng: 0 cặp (điểm, ngày) lặp trong `web-discover-reports.json`. Tin không rõ ngày: 0 tin lọt vào nhãn.
 - Tỉ lệ máy tự tìm lại tin anh thêm tay, số chạy thật từ 28/12: 4/7 (mẫu còn rất nhỏ).
+
+### Chốt lại theo ba ngày quét liền 29, 30, 31/12/2026 (g68d3, đo 01/01/2027 00:15)
+
+Chỉ đếm tin ĐỦ TIN (có ngày thấy mây, rõ nơi, có đường dẫn), theo ngày quét, gồm cả lượt trưa và tối. Không ai thêm tay.
+
+| Nguồn | 29/12 | 30/12 | 31/12 |
+|---|---|---|---|
+| TikTok | 3 | 4 | 8 |
+| Threads | 3 | 2 | 3 |
+| Instagram | 3 | 1 | 1 |
+
+- **Đạt:** cả ba nguồn đều có ít nhất 1 tin mỗi ngày trong ba ngày liền, nên không thêm câu tìm và không đổi cổng lọc. Ngày 28/12 Threads vẫn là 0, không bù được.
+- Mở lại cả 28 bài: 28/28 còn mở được. Với TikTok phải đọc mã trạng thái trong trang (`webapp.video-detail`): mã HTTP và oEmbed trả "được" cả với mã video bịa.
+- Chỗ mỏng: Instagram 30/12 và 31/12 mỗi ngày đúng 1 tin, đều ở điểm ngoài thư viện (Hòn Bồ, Nha Trang). Ba bài Đồi Bò quét 29/12 trên ba mạng là cùng một buổi 28/12, nên số tin không phải số buổi độc lập.
+- Ngày 31/12 lần đầu YouTube (2) và báo điện tử (1) có tin đủ tin.
+- Tỉ lệ máy tự tìm lại tin anh thêm tay, số chạy thật 28-31/12: 6/13 = 46%. Vẫn còn hơn nửa số tin máy chưa tự thấy.
