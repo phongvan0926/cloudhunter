@@ -167,5 +167,5 @@ Chỉ đếm tin ĐỦ TIN (có ngày thấy mây, rõ nơi, có đường dẫn
 - Thêm tên gọi khác cho Khau Phạ, Cao Sơn, Tả Củ Tỷ. "xã Cao Sơn" đã thử và bỏ vì trùng xã ở nhiều tỉnh.
 - Lượt tối hỏi đích danh các điểm bị sót trong 14 ngày qua (tối đa 6 câu), trừ tin hôm nay và hôm qua để tỉ lệ không thành số ảo.
 
-Thử thật với ngày 31/12 (kho thử, không vào nhãn app): 3 câu đích danh ra 27 bài có nhắc 6 điểm sót, mở 10 bài, **0 tin được tìm lại**. Vậy phần sửa trên chưa chứng minh được là tăng tỉ lệ.
+Thử thật với ngày 31/12 (kho thử, không vào nhãn app): 3 câu đích danh ra 27 bài, 25 bài có tên khớp 6 điểm sót (nhiều bài trùng tên nơi khác), mở 10 bài, **0 tin được tìm lại**. Vậy phần sửa trên chưa chứng minh được là tăng tỉ lệ.
 Bài nằm trong nhóm, trang cá nhân hoặc lời nhắn mà Google không trả thì máy vẫn sót. Tỉ lệ chạy thật của bản mới tính từ 01/01/2027, mỗi tối tự ghi vào `tim-lai-2027.json` của bộ thu và bảng nguồn trong app.
