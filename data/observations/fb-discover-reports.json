@@ -1049,6 +1049,57 @@
     "caps": [
      "ngày ghi trong chữ, bài bán hàng/tổng hợp"
     ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-31T20:19:57+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "GAN",
+    "text": "MÓN QUÀ CUỐI NĂM ĐÀ LẠT DÀNH TẶNG CHÚNG MÌNH!",
+    "caps": [
+     "không có bằng chứng ngày",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2027-01-01-CAU_DAT-fbd",
+  "spotKey": "CAU_DAT",
+  "locationName": "Đồi chè Cầu Đất (Đà Lạt)",
+  "date": "2027-01-01",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.5,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2027-01-01T07:11:00+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-01T07:11:00+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Biển mây đẹp mở bát cho 2027 rực rỡ - Săn mây Cầu Đất 1.1.2027",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-01T10:42:48+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Biển mây đẹp mở bát cho 2027 rực rỡ - Săn mây Cầu Đất 1.1.2027",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
    }
   ]
  },
@@ -1275,9 +1326,8 @@
   "source": "FB_DISCOVER",
   "seaLevel": "BELOW",
   "thickness": "THICK",
-  "confidence": 0.5,
+  "confidence": 0.62,
   "needsReview": true,
-  "sellerOnly": true,
   "firstPostAt": "2026-12-31T13:12:09+07:00",
   "evidence": [
    {
@@ -1287,6 +1337,40 @@
     "dateEvidence": "CHU_HOM_NAY",
     "match": "GAN",
     "text": "Dậy sớm để săn mây. Biển mây trên đèo Mã Pì Lèng ngày cuối cùng của năm 2026",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-31T09:10:21+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "GAN",
+    "text": "Mã Pi Lèng chào năm 2027 bằng một biển mây",
+    "caps": [
+     "không có bằng chứng ngày"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-31T13:31:58+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Biển mây ngày cuối năm 31/12/2026!",
+    "caps": [
+     "ngày ghi trong chữ"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-31T16:06:34+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Biển mây trên đèo Mã Pì Lèng ngày cuối cùng của năm 2026",
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
@@ -2853,6 +2937,30 @@
   ]
  },
  {
+  "id": "2027-01-01-LAU_PHINH_HO-fbd",
+  "spotKey": "LAU_PHINH_HO",
+  "locationName": "Lau Camping (Phình Hồ)",
+  "date": "2027-01-01",
+  "source": "FB_DISCOVER",
+  "seaLevel": "NONE",
+  "timeOfDay": "DAWN",
+  "observedAt": "06:55",
+  "confidence": 0.95,
+  "firstPostAt": "2027-01-01T07:01:56+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-01T07:01:56+07:00",
+    "seaLevel": "NONE",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "06:55",
+    "text": "Thời tiết 01/01/2027 Mưa nhỏ, gió lạnh và không có Mây",
+    "caps": []
+   }
+  ]
+ },
+ {
   "id": "2026-11-25-LUNG_CUNG-fbd",
   "spotKey": "LUNG_CUNG",
   "locationName": "Lùng Cúng",
@@ -3155,7 +3263,6 @@
   "seaLevel": "BELOW",
   "thickness": "THICK",
   "confidence": 0.4,
-  "sellerOnly": true,
   "firstPostAt": "2026-12-31T08:43:15+07:00",
   "evidence": [
    {
@@ -3168,6 +3275,17 @@
     "caps": [
      "không có bằng chứng ngày",
      "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-31T08:43:33+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "CHINH_XAC",
+    "text": "Biển mây chào đón năm 2027",
+    "caps": [
+     "không có bằng chứng ngày"
     ]
    }
   ]
@@ -3572,6 +3690,31 @@
     "dateEvidence": "CHU_HOM_NAY",
     "match": "CHINH_XAC",
     "text": "chinh phục thành công Pù Xèo hôm nay. Tuy không săn được mây",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2027-01-01-PU_XEO-fbd",
+  "spotKey": "PU_XEO",
+  "locationName": "Pù Xèo (Thường Xuân, Thanh Hoá)",
+  "date": "2027-01-01",
+  "source": "FB_DISCOVER",
+  "seaLevel": "NONE",
+  "confidence": 0.5,
+  "sellerOnly": true,
+  "firstPostAt": "2027-01-01T11:24:28+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-01T11:24:28+07:00",
+    "seaLevel": "NONE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "Đầu năm 2027, cậu cả tự chọn chinh phục đỉnh Pù Xèo 703m",
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
@@ -4366,6 +4509,32 @@
     "text": "Biển mây Xín Mần Tuyên Quang sáng nay",
     "caps": [
      "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-31-SUOI_THAU-fbd",
+  "spotKey": "SUOI_THAU",
+  "locationName": "Thảo nguyên Suôi Thầu (Xín Mần)",
+  "date": "2026-12-31",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.3,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-31T21:30:54+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-31T21:30:54+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "CHINH_XAC",
+    "text": "Giữ lại một chút khoảnh khắc tuyệt đẹp 2026 của Thảo Nguyên Suôi Thầu",
+    "caps": [
+     "không có bằng chứng ngày",
      "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
    }
@@ -5987,6 +6156,68 @@
   ]
  },
  {
+  "id": "2026-12-31-TA_XUA_SON_LA-fbd",
+  "spotKey": "TA_XUA_SON_LA",
+  "locationName": "Tà Xùa (Sống lưng Khủng Long)",
+  "date": "2026-12-31",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.75,
+  "needsReview": true,
+  "firstPostAt": "2026-12-31T17:48:05+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-31T17:48:05+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Mây chiều 31/12 đã ngập bản",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-31T17:48:05+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Mây chiều 31/12 đã ngập bản",
+    "caps": [
+     "ngày ghi trong chữ"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2027-01-01-TA_XUA_SON_LA-fbd",
+  "spotKey": "TA_XUA_SON_LA",
+  "locationName": "Tà Xùa (Sống lưng Khủng Long)",
+  "date": "2027-01-01",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "confidence": 0.5,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2027-01-01T08:18:32+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-01T08:18:32+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "UPDATE 2027... sương mù đang tan dần.. Đã thấy dấu hiệu của biển mây..",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-14-YEN_TU-fbd",
   "spotKey": "YEN_TU",
   "locationName": "Đỉnh Yên Tử (chùa Đồng, Quảng Ninh)",
@@ -6078,6 +6309,32 @@
     "dateEvidence": "CHU_HOM_NAY",
     "match": "CHINH_XAC",
     "text": "Cảnh bình minh trên đỉnh Yên Tử sáng nay thực sự quá tuyệt vời",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-31-Y_TY-fbd",
+  "spotKey": "Y_TY",
+  "locationName": "Bản Y Tý (Bát Xát)",
+  "date": "2026-12-31",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "confidence": 0.5,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-31T22:47:58+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-31T22:47:58+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Cho em góp bầu trời Y Tý 17:40 ngày 31/12/2026. Tuyệt sắc luôn",
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
