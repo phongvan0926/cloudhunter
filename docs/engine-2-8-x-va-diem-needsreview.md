@@ -378,3 +378,6 @@ Anh Phong gửi plus code `HCM6+9V` (thôn Ngải Thầu, Tả Củ Tỷ, Lào C
 
 ### 31/12/2026 - thêm CAO_SON_LAO_CAI (phiếu g159e)
 Anh Phong gửi toạ độ 22°36'21"N 104°08'07"E = 22,605833 N 104,135278 E, kèm bài Facebook biển mây dày. Thuộc xã Cao Sơn, Lào Cai (địa giới OSM; không có node thôn trong 5 km). DEM 1465 m, độ cao = đúng DEM. Tên đặt theo xã, chưa biết tên thôn.
+
+### 01/01/2027 - thêm TA_DONG (phiếu g5eda)
+Anh Phong gửi plus code `H7X8+QP, Ngọc Chiến` = `7PH6H7X8+QP` = 21,599437 N 104,266813 E, trùng Google Maps "Đỉnh Tà rông 2650m". DEM 2498 m, khai báo 2650 m theo tên điểm trên Google (nguồn duy nhất, do người dùng tạo). Trước đó (gb6b5) tra "Tà Dông" ở OSM/web không ra vì bản đồ viết "Tà rông"; nay có `tools/find-place.py`.

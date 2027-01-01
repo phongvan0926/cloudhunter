@@ -657,4 +657,10 @@ export const MOUNTAIN_DB: Record<string, MountainInfo> = {
     zone: "A_CLOUD_TRAP",
     aliases: ['cao sơn lào cai', 'cao son lao cai', 'xã cao sơn lào cai', 'cao sơn mường khương']
   },
+  TA_DONG: {
+    name: "Đỉnh Tà Dông / Tà Rông (Ngọc Chiến, Sơn La)",
+    lat: 21.599437, lon: 104.266813, elevation: 2650,   // nguồn: plus code H7X8+QP anh Phong gửi (01/01/2027, g5eda), trùng Google Maps "Đỉnh Tà rông 2650m" (21.59939, 104.266777); DEM 2498m (đỉnh bị làm tù)
+    zone: "A_CLOUD_TRAP",
+    aliases: ['tà dông', 'ta dong', 'tà rông', 'ta rong', 'đỉnh tà dông', 'đỉnh tà rông', 'núi tà dông']
+  },
 };
