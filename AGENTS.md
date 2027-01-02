@@ -345,6 +345,8 @@ npm test       # vitest — 426 test (nguồn ngoài Facebook + bảng nguồn g
 npm run build  # vite build (Tailwind build-time, copy vercel.json vào dist)
 ```
 
+Cổng `.xong` (lúc đóng phiếu) chạy đúng ba phép này qua `viec-nang cloudhunter` (khai trong `../quan-gia/nao/viec-nang.json`).
+
 Deploy: push `main` → GitHub Pages (base `/cloudhunter/`) + Vercel (huntercloud.vercel.app,
 base `/` qua env VERCEL). Nhánh `gh-pages` bị Vercel bỏ qua nhờ vercel.json nằm trong dist.
 
