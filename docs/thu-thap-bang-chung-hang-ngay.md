@@ -169,3 +169,14 @@ Chỉ đếm tin ĐỦ TIN (có ngày thấy mây, rõ nơi, có đường dẫn
 
 Thử thật với ngày 31/12 (kho thử, không vào nhãn app): 3 câu đích danh ra 27 bài, 25 bài có tên khớp 6 điểm sót (nhiều bài trùng tên nơi khác), mở 10 bài, **0 tin được tìm lại**. Vậy phần sửa trên chưa chứng minh được là tăng tỉ lệ.
 Bài nằm trong nhóm, trang cá nhân hoặc lời nhắn mà Google không trả thì máy vẫn sót. Tỉ lệ chạy thật của bản mới tính từ 01/01/2027, mỗi tối tự ghi vào `tim-lai-2027.json` của bộ thu và bảng nguồn trong app.
+
+### Đo ba tối 01, 02, 03/01/2027 (g10b4) - cách chấm chốt 02/01 12:30, số TẠM
+
+Số tối 01 đã xem trước khi chốt; tối 02, 03 thì chưa chạy. Bậc tìm lại giữ nguyên `do_tim_lai.py` (chốt 27/12).
+
+- Đối chiếu tối D: mọi tin thêm tay có mây, gán được điểm thư viện, ngày thấy mây D, có trong app lúc lập bảng.
+- Số chính: nhãn máy đúng như lúc lượt tối D vừa xong (bộ thu chụp lại, `ba_toi.py`). Số phụ: tính cả lượt sau.
+- Tối không chạy hoặc bước tìm Facebook hỏng: ghi thiếu, không tính.
+
+Tối 01/01 chạy thật (20:40 - 23:04): 4 tin đối chiếu, máy tự tìm lại **0**. Sót: 2 tin máy thấy tên điểm mà không mở (vượt trần số bài),
+1 tin máy chỉ gán được điểm lân cận, 1 tin ở điểm mới thêm chưa nằm trong câu tìm. Chưa kết luận: mới 1/3 tối, 4 điểm-ngày.
