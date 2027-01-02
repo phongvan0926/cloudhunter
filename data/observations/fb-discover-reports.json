@@ -76,6 +76,31 @@
   ]
  },
  {
+  "id": "2027-01-02-BA_DEN-fbd",
+  "spotKey": "BA_DEN",
+  "locationName": "Núi Bà Đen (Tây Ninh)",
+  "date": "2027-01-02",
+  "source": "FB_DISCOVER",
+  "seaLevel": "NONE",
+  "confidence": 0.65,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2027-01-02T12:23:17+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-02T12:23:17+07:00",
+    "seaLevel": "NONE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Sáng nay 2/1, vòm mây khổng lồ bao phủ Núi Bà Đen",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-11-06-BA_VI-fbd",
   "spotKey": "BA_VI",
   "locationName": "Đỉnh Ba Vì (Đỉnh Vua)",
@@ -1100,6 +1125,18 @@
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-01T22:14:28+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "BIỂN MÂY NGÀY 01.01.2027 CÓ QUÁ XỨNG ĐÁNG KHÔNG CẢ NHÀ?",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
    }
   ]
  },
@@ -1229,6 +1266,30 @@
     "caps": [
      "không có bằng chứng ngày"
     ]
+   }
+  ]
+ },
+ {
+  "id": "2027-01-02-DEO_KHAU_PHA-fbd",
+  "spotKey": "DEO_KHAU_PHA",
+  "locationName": "Đèo Khau Phạ",
+  "date": "2027-01-02",
+  "source": "FB_DISCOVER",
+  "seaLevel": "ABOVE",
+  "thickness": "THICK",
+  "confidence": 0.88,
+  "sellerOnly": true,
+  "firstPostAt": "2027-01-02T11:07:03+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-02T11:07:03+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "CHINH_XAC",
+    "stamp": "10:37",
+    "text": "nay trời lạnh sương mới thấy hết vẻ đẹp hùng vĩ của cung đèo này",
+    "caps": []
    }
   ]
  },
@@ -1371,6 +1432,32 @@
     "dateEvidence": "CHU_HOM_NAY",
     "match": "GAN",
     "text": "Biển mây trên đèo Mã Pì Lèng ngày cuối cùng của năm 2026",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2027-01-02-DEO_MA_PI_LENG-fbd",
+  "spotKey": "DEO_MA_PI_LENG",
+  "locationName": "Đèo Mã Pí Lèng (Mèo Vạc)",
+  "date": "2027-01-02",
+  "source": "FB_DISCOVER",
+  "seaLevel": "NONE",
+  "confidence": 0.5,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2027-01-02T13:49:21+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-02T13:49:21+07:00",
+    "seaLevel": "NONE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Cập nhật thời tiết tại bến thuyền sông Nho Quế hẻm Tu Sản ngày 02/01/2027",
     "caps": [
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
@@ -2415,6 +2502,30 @@
   ]
  },
  {
+  "id": "2027-01-01-FANSIPAN-fbd",
+  "spotKey": "FANSIPAN",
+  "locationName": "Fansipan (Nóc nhà Đông Dương)",
+  "date": "2027-01-01",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.65,
+  "sellerOnly": true,
+  "firstPostAt": "2027-01-01T16:46:31+07:00",
+  "evidence": [
+   {
+    "postType": "BAN_HANG",
+    "postedAt": "2027-01-01T16:46:31+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-24-HANG_KIA_PA_CO-fbd",
   "spotKey": "HANG_KIA_PA_CO",
   "locationName": "Hang Kia - Pà Cò (Thung Mài)",
@@ -2646,6 +2757,31 @@
     "text": "Biển Mây đêm làng nhì ngay lúc này",
     "caps": [
      "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2026-12-31-LAO_THAN-fbd",
+  "spotKey": "LAO_THAN",
+  "locationName": "Lảo Thẩn (Y Tý)",
+  "date": "2026-12-31",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "confidence": 0.3,
+  "sellerOnly": true,
+  "firstPostAt": "2026-12-31T22:40:43+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2026-12-31T22:40:43+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "CHINH_XAC",
+    "text": "chinh phục đỉnh Lảo thẩn cao 2860m thời tiết ban ngày 1 độ, đêm xuống âm độ, băng phủ trắng đường đi",
+    "caps": [
+     "không có bằng chứng ngày",
      "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
    }
@@ -2957,6 +3093,29 @@
     "stamp": "06:55",
     "text": "Thời tiết 01/01/2027 Mưa nhỏ, gió lạnh và không có Mây",
     "caps": []
+   }
+  ]
+ },
+ {
+  "id": "2027-01-02-LAU_PHINH_HO-fbd",
+  "spotKey": "LAU_PHINH_HO",
+  "locationName": "Lau Camping (Phình Hồ)",
+  "date": "2027-01-02",
+  "source": "FB_DISCOVER",
+  "seaLevel": "AT_EYE",
+  "confidence": 0.5,
+  "firstPostAt": "2027-01-02T10:18:50+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-02T10:18:50+07:00",
+    "seaLevel": "AT_EYE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "CHINH_XAC",
+    "text": "Cập nhật thời tiết 02/01/2027 Trời Mây và hay mù, nhiệt độ khoảng 12 độ C",
+    "caps": [
+     "ngày ghi trong chữ"
+    ]
    }
   ]
  },
@@ -3537,6 +3696,33 @@
     "text": "Biển mây tại xã Phình hồ vẫn phải gọi là cực phẩm các bạn ạ",
     "caps": [
      "không có bằng chứng ngày"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2027-01-02-PHINH_HO-fbd",
+  "spotKey": "PHINH_HO",
+  "locationName": "Phình Hồ (Trạm Tấu)",
+  "date": "2027-01-02",
+  "source": "FB_DISCOVER",
+  "seaLevel": "ABOVE",
+  "thickness": "THICK",
+  "confidence": 0.4,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2027-01-02T07:32:29+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-02T07:32:29+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "KHONG",
+    "match": "GAN",
+    "text": "Ở đây ko có ji ngoài sương mù dày đặc",
+    "caps": [
+     "không có bằng chứng ngày",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
    }
   ]
@@ -4255,6 +4441,44 @@
   ]
  },
  {
+  "id": "2027-01-01-SAPA_HAM_RONG-fbd",
+  "spotKey": "SAPA_HAM_RONG",
+  "locationName": "Thị trấn Sapa (Hàm Rồng)",
+  "date": "2027-01-01",
+  "source": "FB_DISCOVER",
+  "seaLevel": "ABOVE",
+  "confidence": 0.5,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2027-01-01T15:24:29+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-01T15:24:29+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Vào lúc 10 giờ sáng ngày 01 tháng 01 năm 2027... Lễ khai mạc Phiên chợ Sắc Mây Sa Pa chính thức diễn ra",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-01T17:41:15+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "KHONG",
+    "match": "CHINH_XAC",
+    "text": "Nhưng bạn chả nói sương mù phủ kín hai hàng vai",
+    "caps": [
+     "không có bằng chứng ngày",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
   "id": "2026-12-21-SA_MU_U_BO-fbd",
   "spotKey": "SA_MU_U_BO",
   "locationName": "Sa Mu - U Bò (2756m)",
@@ -4791,6 +5015,58 @@
     "dateEvidence": "CHU_HOM_NAY",
     "match": "CHINH_XAC",
     "text": "Biển mây đẹp Tam Đảo hôm nay trong ngày cuối cùng của năm 31/12/2026",
+    "caps": [
+     "ngày ghi trong chữ, bài bán hàng/tổng hợp"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2027-01-01-TAM_DAO-fbd",
+  "spotKey": "TAM_DAO",
+  "locationName": "Tam Đảo",
+  "date": "2027-01-01",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "confidence": 0.35,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2027-01-01T15:57:01+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-01T15:57:01+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "KHONG",
+    "match": "GAN",
+    "text": "Lần đầu tôi săn mây thành công ở Tam Đảo... chuyến đi đáng nhớ khép lại năm 2026",
+    "caps": [
+     "không có bằng chứng ngày",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2027-01-02-TAM_DAO-fbd",
+  "spotKey": "TAM_DAO",
+  "locationName": "Tam Đảo",
+  "date": "2027-01-02",
+  "source": "FB_DISCOVER",
+  "seaLevel": "BELOW",
+  "thickness": "THICK",
+  "confidence": 0.65,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2027-01-02T10:24:19+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-02T10:24:19+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Biển mây Tam Đảo ngày 2/1/2027... được cái biển mây đẹp",
     "caps": [
      "ngày ghi trong chữ, bài bán hàng/tổng hợp"
     ]
@@ -6197,7 +6473,7 @@
   "locationName": "Tà Xùa (Sống lưng Khủng Long)",
   "date": "2027-01-01",
   "source": "FB_DISCOVER",
-  "seaLevel": "BELOW",
+  "seaLevel": "UNKNOWN",
   "confidence": 0.5,
   "needsReview": true,
   "sellerOnly": true,
@@ -6214,6 +6490,54 @@
      "ngày chỉ theo chữ",
      "có dấu hiệu bán hàng, không dấu giờ/live"
     ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-01T23:57:02+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "mai 2/1 mà sương mù như 1/1 thì đi đâu dc cả nhà",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2027-01-02-TA_XUA_SON_LA-fbd",
+  "spotKey": "TA_XUA_SON_LA",
+  "locationName": "Tà Xùa (Sống lưng Khủng Long)",
+  "date": "2027-01-02",
+  "source": "FB_DISCOVER",
+  "seaLevel": "UNKNOWN",
+  "confidence": 0.5,
+  "needsReview": true,
+  "sellerOnly": true,
+  "firstPostAt": "2027-01-02T07:52:59+07:00",
+  "evidence": [
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-02T07:52:59+07:00",
+    "seaLevel": "ABOVE",
+    "dateEvidence": "CHU_HOM_NAY",
+    "match": "GAN",
+    "text": "Tà xùa đỉnh gió như này hôm nay liệu có biển mây không mọi người",
+    "caps": [
+     "ngày chỉ theo chữ",
+     "có dấu hiệu bán hàng, không dấu giờ/live"
+    ]
+   },
+   {
+    "postType": "TAI_CHO_TRONG_NGAY",
+    "postedAt": "2027-01-02T12:18:52+07:00",
+    "seaLevel": "BELOW",
+    "dateEvidence": "DAU_GIO_ANH",
+    "match": "GAN",
+    "stamp": "09:05",
+    "text": "có những góc trời đã quang và biển mây đang hiện ra tuyệt đẹp",
+    "caps": []
    }
   ]
  },
