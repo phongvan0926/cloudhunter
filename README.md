@@ -250,7 +250,7 @@ giờ được gửi lên server nào — chỉ quét/gửi cho chính mình.
 
 ## 🤖 Cho AI assistant tiếp tục phát triển
 
-Đọc kỹ **`AGENTS.md`** — kiến trúc, ràng buộc vật lý, quy tắc "không bịa dữ liệu",
+Đọc kỹ **`AGENTS.md`** và các tệp trong `docs/` (mục lục `docs/muc-luc.md`) — kiến trúc, ràng buộc vật lý, quy tắc "không bịa dữ liệu",
 và backlog. Trước khi kết thúc mọi phiên sửa code: `npm run lint && npm test && npm run build`.
 
 ## 📄 Giấy phép & Tác quyền
